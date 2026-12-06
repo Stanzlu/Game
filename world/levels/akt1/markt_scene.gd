@@ -15,6 +15,7 @@ func _ready() -> void:
 		WorldState.set_flag("elysia.feast")
 	super()
 	director = ElysiaDirector.attach(self)
+	MarketDance.attach(self)
 	WorldState.flag_changed.connect(_on_flag_changed)
 	WorldState.quest_changed.connect(_on_quest_changed)
 	WorldState.set_flag("elysia.market_seen")

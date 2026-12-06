@@ -191,6 +191,7 @@ func _ready() -> void:
 		MountainHomecoming.attach(self)
 	if return_home:
 		ReturnHomecoming.attach(self)
+	PlanHour.attach(self)
 	if morning_after:
 		ReturnBeat.attach_morning(self, "morning_house")
 	elif ReturnBeat.quiet_due():

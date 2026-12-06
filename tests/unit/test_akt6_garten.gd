@@ -232,14 +232,17 @@ func test_taking_it_gives_the_old_systems_back_and_leaving_it_changes_nothing() 
 	assert_null(reward.search(gift), "the text names no reward")
 
 
-func test_the_gardener_after_the_gift_has_the_answer_for_the_basin_only_with_the_facet() -> void:
+func test_the_gardener_after_the_gift_has_the_answer_for_the_player_only_with_the_facet() -> void:
 	WorldState.set_flag("elysia.back_gift")
 	var plain := await DialogueWalk.answers(FILE, "gardener_again")
 	assert_eq(plain.size(), 2, "without the facet: the plain one and the silence")
 	WorldState.set_facet("aliveness")
 	var with_facet := await DialogueWalk.answers(FILE, "gardener_again")
 	assert_eq(with_facet.size(), 3, "with it: one more")
-	assert_true(with_facet[1].contains("Brunnen"), "the one for the basin stands in the middle")
+	assert_true(with_facet[1].contains("Albernes"), "the one for playing stands in the middle")
+	assert_false(
+		with_facet[1].contains("Brunnen"), "it names no place: the dance sets the facet too"
+	)
 	assert_true(with_facet[with_facet.size() - 1].begins_with("…"), "the silence is the last")
 	var told := "\n".join(_written("gardener_again"))
 	assert_false(told.contains("Becken"), "she does not name what happened there")

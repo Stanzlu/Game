@@ -55,8 +55,8 @@ Gärtnerin: Es liegt immer genau da, wo ich es hingelegt hab. [ID:gar_keep_3] [#
 => END
 
 # --- Die Gärtnerin, danach -----------------------------------------------------------------------------------------------------
-# Wer das Geschenk genommen hat, bekommt kein zweites; sie sagt etwas Kleines und lässt die Spielerin sprechen. Drei Antworten mit je zwei Zeilen: das Unbedingte (ein Besuch ohne Anlass), die Antwort für den, der am Brunnen war (der Leser der
-# Facette; sie wusste es schon, ohne zu loben, und sagt einen Satz über das Wasser, nicht über die Spielerin) und das Schweigen zuletzt (sie wartet mit). Sie nennt nicht, was am Brunnen geschah, und kein Wort für das, was es war.
+# Wer das Geschenk genommen hat, bekommt kein zweites; sie sagt etwas Kleines und lässt die Spielerin sprechen. Drei Antworten mit je zwei Zeilen: das Unbedingte (ein Besuch ohne Anlass), die Antwort für den, der gespielt hat (am Becken oder auf dem Markt, die Facette
+# trägt beides; der Leser der Facette; sie wusste es schon, ohne zu loben, und sagt einen Satz über das Wort, nicht über die Spielerin) und das Schweigen zuletzt (sie wartet mit). Sie nennt nicht, was am Becken oder auf dem Markt geschah, und kein Wort für das, was es war.
 
 ~ gardener_again
 Gärtnerin: Die Schmetterlinge sind alle da. Ich seh sie, ohne hinzusehen. [ID:gar_again_1] [#draft]
@@ -65,9 +65,9 @@ Gärtnerin: Und du? Sag nur, was du magst. Ich weiß es sowieso. [ID:gar_again_3
 - Nur vorbeigekommen. [ID:gar_again_r1] [#draft]
 	Gärtnerin: Ich wusste es. Ich hab dich vorbeikommen sehen, bevor du losgegangen bist. [ID:gar_again_4] [#draft]
 	Gärtnerin: Vorbeikommen ist ein Weg. Er kommt immer bei mir vorbei. [ID:gar_again_5] [#draft]
-- Ich war am Brunnen. Das Wasser ist nass. [if WorldState.has_facet("aliveness") /] [ID:gar_again_r2] [#draft]
+- Ich hab etwas Albernes gemacht. [if WorldState.has_facet("aliveness") /] [ID:gar_again_r2] [#draft]
 	Gärtnerin: Ich wusste es, bevor du es gesagt hast. [ID:gar_again_6] [#draft]
-	Gärtnerin: Nass. Und wässerig. Das kann es besonders gut. [ID:gar_again_7] [#draft]
+	Gärtnerin: Albern. Und ein bisschen albernder. Das kann es besonders gut. [ID:gar_again_7] [#draft]
 - … [ID:gar_again_r3] [#draft]
 	Sie wartet mit dir und sieht den Schmetterlingen zu, bis sie abbiegen. [ID:gar_again_8] [#draft]
 	Gärtnerin: So still. Du schweigst, und der Garten hört zu. [ID:gar_again_9] [#draft]

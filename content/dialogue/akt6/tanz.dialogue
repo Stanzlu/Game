@@ -1,0 +1,23 @@
+# Der Tanz auf dem Markt, Akt VI, Segment R11 (docs/akt6/REGIONSBRIEFE.md, Voreinstellungen O7, O20; Bible §16, §46, §51). Der zweite Setzer der Facette "Lebendigkeit": ein Spielen ohne Zweck in Elysia, das nichts gibt. Auf dem Markt liegt neben dem
+# Brunnen eine glatte Fläche (zwei, wie alles in Elysia zweimal steht); wer dort "Tanzen." wählt, tanzt: die Szene (MarketDance) dreht die Spielerin im Kreis und lässt sie hüpfen, zu dem Lied, das die Musikerin immer spielt. Kein Takt, kein Zeitfenster, keine
+# zweite Taste (O20); kein Popup, keine Erfahrung, kein Gold, kein Gegenstand, kein Lob, kein Beifall, kein Beat und kein Autosave: ein Augenblick ohne System. Das Wort "Lebendigkeit" steht nirgends im Spiel. Freiwillig und nie Voraussetzung.
+# Zeilen ohne Sprecher sind Erzählung (ohne Doppelpunkt, Frage, Ausruf und Auslassung); Zahlen sind ausgeschrieben. Der Cue setzt nur den Wunsch (elysia.dance_asked), den die Szene liest und löscht; was getanzt wurde, merkt sich elysia.danced (der Cue liest es).
+# Der Humor sitzt in den Dingen: das Lied, das nicht von vorn beginnt, der Staub, den es hier nicht gibt. Kein Satz sagt, was das Tanzen bedeutet.
+
+~ dance_floor
+Hier liegt kein Pflaster, sondern eine glatte Fläche, ein wenig heller als der Platz ringsum. Irgendwoher spielt die Musikerin das Lied, das sie immer spielt. [ID:tz_1] [#draft]
+if WorldState.has_flag("elysia.danced")
+	Das Lied beginnt nicht von vorn, es ist einfach da, wie beim letzten Mal. [ID:tz_2] [#draft]
+- Tanzen. [ID:tz_r1] [#draft]
+	Du stellst die Füße hin, wie man sie zum Tanzen hinstellt, und niemand sieht her. [ID:tz_3] [#draft]
+	do WorldState.set_flag("elysia.dance_asked")
+- Weitergehen. [ID:tz_r2] [#draft]
+=> END
+
+# --- Danach ---------------------------------------------------------------------------------------------------------------------
+# Die Szene spielt es, wenn der Tanz zu Ende ist. Nichts ändert sich im Bild, und die Erzählung sagt es ohne Urteil.
+
+~ dance_after
+Das Lied spielt weiter, wie es immer spielt. Niemand klatscht, und in der Ecke des Bildes rührt sich nichts. [ID:tz_4] [#draft]
+Du hast Staub an den Schuhen, den es hier nicht gibt. [ID:tz_5] [#draft]
+=> END

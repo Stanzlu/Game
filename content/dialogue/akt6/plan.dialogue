@@ -1,0 +1,16 @@
+# Der Plan fürs Nichtstun, Akt VI, Segment R11 (docs/akt6/REGIONSBRIEFE.md, Sammelstücke; Plan 5.3 "Antreiber-Freizeit"; Bible §32, §42; Stilblatt antreiber.md). Die Nebenquest: auf dem Blatt an der Wand hat der Antreiber bei fünf Uhr einen Kasten gezogen und "Gast"
+# darübergesetzt, und im Kasten steht nichts (der Cue plan_board_back in heimkehr.dialogue zeigt ihn und beginnt die Quest). Wer sich um fünf zu ihm an den Kamin setzt, ist der Gast: ein Nachmittag ohne Eintrag, den er ordentlich verbringt. Der Humor
+# gehört dem Antreiber und der Form, nie der Spielerin: ein Posten, den er nicht eingeplant hat, ein Haken, nicht länger als die anderen. Kein Ende, das etwas beweist: kein Dank, kein Lob, keine Erklärung, warum er es tut. Er hat nicht gelernt, nichts zu tun,
+# er hat es eingetragen. Zeilen ohne Sprecher sind Erzählung (ohne Doppelpunkt, Frage, Ausruf und Auslassung); Zahlen sind ausgeschrieben; der Antreiber spricht ohne Ausrufezeichen und ohne Frage (Stilblatt). Der Cue endet mit dem Ende der Quest (Stufe done) und
+# dem Flag house.plan_done, das das Blatt liest (heimkehr.dialogue, plan_board_back; nie im selben Cue). Gespielt wird er von der Szene (PlanHour), wenn die Spielerin sich auf den Teppich am Kamin setzt, solange die Quest in "five" steht.
+
+~ plan_sit
+Du setzt dich auf den Teppich am Kamin. Am Werkbrett hebt der Antreiber den Kopf und sieht zum Blatt an der Wand. [ID:pln_1] [#draft]
+Antreiber: Fünf Uhr. Eingetragen ist ein Gast. Anwesend. [ID:pln_2] [#draft]
+Er legt den Hammer neben das Brett, genau parallel zur Kante, und lässt die Hand daneben liegen. [ID:pln_3] [#draft]
+Eine Weile geschieht nichts, und es geschieht sehr gründlich. Das Licht auf den Dielen wandert ein Stück weiter. [ID:pln_4] [#draft]
+Antreiber: Das ist ein Posten. Ich hab ihn nicht eingeplant. [ID:pln_5] [#draft]
+Er sagt nichts mehr. Als du später aufstehst, steht bei fünf Uhr ein Haken auf dem Blatt, nicht länger als die anderen. [ID:pln_6] [#draft]
+do WorldState.advance_quest("side_house_plan", "done")
+do WorldState.set_flag("house.plan_done")
+=> END

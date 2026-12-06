@@ -106,6 +106,18 @@ func _written(cue: String) -> PackedStringArray:
 	return lines
 
 
+## The raw lines of one cue (code and conditions included), comments left out.
+func _raw(cue: String) -> String:
+	var text := ""
+	var inside := false
+	for line: String in _source().split("\n"):
+		if line.begins_with("~ "):
+			inside = line.substr(2).strip_edges() == cue
+		elif inside and not line.begins_with("#"):
+			text += line + "\n"
+	return text
+
+
 ## Everything the game remembers, but for the play time that runs on by itself.
 func _written_down() -> String:
 	var state := WorldState.state.to_dict()
@@ -140,9 +152,12 @@ func test_it_is_things_and_the_voices_of_two_people_with_no_answer_and_nothing_s
 	for line: String in _source().split("\n"):
 		assert_false(line.begins_with("- "), "no answer: " + line)
 	for call_name: String in [
-		"set_flag", "clear_flag", "add_item", "add_xp", "add_gold", "set_facet", "start_quest"
+		"set_flag", "clear_flag", "add_item", "add_xp", "add_gold", "set_facet"
 	]:
 		assert_false(_source().contains(call_name), "%s does not occur" % call_name)
+	# the one thing the file starts is the side quest of the sheet (R11, plan.dialogue)
+	assert_eq(_source().count("start_quest("), 1, "one quest is started")
+	assert_true(_raw("plan_board_back").contains('start_quest("side_house_plan")'))
 	for cue: String in CUES:
 		for line in _written(cue):
 			if line.begins_with("Gastwirt: ") or line.begins_with("Antreiber: "):
@@ -153,8 +168,14 @@ func test_it_is_things_and_the_voices_of_two_people_with_no_answer_and_nothing_s
 				assert_false(text.contains(mark), "no %s in narration: %s" % [mark, text])
 	var kept := _written_down()
 	for cue: String in CUES:
-		await DialogueWalk.play(FILE, cue)
+		if cue != "plan_board_back":
+			await DialogueWalk.play(FILE, cue)
 	assert_eq(_written_down(), kept, "nothing was set, nothing given")
+	# the sheet begins the plan for nothing and is silent about it: only the quest is new
+	await DialogueWalk.play(FILE, "plan_board_back")
+	assert_eq(WorldState.quest_stage("side_house_plan"), "five", "the plan has begun")
+	WorldState.state.quests.erase("side_house_plan")
+	assert_eq(_written_down(), kept, "and nothing else")
 
 
 func test_the_host_comes_with_nothing_to_offer_and_makes_his_joke_about_his_hands() -> void:

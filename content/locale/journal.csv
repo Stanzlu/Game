@@ -150,6 +150,9 @@ QUEST_SIDE_CITY_LETTER_DONE,"Der Brief bleibt zu, der Strauß bleibt hängen. Or
 QUEST_SIDE_CITY_NOTHING_TITLE,Nichts
 QUEST_SIDE_CITY_NOTHING_SIT,"Ich sitze auf der Bank vor der Werkstatt, Tess auf ihrer Kiste daneben. Das Licht liegt auf dem Holzstapel."
 QUEST_SIDE_CITY_NOTHING_DONE,"Ich habe mit Tess vor der Werkstatt gesessen. Das Licht ist auf dem Holzstapel ein Stück weitergerückt. Dann bin ich aufgestanden."
+QUEST_SIDE_HOUSE_PLAN_TITLE,Der Plan fürs Nichtstun
+QUEST_SIDE_HOUSE_PLAN_FIVE,"Auf dem Blatt im Haus hat der Antreiber bei fünf Uhr einen Kasten gezogen und »Gast« darübergesetzt. Im Kasten steht nichts. Der Teppich am Kamin ist frei."
+QUEST_SIDE_HOUSE_PLAN_DONE,"Ich habe mich um fünf Uhr an den Kamin gesetzt. Der Antreiber hat einen Haken gemacht, nicht länger als die anderen."
 QUEST_SIDE_CITY_LIST_TITLE,Die Liste
 QUEST_SIDE_CITY_LIST_OPEN,"Der Gefällige hat neue Zettel an das Brett gehängt und fragt mich, ob etwas davon passt. Er bittet nicht, er fragt nur. Falls."
 QUEST_SIDE_CITY_LIST_CLOSED,"Ich habe gesagt, was ich tue und was nicht. Die anderen Zettel hängen weiter am Brett, durchgestrichen. Der Gefällige hat sich zu mir gesetzt."

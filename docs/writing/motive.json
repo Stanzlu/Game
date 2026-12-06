@@ -2157,9 +2157,45 @@
     {
      "type": "line",
      "ref": "hk6_26"
+    },
+    {
+     "type": "line",
+     "ref": "hk6_27"
+    },
+    {
+     "type": "line",
+     "ref": "hk6_28"
+    },
+    {
+     "type": "line",
+     "ref": "pln_1"
+    },
+    {
+     "type": "line",
+     "ref": "pln_2"
+    },
+    {
+     "type": "line",
+     "ref": "pln_3"
+    },
+    {
+     "type": "line",
+     "ref": "pln_4"
+    },
+    {
+     "type": "line",
+     "ref": "pln_5"
+    },
+    {
+     "type": "line",
+     "ref": "pln_6"
+    },
+    {
+     "type": "flag",
+     "ref": "house.plan_done"
     }
    ],
-   "payoff": "Akt III, W6: er ist repariert und plant weiter. Im Haus hängt ein Blatt mit Uhrzeiten (Tee, Aussicht nur bei Sicht, Pausen mit Uhrzeit; die Katze und der Besuch hat er nicht in der Hand, und er schreibt es hin), er verschiebt das Aufstehen, wenn die Katze auf ihm liegt, und lässt zu frühen Tee gelten. Die Pausen stehen jetzt da, nicht mehr ausgewischt (wd_m3_2). Der Plan fürs Nichtstun bleibt dem Nachspiel (Bible §42, Akt VI). Akt VI, R8: der Besuch steht auf dem Blatt, »unangemeldet« (`hk6_11`), und heute um fünf ist nichts eingetragen, er hat zweimal nachgesehen (`hk6_12`); seine Füße gehen nicht auf der Stelle (`hk6_13`). Das Blatt nach dem Ausgang (`hk6_22`) hat eine neue Zeile, um fünf Uhr steht nichts, nur der Strich, nicht ausgewischt (`hk6_23`); bei »Besuch« stehen die Gäste: der Einsiedler mit der Dauer »offen« (`hk6_26`), mit dem Wirt auch sein Name, als Dauer »nichts mitgebracht« (`hk6_24`), und ohne beide noch immer »unangemeldet« (`hk6_25`). Ein Posten fürs Nichtstun ist das nicht: das gehört dem Nachspiel (Bible §42)."
+   "payoff": "Akt III, W6: er ist repariert und plant weiter. Im Haus hängt ein Blatt mit Uhrzeiten (Tee, Aussicht nur bei Sicht, Pausen mit Uhrzeit; die Katze und der Besuch hat er nicht in der Hand, und er schreibt es hin), er verschiebt das Aufstehen, wenn die Katze auf ihm liegt, und lässt zu frühen Tee gelten. Die Pausen stehen jetzt da, nicht mehr ausgewischt (wd_m3_2). Akt VI, R8: der Besuch steht auf dem Blatt, »unangemeldet« (`hk6_11`), und heute um fünf ist nichts eingetragen, er hat zweimal nachgesehen (`hk6_12`); seine Füße gehen nicht auf der Stelle (`hk6_13`). Das Blatt nach dem Ausgang (`hk6_22`) hat eine neue Zeile, um fünf Uhr steht nichts, nur der Strich, nicht ausgewischt (`hk6_23`); bei »Besuch« stehen die Gäste: der Einsiedler mit der Dauer »offen« (`hk6_26`), mit dem Wirt auch sein Name, als Dauer »nichts mitgebracht« (`hk6_24`), und ohne beide noch immer »unangemeldet« (`hk6_25`). Akt VI, R11: sobald das Blatt nach dem Ausgang gelesen ist, hat der Antreiber bei fünf Uhr einen Kasten gezogen und »Gast« darübergesetzt, im Kasten steht nichts (`hk6_27`; die Nebenquest „Der Plan fürs Nichtstun“ beginnt); wer sich um fünf auf den Teppich am Kamin setzt, ist der Gast (`plan_sit`): er trägt es ein, er hat es nicht eingeplant (`pln_2`, `pln_5`), der Nachmittag bleibt ohne Eintrag, und er macht einen Haken, nicht länger als die anderen (`pln_6`; `house.plan_done`). Danach zeigt das Blatt den Haken (`hk6_28`) und nicht mehr den Strich (`hk6_23` entfällt). Kein Lob, kein Dank, kein Wort für Ruhe oder Pause; der Kasten ist eine Person, nie das Nichtstun."
   },
   {
    "id": "katze",
@@ -3476,9 +3512,29 @@
     {
      "type": "line",
      "ref": "up_h4"
+    },
+    {
+     "type": "line",
+     "ref": "tz_1"
+    },
+    {
+     "type": "line",
+     "ref": "tz_2"
+    },
+    {
+     "type": "line",
+     "ref": "tz_3"
+    },
+    {
+     "type": "line",
+     "ref": "tz_4"
+    },
+    {
+     "type": "line",
+     "ref": "tz_5"
     }
    ],
-   "payoff": "Das Erste in Elysia, das nichts gibt (Akt VI, R3, Brief O7; Bible §16 „Ich darf spielen“: „Lebendigkeit macht den Charakter nicht stärker. Sie macht das Spiel reicher.“): am Becken, an dem in Akt I die Gärtnerin um einen Gefallen bat, bittet niemand um etwas (`gar_basin_1`), der Rand ist gerade so hoch, dass die Hand von allein ins Wasser findet (`gar_basin_3`), und die Spielerin hat zwei Antworten, beide mit eigenen Zeilen: Zusehen (`gar_basin_4`, `gar_basin_5`: dasselbe Wasser, dasselbe Blütenblatt, das ankommt, wo es losfuhr) oder Wasser spritzen (`basin_play`): die Hand im Wasser, ein Schwall, Tropfen im Licht, ein Platschen, das niemand bemerkt (`gar_play_1`, `gar_play_2`); in der Ecke des Bildes ändert sich nichts, und der Text sagt es als Ding und nicht als Satz über Lohn oder Zweck (`gar_play_3`); die letzte Zeile ist leicht und nicht feierlich, das Wasser läuft einem nur den Ärmel hinunter (`gar_play_4`). Kein XP, kein Gold, kein Gegenstand, kein Flag, kein Lob. Gesetzt wird allein die achte Facette `aliveness` (kein Flag, darum nicht im Register: Setzer `basin_play`, Leser `gardener_again` und seit R6 `host_after`, nie im selben Cue). Das Wort für die Facette steht nirgends im Spiel, und keine Zeile nennt das Tun „Spiel“, „Spaß“ oder „Freude“. Die Gärtnerin liest die Facette in einer Antwort („Ich war am Brunnen. Das Wasser ist nass.“, `gar_again_r2`): sie wusste es, bevor es gesagt war (`gar_again_6`), lobt nicht und sagt einen Satz über das Wasser und nicht über die Spielerin (`gar_again_7`); wer nicht am Becken war, hat diese Antwort nicht, und keine Antwort ist falsch. Der Brief O7 nennt weitere Setzer (ein Tanz, ein Tier), die folgen; in R3 ist das Becken der erste, nie Voraussetzung. Seit R6 liest die Facette auch der Wirt (Akt VI, R6, `host_after`): die Antwort „Tanzen?“ (`up_hr1`) steht nur mit ihr neben „Danke für die Suppe.“ und dem Schweigen, er freut sich, ohne etwas daraus zu machen (`up_h2` bis `up_h4`), und lädt zu nichts ein; wer die Facette nicht hat, hat die Antwort nicht, und keine ist falsch."
+   "payoff": "Das Erste in Elysia, das nichts gibt (Akt VI, R3, Brief O7; Bible §16 „Ich darf spielen“: „Lebendigkeit macht den Charakter nicht stärker. Sie macht das Spiel reicher.“): am Becken, an dem in Akt I die Gärtnerin um einen Gefallen bat, bittet niemand um etwas (`gar_basin_1`), der Rand ist gerade so hoch, dass die Hand von allein ins Wasser findet (`gar_basin_3`), und die Spielerin hat zwei Antworten, beide mit eigenen Zeilen: Zusehen (`gar_basin_4`, `gar_basin_5`: dasselbe Wasser, dasselbe Blütenblatt, das ankommt, wo es losfuhr) oder Wasser spritzen (`basin_play`): die Hand im Wasser, ein Schwall, Tropfen im Licht, ein Platschen, das niemand bemerkt (`gar_play_1`, `gar_play_2`); in der Ecke des Bildes ändert sich nichts, und der Text sagt es als Ding und nicht als Satz über Lohn oder Zweck (`gar_play_3`); die letzte Zeile ist leicht und nicht feierlich, das Wasser läuft einem nur den Ärmel hinunter (`gar_play_4`). Kein XP, kein Gold, kein Gegenstand, kein Flag, kein Lob. Gesetzt wird allein die achte Facette `aliveness` (kein Flag, darum nicht im Register: Setzer `basin_play` und seit R11 der Tanz (`MarketDance`), Leser `gardener_again` und seit R6 `host_after`, nie im selben Cue). Das Wort für die Facette steht nirgends im Spiel, und keine Zeile nennt das Tun „Spiel“, „Spaß“ oder „Freude“. Die Gärtnerin liest die Facette in einer Antwort („Ich hab etwas Albernes gemacht.“, `gar_again_r2`; die Antwort nennt keinen Ort, weil seit R11 auch der Tanz die Facette setzt): sie wusste es, bevor es gesagt war (`gar_again_6`), lobt nicht und sagt einen Satz über das Wort und nicht über die Spielerin (`gar_again_7`); wer nicht gespielt hat, hat diese Antwort nicht, und keine Antwort ist falsch. Der Brief O7 nennt weitere Setzer (ein Tanz, ein Tier); in R3 ist das Becken der erste, in R11 folgt der Tanz auf dem Markt als zweiter (nie Voraussetzung, nichts wird gegeben): zwei helle, glatte Marmorfelder neben dem Brunnen, „Tanzen.“ oder „Weitergehen.“ (`tz_1` bis `tz_3`), danach dreht sich die Spielerin, hüpft nur bei „Bildschirmwackeln“, und zwei leise Zeilen sagen, dass niemand klatscht und die Ecke des Bildes sich nicht rührt (`tz_4`, `tz_5`). Seit R6 liest die Facette auch der Wirt (Akt VI, R6, `host_after`): die Antwort „Tanzen?“ (`up_hr1`) steht nur mit ihr neben „Danke für die Suppe.“ und dem Schweigen, er freut sich, ohne etwas daraus zu machen (`up_h2` bis `up_h4`), und lädt zu nichts ein; wer die Facette nicht hat, hat die Antwort nicht, und keine ist falsch."
   },
   {
    "id": "elysia-gleich",
@@ -5457,6 +5513,21 @@
    "flag": "elysia.back_gift",
    "axis": "Entscheidungen",
    "meaning": "Die Spielerin hat in Elysia das Kompliment der Gärtnerin angenommen, das sie ohne Anlass hergibt (Akt VI, R3, Brief O8, `gardener_gift`): der Gegenstand, die Erfahrung und das Gold kehren ungekürzt zurück, laut und mit allem, was dazugehört; der Text beschreibt nur die Hand und die Sache. Gelesen von `gardener_back` (die Karte `elysia.txt` wählt ihn nach `elysia.returned`): wer es genommen hat, hört danach `gardener_again`, nie ein zweites Geschenk. Wer es liegen lässt (`gardener_keep`), setzt nichts: es wird beim nächsten Ansprechen wieder angeboten, ohne Bedauern und ohne Lob. Beide Wege sind gleichwertig; keine Zeile erklärt, was das Kompliment bedeutet, und keine Zahl steht im Text."
+  },
+  {
+   "flag": "elysia.dance_asked",
+   "axis": "Elysia",
+   "meaning": "Die Spielerin hat auf der glatten Fläche neben dem Brunnen des Marktes „Tanzen.“ gewählt (Akt VI, R11, `dance_floor`): der Wunsch, den die Szene `MarketDance` liest und gleich löscht, dann dreht sich die Spielerin im Kreis und hüpft zum Lied der Musikerin. Gesetzt vom Cue, gelesen und gelöscht von der Szene; nie Voraussetzung, nichts wird gegeben."
+  },
+  {
+   "flag": "elysia.danced",
+   "axis": "Elysia",
+   "meaning": "Die Spielerin hat auf dem Markt getanzt (Akt VI, R11): die Szene `MarketDance` setzt es am Ende des Tanzes, zusammen mit der Facette „Lebendigkeit“ (der zweite Setzer, der erste ist das Becken im Garten); kein Popup, keine Erfahrung, kein Gold, kein Gegenstand, kein Lob, kein Beat. Gelesen von `dance_floor` (die Fläche merkt es: das Lied beginnt nicht von vorn); nie Voraussetzung."
+  },
+  {
+   "flag": "house.plan_done",
+   "axis": "Gag",
+   "meaning": "Die Spielerin hat sich um fünf Uhr als Gast an den Kamin gesetzt und damit den Plan fürs Nichtstun des Antreibers erfüllt (Akt VI, R11, Nebenquest `side_house_plan`, `plan_sit`): der Antreiber macht bei fünf Uhr einen Haken, nicht länger als die anderen. Gesetzt von `plan_sit` (zugleich die Stufe `done`), gelesen vom Blatt (`plan_board_back` in `heimkehr.dialogue`, nie im selben Cue): der leere Kasten wird ein Haken. Kein Dank, kein Lob, kein Beweis."
   },
   {
    "flag": "elysia.pebble_taken",
