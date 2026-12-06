@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ji0p4nmimd02"
+path="res://.godot/imported/tanz.dialogue-c31b57f8ef8b1820fc0cd3c2bda47d70.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt6/tanz.dialogue"
+dest_files=["res://.godot/imported/tanz.dialogue-c31b57f8ef8b1820fc0cd3c2bda47d70.tres"]
+
+[params]
+
+defaults=true

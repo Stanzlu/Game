@@ -70,15 +70,21 @@ Gastwirt: Gleich geh ich. Oder später. Das Feuer ist so oder so da. [ID:hk6_21]
 
 # --- Das Blatt, danach -------------------------------------------------------------------------------------------------------------
 # Die Karte (Zelle Y, talk_when mit elysia.left) zeigt statt plan_board (akt3/heimkehr.dialogue) diesen Cue: dasselbe Blatt mit dem roten Streifen, eine Zeile neu: der leere Nachmittag, den er eingetragen hat und der nichts enthält. Der Strich am Ende der
-# Zeile ist nicht ausgewischt (sein Siegel). Für den Einsiedler steht sein Name bei "Besuch" (Akt III), für den Wirt der seine, mit der Dauer, die zu ihm passt; ohne beide steht noch "unangemeldet" da. Ein Posten fürs Nichtstun ist das nicht: das gehört dem Nachspiel (Bible §42). Nur Dinge, nichts gezählt außer einer Uhrzeit.
+# Zeile ist nicht ausgewischt (sein Siegel). Für den Einsiedler steht sein Name bei "Besuch" (Akt III), für den Wirt der seine, mit der Dauer, die zu ihm passt; ohne beide steht noch "unangemeldet" da. Seit R11 (plan_sit, plan.dialogue) gibt es einen Kasten dafür, einen Posten fürs Nichtstun, den er nicht eingeplant hat (zweiter Teil des Cues, mit house.plan_done: der Strich wird ein Haken, und die Zeile mit dem Strich entfällt). Nur Dinge, nichts gezählt außer einer Uhrzeit.
 
 ~ plan_board_back
 Zwischen Regal und Fenster hängt das Blatt mit dem roten Streifen. Eine Zeile ist neu. [ID:hk6_22] [#draft]
-Um fünf Uhr steht nichts, nur der Strich am Ende der Zeile. Er ist nicht ausgewischt. [ID:hk6_23] [#draft]
+if not WorldState.has_flag("house.plan_done")
+	Um fünf Uhr steht nichts, nur der Strich am Ende der Zeile. Er ist nicht ausgewischt. [ID:hk6_23] [#draft]
 if WorldState.has_flag("house.guest_hermit")
 	Bei »Besuch« steht »Einsiedler«, und als Dauer »offen«. [ID:hk6_26] [#draft]
 if WorldState.has_flag("house.guest_host")
 	Bei »Besuch« steht jetzt »Gastwirt« dabei, und als Dauer »nichts mitgebracht«. [ID:hk6_24] [#draft]
 elif not WorldState.has_flag("house.guest_hermit")
 	Bei »Besuch« steht noch immer »unangemeldet«. [ID:hk6_25] [#draft]
+if WorldState.has_flag("house.plan_done")
+	Der Strich bei fünf Uhr ist ein Haken geworden, nicht länger als die anderen. [ID:hk6_28] [#draft]
+else
+	Neben der Zeile für fünf Uhr hat der Antreiber mit dem Lineal einen Kasten gezogen und »Gast« darübergesetzt. Im Kasten steht nichts. [ID:hk6_27] [#draft]
+	do WorldState.start_quest("side_house_plan")
 => END

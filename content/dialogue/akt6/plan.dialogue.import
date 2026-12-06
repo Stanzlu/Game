@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://tl546ptooofs"
+path="res://.godot/imported/plan.dialogue-40d017255b35a28476ac931590e2199d.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt6/plan.dialogue"
+dest_files=["res://.godot/imported/plan.dialogue-40d017255b35a28476ac931590e2199d.tres"]
+
+[params]
+
+defaults=true

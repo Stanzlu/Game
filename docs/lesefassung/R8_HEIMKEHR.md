@@ -73,13 +73,18 @@ Lesefassung: der Text in der Reihenfolge, in der das Spiel ihn zeigt. *Kursiv* i
 
 > --- Das Blatt, danach -------------------------------------------------------------------------------------------------------------
 > Die Karte (Zelle Y, talk_when mit elysia.left) zeigt statt plan_board (akt3/heimkehr.dialogue) diesen Cue: dasselbe Blatt mit dem roten Streifen, eine Zeile neu: der leere Nachmittag, den er eingetragen hat und der nichts enthält. Der Strich am Ende der
-> Zeile ist nicht ausgewischt (sein Siegel). Für den Einsiedler steht sein Name bei "Besuch" (Akt III), für den Wirt der seine, mit der Dauer, die zu ihm passt; ohne beide steht noch "unangemeldet" da. Ein Posten fürs Nichtstun ist das nicht: das gehört dem Nachspiel (Bible §42). Nur Dinge, nichts gezählt außer einer Uhrzeit.
+> Zeile ist nicht ausgewischt (sein Siegel). Für den Einsiedler steht sein Name bei "Besuch" (Akt III), für den Wirt der seine, mit der Dauer, die zu ihm passt; ohne beide steht noch "unangemeldet" da. Seit R11 (plan_sit, plan.dialogue) gibt es einen Kasten dafür, einen Posten fürs Nichtstun, den er nicht eingeplant hat (zweiter Teil des Cues, mit house.plan_done: der Strich wird ein Haken, und die Zeile mit dem Strich entfällt). Nur Dinge, nichts gezählt außer einer Uhrzeit.
 
 - *Zwischen Regal und Fenster hängt das Blatt mit dem roten Streifen. Eine Zeile ist neu.* `[#draft]`  <sub>hk6_22</sub>
-- *Um fünf Uhr steht nichts, nur der Strich am Ende der Zeile. Er ist nicht ausgewischt.* `[#draft]`  <sub>hk6_23</sub>
+*wenn* `house.plan_done nicht`
+  - *Um fünf Uhr steht nichts, nur der Strich am Ende der Zeile. Er ist nicht ausgewischt.* `[#draft]`  <sub>hk6_23</sub>
 *wenn* `house.guest_hermit`
   - *Bei »Besuch« steht »Einsiedler«, und als Dauer »offen«.* `[#draft]`  <sub>hk6_26</sub>
 *wenn* `house.guest_host`
   - *Bei »Besuch« steht jetzt »Gastwirt« dabei, und als Dauer »nichts mitgebracht«.* `[#draft]`  <sub>hk6_24</sub>
 *sonst wenn* `house.guest_hermit nicht`
   - *Bei »Besuch« steht noch immer »unangemeldet«.* `[#draft]`  <sub>hk6_25</sub>
+*wenn* `house.plan_done`
+  - *Der Strich bei fünf Uhr ist ein Haken geworden, nicht länger als die anderen.* `[#draft]`  <sub>hk6_28</sub>
+*sonst*
+  - *Neben der Zeile für fünf Uhr hat der Antreiber mit dem Lineal einen Kasten gezogen und »Gast« darübergesetzt. Im Kasten steht nichts.* `[#draft]`  <sub>hk6_27</sub>

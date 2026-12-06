@@ -1,7 +1,7 @@
 # Der Antreiber
 
-**Beleg:** 67 Zeilen: im Slice 45 (Weg zum Schuppen, Haus, Abend im Tal), in Akt II 2 (Nein am Feuer), in Akt III 9 am leeren
-Brett (W2, `waldweg.dialogue`), 3 an der Flutmarke (W4, `flutlichtung.dialogue`) und 8 an der Werkbank im Haus (W6, `heimkehr.dialogue`).
+**Beleg:** 69 Zeilen: im Slice 45 (Weg zum Schuppen, Haus, Abend im Tal), in Akt II 2 (Nein am Feuer), in Akt III 9 am leeren
+Brett (W2, `waldweg.dialogue`), 3 an der Flutmarke (W4, `flutlichtung.dialogue`) 8 an der Werkbank im Haus (W6, `heimkehr.dialogue`) und 2 am Kamin (Akt VI, R11, `plan.dialogue`: `pln_2`, `pln_5`).
 
 ## Funktion
 
@@ -36,7 +36,7 @@ Müdigkeit, die er nicht zugibt → Sorge, wenn die Spielfigur langsamer wird �
 Das ist Stehen.“) → Schweigen → das Warum, kurz und ohne Erklärung → Feuer im Haus („Ich sitz nur kurz.“, die Hände
 wissen nicht wohin) → die Katze legt sich auf ihn. Akt III erzählt, woher das Rennen kommt: am Brett (W2) die Liste
 ohne das letzte Wort, an der Flutmarke (W4) nur Dinge (Schlick bis über Kopfhöhe, Lager, Spur eines Läufers) und er selbst, der nachmisst; im Haus
-ist er später repariert und plant Freizeit (Plan 5.2; W6: eine Werkbank, ein Blatt mit Uhrzeiten, die Katze auf dem Schoß).
+ist er später repariert und plant Freizeit (Plan 5.2; W6: eine Werkbank, ein Blatt mit Uhrzeiten, die Katze auf dem Schoß); in Akt VI (R11) zieht er auf dem Blatt einen Kasten für einen Gast, und wer sich um fünf an den Kamin setzt, ist der Gast: ein Nachmittag ohne Eintrag, den er ordentlich verbringt („Das ist ein Posten. Ich hab ihn nicht eingeplant.“).
 
 ## Goldzeilen
 
@@ -45,6 +45,8 @@ ist er später repariert und plant Freizeit (Plan 5.2; W6: eine Werkbank, ein Bl
 - `sl_antr_urge_4` „Du machst das gut. Noch ein bisschen besser, dann reicht es.“
 - `sl_antr_urge_7` „Pausen machen wir, wenn wir da sind. Dann gleich eine lange.“
 - `sl_antr_cheer_2` „Schneller ist besser. Das weiß jeder.“
+- `pln_2` „Fünf Uhr. Eingetragen ist ein Gast. Anwesend.“
+- `pln_5` „Das ist ein Posten. Ich hab ihn nicht eingeplant.“
 - `sl_antr_cheer_4` „So geht das! Wer rennt, friert nicht.“
 - `sl_antr_tired_1` „Nicht anhalten. Wer anhält, verliert.“
 - `sl_antr_tired_2` „Wir sind fast da. Wir sind immer fast da.“
@@ -78,4 +80,4 @@ ist er später repariert und plant Freizeit (Plan 5.2; W6: eine Werkbank, ein Bl
    Gag gehört W6 und steht im Haus, ohne ein Wort über den Wald.
 9. „Seit dem Wald plane ich Pausen ein.“ — Rückblick und Lehre; die Pausen stehen auf dem Blatt (`hk_plan_3`), und niemand sagt, warum.
 10. „Ich hab die Bank gebaut, weil ich auf dich gewartet hab.“ — nennt das Gefühl; er verneint (`hk_in_3`) und redet von der Bank.
-11. Ein „Nichts“ oder „Leerlauf“ als Posten auf dem Blatt, ein „optimaler“ Plan — der Plan fürs Nichtstun gehört dem Nachspiel (Bible §42).
+11. Ein „Nichts“ oder „Leerlauf“ als Posten auf dem Blatt, ein „optimaler“ Plan — der Kasten in Akt VI (R11) heißt „Gast“, er trägt ihn ein und nennt ihn nie Nichtstun, Ruhe oder Pause; was er eingetragen hat, ist eine Person, und der Haken ist nicht länger als die anderen.

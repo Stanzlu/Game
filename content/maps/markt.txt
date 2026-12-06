@@ -24,6 +24,8 @@ D = {"ground": "M", "prop": "res://world/props/door.tscn", "params": {"target": 
 2 = {"ground": "c", "marker": "spawn_hall"}
 J = {"ground": "c", "prop": "res://world/props/decor.tscn", "params": {"sprite": "elysia/job_board", "cue": "board", "dialogue": "res://content/dialogue/akt1/markt.dialogue", "radius": 24, "talk_when": {"elysia.returned": {"dialogue": "res://content/dialogue/akt6/markt.dialogue", "cue": "board_back", "and": "beat.market_board_done"}}}}
 F = {"ground": "M", "prop": "res://world/props/decor.tscn", "params": {"sprite": "elysia/fountain", "cue": "fountain", "dialogue": "res://content/dialogue/akt1/markt.dialogue", "radius": 34, "talk_when": {"elysia.returned": {"dialogue": "res://content/dialogue/akt6/sammlung.dialogue", "cue": "fountain_back"}}}}
+; R11 (Akt VI): die glatte Fläche zum Tanzen, zweimal wie alles auf dem Markt: ein Feld aus Marmor, drei mal drei Zellen, die Mitte (23, 21) und (37, 21) ist der Punkt, den man ansieht (nur mit elysia.returned; ohne Bild, der Marmor ist gebacken und für alle da, wie das Becken am Brunnen)
+d = {"ground": "M", "prop": "res://world/props/decor.tscn", "params": {"cue": "dance_floor", "dialogue": "res://content/dialogue/akt6/tanz.dialogue", "radius": 14, "if": "elysia.returned"}}
 u = {"ground": "X", "prop": "res://world/props/decor.tscn", "params": {"sprite": "elysia/town_house_bloom"}}
 v = {"ground": "X", "prop": "res://world/props/decor.tscn", "params": {"sprite": "elysia/town_house_bread"}}
 q = {"ground": "c", "prop": "res://world/props/decor.tscn", "params": {"sprite": "elysia/stall_bread"}}
@@ -70,9 +72,9 @@ hhhhhcccccccccccccccccccccccccJccccccccccccccccccccccccchhhhh
 hhhhccccccccocccccccqcccccccccccccccccccqcccccccocccccccchhhh
 hhhhccccccccccccccccBcccccccccLcccccccccBcccccccccccccccchhhh
 hhhhccccccccccccccccccccccpcccccccpcccccccccccccccccccccchhhh
-hhhhcccccccccccccccccccccccccMMMccccccccccccccccccccccccchhhh
-hhhhccccccccccccccccccccccccMMMMMcccccccccccccccccccccccchhhh
-hhhhccccccccccccwccccccccccMMMFMMMccccccccccwcccccccccccchhhh
+hhhhccccccccccccccccccMMMccccMMMccccMMMcccccccccccccccccchhhh
+hhhhccccccccccccccccccMdMcccMMMMMcccMdMcccccccccccccccccchhhh
+hhhhccccccccccccwcccccMMMccMMMFMMMccMMMcccccwcccccccccccchhhh
 hhhhccccccccccccmcccccccTcccMMMMMcccTcccccccmcccccccccccchhhh
 hhhhcccccccccccccccccEcccccccMMMcccccccEccccccccccccccccchhhh
 hhhhccccccccccccccccccccccncccccccncccccccccccccccccccccchhhh

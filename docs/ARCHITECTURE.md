@@ -142,6 +142,12 @@ weg     encounters/antreiber/slice_antreiber.tscn   SliceAntreiber: der Weg zum 
   Phasenautomat des Hauses (Muster `MountainHomecoming`): das Haus, der Besuch des Wirts ohne Angebot (nur mit
   `elysia.stood_up`, `house.guest_host`, Zelle Φ), der Antreiber liest das Blatt, `melody.elysia_home` (`elysia_home_0`),
   Stufe `done`, `Chapter.mark("act6")` und Beat `act6_home` still in einem Block.
+- Tanz und Plan (Akt VI, R11): `MarketDance` (`world/levels/akt6/market_dance.gd`, `MarktScene` hängt es mit
+  `elysia.returned` an) dreht die Spielerin auf den zwei Marmorfeldern des Marktes in Vierteldrehungen und hüpft nur mit
+  „Bildschirmwackeln“, wenn der Cue `dance_floor` den Wunsch `elysia.dance_asked` gesetzt hat; am Ende Facette
+  `aliveness` und `elysia.danced`, kein Beat. `PlanHour` (`world/levels/akt6/plan_hour.gd`, `HausScene` hängt es an)
+  spielt `plan_sit`, wenn sie sich bei offener Quest `side_house_plan` auf den Teppich am Kamin setzt (nach dem Gleiten
+  zum Sitz); die Karte `markt` trägt den Boden der Felder gebacken, nichts sonst ist neu.
 - Der Durchlauf (Akt VI, R9): `tools/autopilot/akt6_full.json` spielt den ganzen Akt von `v2_akt5_end` ohne
   Voreinstellung (Marken in `check.sh`, Messung `tools/writing/calibration_akt6.json`); sein letzter Autosave ist
   der eingefrorene Stand `tests/fixtures/saves/v2_akt6_end.json`, der als Ende des Spiels zählt (`Chapter.LAST`).

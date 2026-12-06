@@ -211,26 +211,26 @@ Aufstehen mit der Suppe), den Riss am Rand des Bildes, der nichts fragt, und den
 Das Log gibt den Weg: **174 Sekunden** Spielzeit (der Stand trägt 1.187 davon schon), 67 mit offenem Gespräch, 135 geklickte Zeilen (**58 %** der 232 Zeilen von Akt VI zur Zeit von R9, wie `calibrate.py` zählt: auch
 Zweige, die der Lauf nicht nimmt, und die Antworten) und 8.524 Pixel Luftlinie, die der Autopilot springt statt geht. Der Weg ohne Lesen ist damit 107 Sekunden plus 97 für die Sprünge, **3,4 Minuten**.
 
-| Tempo | Akt VI |
+| Tempo | Akt VI (Stand R11, 270 Zeilen) |
 |---|---|
-| langsam | 16,3 min |
-| normal | 12,8 min |
-| schnell | 10,6 min |
-| Obergrenze (alles gesehen, langsam, Pause 2 s, Umweg ×2,5) | 30,0 min |
+| langsam | 17,0 min |
+| normal | 13,3 min |
+| schnell | 10,9 min |
+| Obergrenze (alles gesehen, langsam, Pause 2 s, Umweg ×2,5) | 31,4 min |
 
-(Stand R9: 232 Zeilen, 15,3 / 12,1 / 10,1 / 28,0 Minuten. Seit R10 zählt das Modell die 23 Zeilen der Sammelstücke mit (255 Zeilen); der Lauf `akt6_full.json` spielt sie nicht, darum bleiben Weg und Messung des Laufs unverändert, und nur die Spalte der Zeilen wächst. Der Autopilot sah 135 von 255 Zeilen, **53 %**; die Dichte liegt bei 19,9 Zeilen je Minute.)
+(Stand R9: 232 Zeilen, 15,3 / 12,1 / 10,1 / 28,0 Minuten. Seit R10 zählt das Modell die 23 Zeilen der Sammelstücke mit (255 Zeilen), seit R11 auch die 15 von Tanz und Plan (270 Zeilen, 17,0 / 13,3 / 10,9 / 31,4 Minuten); der Lauf `akt6_full.json` spielt sie nicht, darum bleiben Weg und Messung des Laufs unverändert, und nur die Spalte der Zeilen wächst. Der Autopilot sah 135 von 270 Zeilen, **50 %**; die Dichte liegt bei 20,3 Zeilen je Minute.)
 
 `python3 tools/writing/calibrate.py --akt6` zeigt die Tabelle, `--record-akt6 <Log>` schreibt `calibration_akt6.json` neu (nach einem neuen Segment den Lauf wiederholen), `--akt6 --log <Log>`
 passt das Modell an einen echten Durchlauf an (gezählt ab dem Beat `act6_morning`). Dazu vier Befunde:
 
-- **Der Plan rechnet mit 75 Minuten für Akt VI, das Modell mit 10 bis 15.** Akt VI hat die wenigsten Zeilen (255 mit den Sammelstücken von R10, Akt III: 272) und nach Akt III das kürzeste Modell (keine neue Karte, ein Weg von 3,4 Minuten
-  gegen 7,8 in Akt V; kürzer sind nur der Weg von Akt III mit 2,5 und der von Akt I mit 3,3 Minuten). Die Lücke zu den 75 Minuten ist mit rund 6-fach die mittlere (Akt V rund 4-fach, Akt IV und II rund 5-fach, Akt I rund 7-fach, Akt III rund 8-fach). Der äußerste Eckfall gibt 28;
+- **Der Plan rechnet mit 75 Minuten für Akt VI, das Modell mit 11 bis 17.** Akt VI hat die wenigsten Zeilen (270 mit den Sammelstücken von R10 sowie Tanz und Plan von R11, Akt III: 272) und nach Akt III das kürzeste Modell (keine neue Karte, ein Weg von 3,4 Minuten
+  gegen 7,8 in Akt V; kürzer sind nur der Weg von Akt III mit 2,5 und der von Akt I mit 3,3 Minuten). Die Lücke zu den 75 Minuten ist mit rund 6-fach die mittlere (Akt V rund 4-fach, Akt IV und II rund 5-fach, Akt I rund 7-fach, Akt III rund 8-fach). Der äußerste Eckfall gibt 31;
   dein Durchlauf legt Anteil, Pause und Umweg fest. Dass Akt VI leicht ist, gehört zum Bogen (Bible §45: die Rückkehr ist die Erholung, nicht der Höhepunkt); die Minuten, die der Plan darüber hinaus
   nennt, sind Warten und Bleiben, die das Spiel nicht zählt (das Sitzen am Tisch ist unbegrenzt, `stay_calm`).
-- **Der Autopilot sieht 58 % der Zeilen** (Akt V: 68 %): die Gärtnerin, der Wirt und der Dichter haben Antworten und Zustände, die der Lauf nicht nimmt (das Annehmen und das Ablehnen des Kompliments, das
+- **Der Autopilot sieht 50 % der Zeilen** (Akt V: 68 %; 58 % waren es mit den 232 Zeilen von R9): die Gärtnerin, der Wirt und der Dichter haben Antworten und Zustände, die der Lauf nicht nimmt (das Annehmen und das Ablehnen des Kompliments, das
   Tanzen, das Schweigen, die Antworten der Facetten). Was der Lauf nicht sieht, steht unter den GUT-Tests der Segmente (`DialogueWalk`, `BoxAnswers.pick`): die anderen Antworten
   der Gärtnerin und des Wirts, das Ablehnen des Kompliments, die Heimkehr ohne den Wirt, der Ausgang ohne Aufstehen.
-- **Die Textdichte liegt bei 19,1 Zeilen je Minute** (Akt V: 16,0; Akt IV: 21,5; Plan 9.6: 6): Die Dichte liegt unter den Akten I bis IV (21,5 bis 25,9) und über Akt V: Akt VI hat wenig Weg, aber auch Zeit ohne Zeile. Sie tragen
+- **Die Textdichte liegt bei 20,3 Zeilen je Minute** (Akt V: 16,0; Akt IV: 21,5; Plan 9.6: 6): Die Dichte liegt unter den Akten I bis IV (21,5 bis 25,9) und über Akt V: Akt VI hat wenig Weg, aber auch Zeit ohne Zeile. Sie tragen
   die Heimkehr (der Wirt kommt und setzt sich, Elysias Lied von gut zehn Sekunden) und das Sitzen am Tisch, das der Lauf nach drei Angeboten beendet und ein Spieler nicht muss.
 - **Der Lauf ist der eingefrorene Stand `v2_akt6_end.json`:** sein letzter Autosave, im Haus nach dem Ende (`chapter.act6`, Quest `done` mit acht Stufen, die acht Facetten, 321 Flags, vier
   Beziehungen: Tess `close`, Mira, Orin und Lio `familiar`, der Wirt am Kamin, die Suppe in der Tasche). Der Stand wird nie von Hand geändert; `test_save_policy` prüft, dass er ohne Reparatur lädt

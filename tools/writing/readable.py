@@ -61,6 +61,8 @@ PREFIX = {
     "akt6/aufstehen": "R6-",
     "akt6/ausgang": "R7-",
     "akt6/sammlung": "R10-",
+    "akt6/tanz": "R11a-",
+    "akt6/plan": "R11b-",
     "akt6/heimkehr": "R8-",  # Act V has a heimkehr.dialogue too (akt5/heimkehr): the folder keeps it apart
 }
 # The order in which the slice plays its places; other files follow by name.

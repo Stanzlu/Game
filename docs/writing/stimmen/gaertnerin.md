@@ -5,7 +5,7 @@
 **Beleg in Akt VI (R3, `content/dialogue/akt6/garten.dialogue`):** 15 Zeilen als Gärtnerin in `gardener_back`, `gardener_gift`, `gardener_keep` und `gardener_again` (Ø 10,0 Wörter statt 12,0, 2,3 Sätze je Zeile statt 3,2, **kein „!“** statt fünf von fünfzehn),
 dazu die Erzählzeilen um sie (Tasche, Hand, Schmetterlinge). Sie ist **ruhiger, nicht anders**: dieselben Mittel (der Name, „Ich wusste es“, Doppelungen wie „Golden. Und komplimentig.“, „immer“), nur leiser und kürzer. Die vierte Zeile von `gardener_back`
 ist wortgleich mit `el_gard_ret_3`, jetzt ohne Anlass (der Humor aus der Form); die Spielerin nimmt das Kompliment (`gardener_gift`, laut, mit allem, was dazugehört) oder lässt es liegen (`gardener_keep`: „Es hält. Es läuft nicht weg.“),
-und sie lobt keinen der beiden Wege und bedauert keinen. In `gardener_again` liest sie die Facette der Lebendigkeit (ohne das Wort): wer am Becken war, bekommt „Ich wusste es, bevor du es gesagt hast.“ und einen Satz über das Wasser, nie einen
+und sie lobt keinen der beiden Wege und bedauert keinen. In `gardener_again` liest sie die Facette der Lebendigkeit (ohne das Wort): wer am Becken war oder auf dem Markt getanzt hat, bekommt „Ich wusste es, bevor du es gesagt hast.“ und einen Satz über ein Wort, nie einen
 über die Spielerin.
 
 ## Funktion
@@ -43,7 +43,7 @@ reicht dasselbe Kompliment ohne Anlass (annehmen oder liegen lassen, beides glei
 - `el_gard_ret_5` „Die Truhe am Weltenbaum hast du ja schon geöffnet. Natürlich hast du das. Sie war für dich.“
 - `el_gard_ret_6` „Ach, und der Brunnen am Becken. Er plätschert ein kleines bisschen zu leise. Schaust du nach?“
 - `gar_gift_2` „Golden. Und komplimentig. Es leuchtet so gern.“
-- `gar_again_7` „Nass. Und wässerig. Das kann es besonders gut.“
+- `gar_again_7` „Albern. Und ein bisschen albernder. Das kann es besonders gut.“
 
 ## Gegenbeispiele
 

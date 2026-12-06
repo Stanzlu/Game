@@ -71,7 +71,7 @@ Nur die Späne am Boden liegen, wie sie gefallen sind. [ID:hk_bench_4] [#draft]
 # Decor haus/plan_board (Karte, Zelle Y, Wandzelle zwischen Regal und Fenster): ein Blatt mit einem roten Streifen oben und fünf Zeilen, links
 # je ein roter Block (die Uhrzeit), daneben ein Text ohne Buchstaben (der Posten), am Ende jeder Zeile ein roter Strich. Was auf dem Blatt
 # steht, sagt nur der Text; das Bild zeigt nichts Lesbares. Die fünf Posten: Tee, Aussicht, Pausen, Katze und Besuch. Die Katze und der
-# Besuch hat er nicht in der Hand, und er schreibt es hin. Ein Posten fürs Nichtstun ist es nicht: das gehört dem Nachspiel (Bible §42).
+# Besuch hat er nicht in der Hand, und er schreibt es hin. Ein Posten fürs Nichtstun ist es hier nicht; in Akt VI (R11) zieht er auf dem Blatt einen Kasten für einen Gast.
 # Gezählt werden nur die Minuten eines Tees, nie Besuche oder Tage (Bible §52). Die letzte Zeile gilt nach dem Besuch.
 
 ~ plan_board
