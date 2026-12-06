@@ -20,7 +20,8 @@ on a solid row of the grid, with solid plot behind it as deep as its roof is hig
 
 Hand-written head (meta, legend) stays; only the [map] block is replaced. Since G1 (Act V) the strasse also has, after chapter.act4,
 a door in the notch at its northern edge (the brook comes out of the forest there) into the mountains, a chalk arrow at the signpost and
-three cairns along the brook's west bank (props on meadow cells, so the baked ground and its stamp stay).
+three cairns along the brook's west bank (props on meadow cells, so the baked ground and its stamp stay). Since M1 (Act VII) it has, after
+chapter.act6, a door in its southern bay to the coast with two cart ruts in front of it (the same).
 
 Usage: python3 tools/art/layout_akt4_maps.py strasse|stadt [--write]
 Afterwards re-run tools/art/bake_ground.py content/maps/<map>.txt (once the layout is final: ADR-068).
@@ -71,6 +72,12 @@ PASS_DOOR = (56, 3)
 PASS_ARRIVAL = (56, 4)
 ARROW_CELL = (82, 33)
 PASS_CAIRNS = ((59, 22), (60, 14), (60, 7))
+# Act VII, M1: after chapter.act6 a door in the southern bay (row 52, x 83 to 87) leads on a cart track to the coast (kueste), the arrival from it one
+# cell north of the door; two cart ruts lie on the meadow in front of it (the first has a cue). Again meadow cells of the old stamp, `if chapter.act6`, no
+# catalog shadow: strasse is not baked again.
+SALT_DOOR = (85, 52)
+SALT_ARRIVAL = (85, 51)
+SALT_RUTS = ((82, 49), (87, 49))
 
 
 def _centerline(points, widths=None):
@@ -363,6 +370,10 @@ def build():
     # ---- Act V, G1: the door into the mountains, the arrival from it, the chalk arrow and the cairns of the way north (set last: the scatter above is
     # unchanged, so nothing of the baked ground moves)
     for glyph, (x, y) in (("D", PASS_DOOR), ("r", PASS_ARRIVAL), ("8", ARROW_CELL)) + tuple(("K", cell) for cell in PASS_CAIRNS):
+        assert g.get(x, y) == ".", (glyph, x, y, g.get(x, y))
+        put(glyph, x, y)
+    # ---- Act VII, M1: the door to the coast, its arrival and the cart ruts (set last, like the door to the pass)
+    for glyph, (x, y) in (("A", SALT_DOOR), ("c", SALT_ARRIVAL), ("G", SALT_RUTS[0]), ("I", SALT_RUTS[1])):
         assert g.get(x, y) == ".", (glyph, x, y, g.get(x, y))
         put(glyph, x, y)
     build.shortfall = shortfall

@@ -1,0 +1,102 @@
+; Akt VII, M1: die Küste (Klasse M, ADR-068, ADR-075). Von der Straße führt eine Tür in der südlichen Bucht in einen Wald, der Karrenweg dahinter schlängelt sich nach Südwesten zu den Dünen, und vom Rand
+; der Dünen sieht man das Meer zum ersten Mal. Das Land liegt im Osten und im Norden (Wiese, Dünen mit Strandhafer, ein Wald schließt die Karte), das Meer im Westen: der Wind kommt von Westen, und der Morgen sagt nur, dass er aus
+; einer Richtung kommt, nie wohin. Der Strand ist zehn Zellen breit und wird in der Bucht im Süden sechzehn breit: dort bleibt ein Stück Sand frei (M2, Miras Boot), nichts steht darauf. Das Meer beginnt als Flachwasser,
+; begehbar bis zum Knie (z, Oberfläche water), und drei Zellen weiter ist es tief und eine Wand (Z): der Rückfall der feineren Ufer-Kollision (KNOWN_ISSUES #15), kein harter Rand mitten im Gehen. Ein Steg aus Planken (y) führt
+; über das Tiefwasser hinaus, an seinem Ende stehen zwei Pfosten. Im Norden des Strandes steht ein Leuchtturm ohne Licht, auf den Dünen ein Netz, zum Trocknen aufgehängt und vergessen. Treibholz, Muscheln, Tang auf dem nassen
+; Sand und eine halb vergrabene Kiste streut der Generator. Keine Figur: Mira kommt mit M2.
+; Layout: tools/art/layout_akt7_maps.py kueste --write (ersetzt den [map]-Block), danach tools/art/bake_ground.py content/maps/kueste.txt. Streuregeln sind Laufzeit-Meta und brauchen keinen neuen Bake.
+[meta]
+style = "tal"
+ground = "res://assets/generated/maps/kueste_ground.png"
+water = "res://assets/generated/maps/kueste_water.png"
+scatter = [{"sprite": "tal/grass_tuft", "on": ".", "density": 0.24, "spacing": 11, "clump": 52}, {"sprite": "tal/wildflowers", "on": ".", "density": 0.06, "spacing": 16}, {"sprite": "tal/pebbles", "on": ",", "density": 0.3, "spacing": 10}, {"sprite": "tal/ks_marram", "on": ".", "near": "s", "radius": 2, "density": 0.08, "spacing": 12}, {"sprite": "tal/bush", "on": ".", "near": "h", "radius": 1, "density": 0.1, "spacing": 22}, {"sprite": "tal/leaves", "on": ".", "near": "TC", "radius": 1, "density": 0.3, "spacing": 10}, {"sprite": "tal/grass_tuft", "on": ",", "near": ".", "radius": 1, "density": 0.2, "spacing": 10}]
+[legend]
+. = {"atlas": [0, 0], "surface": "grass", "paint": "grass"}
+, = {"atlas": [2, 0], "surface": "dirt", "paint": "path"}
+s = {"atlas": [2, 0], "surface": "sand", "paint": "sand"}
+h = {"atlas": [4, 0], "surface": "grass", "solid": true, "paint": "hedge"}
+; das Meer: Flachwasser (z, begehbar bis zum Knie) und Tiefwasser (Z, eine feste Kante), beides gebacken als Meer; der Steg (y) ist begehbares Holz über beidem
+z = {"atlas": [3, 0], "surface": "water", "paint": "sea"}
+Z = {"atlas": [5, 0], "surface": "water", "solid": true, "paint": "sea"}
+y = {"atlas": [6, 0], "surface": "wood", "paint": "planks_h"}
+; Wald und Wiese: Bäume (T, C), Gebüsch (u), hohes Gras (g), Fels (R auf Gras, r auf Sand)
+T = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/tree"}}
+C = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/tree_crooked"}}
+u = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/bush"}}
+g = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/tall_grass"}}
+R = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rock"}}
+r = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rock"}}
+; Strandhafer auf den Dünen (M auf Sand, m auf Gras), was das Meer liegen ließ: Treibholz (W), Muscheln (X), Tang auf dem nassen Sand (x), eine halb vergrabene Kiste (K)
+M = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_marram"}}
+m = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_marram"}}
+W = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_driftwood"}}
+X = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_shells"}}
+x = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_weed"}}
+K = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_crate", "cue": "crate", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 24}}
+; die Tür zurück zur Straße (die Spielerin kommt eine Zelle südlich davon an, die Marke der Straße heißt spawn_salzweg), die Ankunft von der Straße und der Start bei --start=kueste
+D = {"ground": ",", "prop": "res://world/props/door.tscn", "params": {"target": "strasse", "spawn": "salzweg", "auto": true, "size": [5, 1]}}
+d = {"ground": ",", "marker": "spawn_land"}
+@ = {"ground": ".", "marker": "player_spawn"}
+; was an der Küste zu sehen ist: der Rand der Dünen mit der ersten Ansicht des Meeres (unsichtbar), der Steg (ein Ort zum Stehen am Ende, unsichtbar), zwei Pfosten, der Leuchtturm, das Netz
+1 = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"cue": "sea_first", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 26, "talk_when": {"coast.sea_seen": {"dialogue": "res://content/dialogue/akt7/weg.dialogue", "cue": "sea_again"}}}}
+2 = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"cue": "pier", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 22}}
+Q = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_pier_post"}}
+L = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_lighthouse", "cue": "lighthouse", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 30}}
+A = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_net_rack", "cue": "net", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 28}}
+[map]
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhh..D..hhhhhhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhh........hhhhhhh.hhhhhhhhhhh..,d,.....hhh.hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssshhhhhhhh.....................hhhhhhh...,,,.........hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssrssssMss..hhh.........................hhhh....,,,.........hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssWsssrsssss.....................................,,..........hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzxsxsssKssssssr.........g..........................,,,.........hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssMrs....................T....u.........,,,...u......hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssXs...s.......u............................,,,..........hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssss.ssML....................R.....u......,,,........u.hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssMs....................................,,,...........hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsXsssssssss..................................,,,,............hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssWWsssssss...m....................u.......,,,,,.............hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssM..............................,,,,,,..............hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssWsWXssss.....g.....g................,,,,,,...........g....hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssss...........................,,,,...................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssss....................g.g..,,,,,....................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssMs.........................,,,,......................hhhhhhh
+ZZZZZZZZZZQyyyyyyyyyyyyyyyyyssssssss.....mm.T................,,,,,.......................hhhhhhh
+ZZZZZZZZZZyy2yyyyyyyyyyyyyysssssMMM.........................,,,,...u..............T......hhhhhhh
+ZZZZZZZZZZQyyyyyyyyyyyyyyyysssssssX.......................,,,,,..............u......R...hhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssss.......m...............,,,,...........................hhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssss.............A.......,,,,,...........................hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzsssssssssMss...................,,,,,.............................hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzssssssssssss.........g........,,,,,...................u....g.....hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzsssssWsssMsM......m........,,,,,,.....................u..........hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzsssssssssss.............,,,,,,,................................T.hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzsssssssssss.......,,,,,,,,,,,......R..............................hhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsxssssss1ss..ss.,,,,,,,,,,.......................................hhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssss..sss.,,,,.............................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssMssMss.......g.......gg...@.................C...........hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssMss..................................................hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...................................................hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssMs..m......u.........................................hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssssss......T.............................g.....g..g....hhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss....g..............................................hhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss.m........g..........................................hhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssss......................................g..Tg.....T..hhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss.......g.R..........................................hhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss..............R....................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...................................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...................................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss...................u.............C.................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss...................................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssm.....m............................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssMss.....g.........gC......................R......T.hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...............................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss.......C..............T.......................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsXssWXsssssMMs...............................ug.............hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssMsss............g.................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsxsWssssshssss........u..........hhhh...........g..........hhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssshhhss.................hhhhhhhh..g................hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssXshhhhhhhhhhhhhhhhhhhh.......hhhhhhhhhhhhhhhhhhh....g...hhhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhh....hhhhhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh

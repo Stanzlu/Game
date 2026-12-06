@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cj4d3wtcuw5bb"
+path="res://.godot/imported/weg.dialogue-6a686152cb2612e375f00480796d765a.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt7/weg.dialogue"
+dest_files=["res://.godot/imported/weg.dialogue-6a686152cb2612e375f00480796d765a.tres"]
+
+[params]
+
+defaults=true

@@ -194,6 +194,7 @@ func test_a_game_after_the_end_finds_the_fire_as_it_stood_and_plays_nothing_agai
 	WorldState.set_flag("house.guest_host")
 	WorldState.set_flag("chapter.act6")
 	Beat.mark(ReturnHomecoming.BEAT)
+	Beat.mark("act7_morning")  # the day after the end is Act VII's (M1): told already
 	var scene := await _house()
 	await wait_physics_frames(120)
 	assert_not_null(_first(scene, "host_home"), "he sits at the fire")
@@ -262,7 +263,7 @@ func test_the_walk_ends_on_done_with_its_journal_and_the_song_has_its_caption_an
 		assert_false(line.contains(word), "no %s" % word)
 	for digit: String in "0123456789":
 		assert_false(line.contains(digit), "numbers are written out")
-	assert_eq(Chapter.LAST, "act6", "the last chapter of the build")
+	assert_ne(Chapter.LAST, "act6", "the day after goes on to the sea (Act VII, M1)")
 	assert_true(FileAccess.file_exists("res://assets/generated/sfx/elysia_home_0.wav"))
 	assert_eq(AudioDirector.CAPTIONS.get("elysia_home"), "CAPTION_ELYSIA_HOME")
 	assert_ne(tr("CAPTION_ELYSIA_HOME"), "CAPTION_ELYSIA_HOME")

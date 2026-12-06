@@ -358,8 +358,8 @@ class Baker:
         yy, xx = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
         bend = centered(self.noise((24, 9), 2)) * 3.2 + centered(self.noise(6, 1)) * 0.6
         crest = np.sin((xx / RIPPLE_PERIOD + bend) * np.pi * 2.0)
-        v = 0.56 + 0.06 * centered(self.noise(16)) + 0.035 * centered(self.noise(5, 1)) + 0.05 * crest
-        self.put(sd, "sand", v, contrast=5.0)
+        v = 0.56 + 0.05 * centered(self.noise(16)) + 0.02 * centered(self.noise(5, 1)) + 0.028 * crest
+        self.put(sd, "sand", v, contrast=4.0)
         b = pa.BAYER4[np.arange(self.h)[:, None] % 4, np.arange(self.w)[None, :] % 4]
         if sea.any():
             wet = sd & near(sea, WET_SAND)

@@ -20,10 +20,10 @@ import pixelart as pa
 from pixelart import ramp
 
 DRIFT = ramp("#403b36", "#6c6256", "#9a8f7e", "#c6bba5", "#e8dfcb")  # wood the sea has bleached and the sun has dried
-MARRAM = ramp("#3d4a2b", "#5f7038", "#8a9a52", "#b3bb70", "#dcd896")  # beach grass: grey-green, yellowing at the tips
+MARRAM = ramp("#56663a", "#7a8d4a", "#a3b15f", "#c6cd82", "#e6e3a8")  # beach grass: grey-green, yellowing at the tips
 SHELL = ramp("#8a6e5a", "#c9a98f", "#ecd6c0", "#fff2e2")
 SHELL_PINK = ramp("#8e5a5a", "#c98c88", "#eab8ae", "#fde0d6")
-WEED = ramp("#1c2418", "#2f3a22", "#4a5630", "#6e7a44")  # dried weed, dark olive
+WEED = ramp("#2c3620", "#455230", "#66763f", "#8d9b58")  # dried weed, dark olive
 WASH = ramp("#6a6764", "#98938e", "#c6c0b6", "#e6e0d3", "#f6f1e5")  # lime-wash on stone, weathered
 WASH_BAND = ramp("#35272a", "#5a3d3a", "#80574a", "#a67a62")  # the dark band the sea air has made of the old red one
 LANTERN_GLASS = ramp("#0d171d", "#16262e", "#233a44", "#36525e")  # dark glass: no light behind it
@@ -61,14 +61,14 @@ def marram(ms, seed):
     blades = int(rng.integers(9, 13))
     for k in range(blades):
         base = 8.0 + rng.uniform(-3.0, 3.0)
-        height = rng.uniform(9.0, 17.0)
+        height = rng.uniform(7.0, 14.0)
         lean = rng.uniform(0.15, 0.5) + 0.12 * (base - 8.0) / 3.0  # they all bend east, a hair more at the edges
         tone = rng.uniform(0.0, 1.0)
         for step in range(int(height)):
             t = step / height
             x = base + lean * step + 1.4 * t * t * height * 0.1
             y = 20 - step
-            col = MARRAM[min(4, 1 + int(tone * 1.5) + (1 if t > 0.55 else 0) + (1 if t > 0.85 else 0))]
+            col = MARRAM[min(4, 1 + int(tone * 1.5) + (1 if t > 0.5 else 0) + (1 if t > 0.8 else 0))]
             _px(c, int(round(x)), int(y), col)
             if t < 0.45 and step % 2 == 0:
                 _px(c, int(round(x)) + 1, int(y), MARRAM[0 if t < 0.2 else 1])
@@ -265,23 +265,25 @@ def lighthouse(ms):
 
 
 def cart_ruts(ms):
-    """The ruts of a cart on a dry road: two furrows that run side by side, dark in their bottoms and lit on the ridge between,
-    a few pebbles thrown to the sides, the ends thinning out. Flat; 72 x 20, anchor (36, 10). Nothing is written on it."""
+    """The ruts of a cart on a dry road, running north to south: two furrows side by side, dark in their bottoms and lit on the
+    ridge between, a few pebbles thrown to the sides, the ends thinning out. Flat; 20 x 72, anchor (10, 36). Nothing is written
+    on it."""
     rng = np.random.default_rng(3141)
     st = pa.STYLES["tal"]
-    c = ms.Canvas(72, 20)
-    bend = 1.4 * np.sin(c.xx / 11.0 + 0.6)
-    for y0 in (4.5, 12.5):
-        furrow = (np.abs(c.yy + 0.5 - y0 - bend) < 1.5) & (c.xx >= 2) & (c.xx < 70)
-        thin = pa.BAYER4[np.arange(20)[:, None] % 4, np.arange(72)[None, :] % 4] < np.clip(np.minimum(c.xx - 2, 70 - c.xx) / 10.0, 0, 1)
-        furrow &= thin
-        c.paint(furrow, st["path"], 0.12 + 0.1 * (pa.value_noise(20, 72, 3, rng) - 0.5), dither=False)
-        edge = (np.abs(c.yy + 0.5 - y0 - bend - 1.7) < 0.9) & (c.xx >= 2) & (c.xx < 70) & thin
+    c = ms.Canvas(20, 72)
+    along, across = c.yy, c.xx
+    bend = 1.4 * np.sin(along / 11.0 + 0.6)
+    bayer = pa.BAYER4[np.arange(72)[:, None] % 4, np.arange(20)[None, :] % 4]
+    thin = bayer < np.clip(np.minimum(along - 2, 70 - along) / 10.0, 0, 1)
+    for x0 in (4.5, 12.5):
+        furrow = (np.abs(across + 0.5 - x0 - bend) < 1.5) & (along >= 2) & (along < 70) & thin
+        c.paint(furrow, st["path"], 0.12 + 0.1 * (pa.value_noise(72, 20, 3, rng) - 0.5), dither=False)
+        edge = (np.abs(across + 0.5 - x0 - bend - 1.7) < 0.9) & (along >= 2) & (along < 70) & thin
         c.paint(edge & ~furrow, st["path"], 0.9, dither=False)
-    ridge = (np.abs(c.yy + 0.5 - 8.5 - bend) < 1.1) & (c.xx >= 4) & (c.xx < 68)
-    c.paint(ridge & (pa.value_noise(20, 72, 2, rng) > 0.5), st["path"], 0.78, dither=False)
+    ridge = (np.abs(across + 0.5 - 8.5 - bend) < 1.1) & (along >= 4) & (along < 68)
+    c.paint(ridge & (pa.value_noise(72, 20, 2, rng) > 0.5), st["path"], 0.78, dither=False)
     for _ in range(7):  # pebbles thrown to the sides
-        _px(c, int(rng.integers(3, 69)), int(rng.integers(1, 19)), st["path"][4])
+        _px(c, int(rng.integers(1, 19)), int(rng.integers(3, 69)), st["path"][4])
     return c
 
 
@@ -298,7 +300,7 @@ def build(ms):
     ms.save("tal", "ks_pier_post", pier_post(ms), (4, 26), shape={"circle": 3, "offset": [0, -2]}, shadow=[5, 2])
     ms.save("tal", "ks_net_rack", net_rack(ms), (26, 38), shape={"rect": [46, 5], "offset": [0, -3]}, shadow=[22, 3])
     ms.save("tal", "ks_lighthouse", lighthouse(ms), (20, 108), shape={"rect": [24, 10], "offset": [0, -5]}, shadow=[17, 4])
-    ms.save("tal", "ks_cart_ruts", cart_ruts(ms), (36, 10), flat=True)
+    ms.save("tal", "ks_cart_ruts", cart_ruts(ms), (10, 36), flat=True)
 
 
 def preview(path):

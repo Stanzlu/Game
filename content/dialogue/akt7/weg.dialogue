@@ -1,0 +1,79 @@
+# Der Weg zum Meer, Akt VII, Segment M1 (docs/akt7/REGIONSBRIEFE.md, Voreinstellungen O1, O3, O12, O13, O17; Bible §13, §37, §40, §45). "Weiter" nach dem stillen Ende von Akt VI beginnt den Tag danach: klar, mit Wind, der aus einer
+# Richtung kommt (Westen), nie wohin. Dinge bewegen sich, die sich sonst nicht bewegen (das Kräuterbündel unter dem Balken, die Ecke des Blattes an der Wand), die Muschel an der Plane im Tal hängt, wo sie hing. Nichts wird verlangt,
+# nichts gedeutet, kein Auftrag. Auf "Zum Meer" folgt kein Witz (Stilbuch): der Humor des Segments sitzt in den Dingen, die nicht verstanden werden (das Blatt kommt nicht weiter, der Leuchtturm hat Feierabend), nie im ersten Blick auf
+# das Wasser. Keine Figur spricht und keine ist zu sehen: Mira ist an der Küste, aber erst M2 trifft sie. Alle Cues sind Dinge; Zeilen ohne Sprecher sind Erzählung (ohne Doppelpunkt, Frage, Ausruf und Auslassung), Zahlen sind
+# ausgeschrieben. Das Wort für das Ziel steht nur dort, wo ein Ding es zeigt; die Zeilen sagen nie, was die Spielerin dort soll. Gesetzt wird allein coast.sea_seen am Ende von sea_first (die Szene liest es, Beat kueste_view);
+# die Szene setzt sonst alles (die Stufe coast der Heldenquest, die Beats act7_morning, kueste_enter).
+
+# --- Der Tag danach, im Haus ----------------------------------------------------------------------------------------------------
+# Die Szene spielt es einmal, wenn "Weiter" im Haus beginnt. Gültig in jedem Zustand des Hauses (der Antreiber an der Werkbank, die Katze, Gäste, ein Stuhl mehr, Kerzen oder keine): das Fenster, das Kräuterbündel und das Blatt sind
+# immer da. Der Wind kommt von Westen und das Haus nimmt ihn, wie es alles nimmt. Kein Wort über gestern, den Weg oder das Wasser.
+
+~ morning_house
+Das Fenster ist klar, und der Himmel dahinter hat sich für heute nichts vorgenommen. [ID:weg_morn_1] [#draft]
+Das Kräuterbündel unter dem Balken schwingt, obwohl keine Tür offen steht. Es hängt schräg, als hörte es jemandem zu. [ID:weg_morn_2] [#draft]
+An der Wand hebt sich die Ecke des Blattes, legt sich hin und hebt sich wieder, ohne dass es weiterkommt. [ID:weg_morn_3] [#draft]
+Der Wind kommt von Westen. Er findet die Ritzen im Fensterrahmen und bringt einen Geruch mit, den das Haus nicht kennt. [ID:weg_morn_4] [#draft]
+Auf dem Tisch steht nichts, das heute getan sein will. [ID:weg_morn_5] [#draft]
+=> END
+
+# --- Der Tag danach, draußen -----------------------------------------------------------------------------------------------------
+# Dasselbe, wenn "Weiter" im Tal beginnt (wer das Haus nach dem Ende von Akt VI verlassen und dort gespeichert hat). Gültig mit und ohne Trieb im Beet, mit und ohne Katze: die Plane hängt noch an ihren Pflöcken (Akt VI ließ sie stehen)
+# und die Muschel an ihrer Schnur, so wie die Spielerin sie sah (tal_shell_1). Der Wind kommt von Westen, mehr sagt der Morgen nicht.
+
+~ morning_valley
+Das Gras liegt in einer Richtung, als hätte jemand es von Westen her glattgestrichen. [ID:weg_vmorn_1] [#draft]
+An der Plane hängt die Muschel an ihrer Schnur, wo sie gehangen hat. Der Wind dreht sie ein Stück und lässt sie dann so. [ID:weg_vmorn_2] [#draft]
+Der Bach läuft wie gestern, nur mit einem hellen Streifen darin, der von links kommt. [ID:weg_vmorn_3] [#draft]
+Die Hecke neigt sich nach Osten, jeder Zweig einzeln und alle zugleich. [ID:weg_vmorn_4] [#draft]
+=> END
+
+# --- Die Karrenspuren an der Straße ----------------------------------------------------------------------------------------------
+# Die Tür in der südlichen Bucht der Straße (S1) erscheint mit chapter.act6; davor liegen zwei Karrenspuren auf der Wiese, ein Ding zum Ansehen, kein Pfeil und kein Marker. Sie sagen, dass hier etwas Schweres gefahren wurde und dass der
+# Weg alt ist, nicht wohin er führt. Der Name des Weges (Salzweg, die Marke heißt so) steht nirgends im Text. Nichts gesetzt.
+
+~ salt_road
+Zwei Spuren von Karrenrädern laufen durch das Gras auf die Lücke in der Hecke zu, tief eingefahren, mit einem Streifen Gras in der Mitte. [ID:weg_salt_1] [#draft]
+Was hier gefahren wurde, war schwer und hatte keine Eile. Die Spuren halten die Linie, als hätte jemand sie mit dem Lineal gezogen und dann einen Ochsen darauf gesetzt. [ID:weg_salt_2] [#draft]
+Aus der Lücke kommt ein Zug Luft, der nach etwas riecht, das in der Stadt nicht vorkam. [ID:weg_salt_3] [#draft]
+=> END
+
+# --- Die erste Ansicht ------------------------------------------------------------------------------------------------------------
+# Vom Rand der Dünen: das Land hört auf und das Wasser fängt an, mehr nicht. Das Bild kommt zuerst (die Kamera zeigt es, sobald der Sand beginnt), die Zeile danach, und sie ist eine. Nichts wird erklärt, nichts versprochen, nichts gelobt, kein
+# Witz. Das Flag coast.sea_seen setzt dieser Cue am Ende, die Karte wählt beim zweiten Ansehen sea_again (talk_when): Setzer und Leser nie im selben Cue.
+
+~ sea_first
+Hinter den Dünen hört das Land auf, und das Wasser reicht bis an den Rand des Bildes und noch ein Stück darüber. [ID:weg_first_1] [#draft]
+do WorldState.set_flag("coast.sea_seen")
+=> END
+
+~ sea_again
+Das Wasser ist noch da. Es ist nicht weniger geworden. [ID:weg_again_1] [#draft]
+=> END
+
+# --- Der Steg, der Leuchtturm, das Netz, die Kiste -------------------------------------------------------------------------------
+# Vier Dinge an der Küste, jedes freiwillig und jedes Mal von vorn, nichts gesetzt, keine Figur. Der Steg wartet auf nichts Bestimmtes, der Leuchtturm hat kein Licht (und nirgends steht, warum), das Netz hängt zum Trocknen und ist
+# vergessen worden (die Spur der Welt, die M11 daraus macht, setzt hier nichts), die Kiste liegt halb im Sand. Humor aus den Dingen, nie aus der Spielerin.
+
+~ pier
+Der Steg geht ein Stück ins Wasser hinaus und hört dann auf. Die letzten Planken sind heller als die ersten, die Nägel dunkler. [ID:weg_pier_1] [#draft]
+An den beiden Pfosten am Ende ist ein Seil zweimal herumgelegt und endet lose. Es ist für etwas gedacht, das heute nicht da ist. [ID:weg_pier_2] [#draft]
+Unter den Planken schlägt das Wasser leise gegen das Holz, immer an derselben Stelle, als hätte es sich die gemerkt. [ID:weg_pier_3] [#draft]
+=> END
+
+~ lighthouse
+Der Leuchtturm steht auf den Dünen, weiß gekalkt, mit einem Band um die Mitte, das einmal rot war und es der Seeluft überlassen hat. [ID:weg_light_1] [#draft]
+Die Tür ist zu, die Fenster sind schmal, und oben, hinter dem Glas, spiegelt sich nur der Himmel. Es brennt nichts darin. [ID:weg_light_2] [#draft]
+Er steht da wie jemand mit Feierabend, dem keiner gesagt hat, bis wann. [ID:weg_light_3] [#draft]
+=> END
+
+~ net
+Zwei Pfähle tragen eine Stange, und an der Stange hängt ein Netz zum Trocknen, mit Korken an der oberen Leine. [ID:weg_net_1] [#draft]
+In der Mitte ist ein Loch, rund und ordentlich gerissen, und niemand hat es zugenäht. In den Maschen hängt ein Streifen Tang, trocken wie Papier. [ID:weg_net_2] [#draft]
+Wer es hier aufgehängt hat, ist nicht zurückgekommen, es abzunehmen. Das Netz wartet damit, ohne die Geduld zu verlieren. [ID:weg_net_3] [#draft]
+=> END
+
+~ crate
+Eine Kiste liegt halb im Sand, die Bretter grau, ein Seilende durch das Griffloch gezogen. Der Sand hat sie bis zur Hälfte behalten. [ID:weg_crate_1] [#draft]
+Ein Brett fehlt. Wo es war, ist es dunkel, und was darin lag, ist längst woanders gelandet. [ID:weg_crate_2] [#draft]
+=> END

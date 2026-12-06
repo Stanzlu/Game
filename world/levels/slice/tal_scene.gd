@@ -85,11 +85,18 @@ func _ready() -> void:
 	var morning_after := ReturnBeat.morning_due()
 	if morning_after:
 		ReturnBeat.prepare_morning()
+	# the day after the end of Act VI (Act VII, M1): a game saved here begins the day with its
+	# lines; the wind of the morning is an export, set before the world is built
+	var sea_morning := SeaBeat.morning_due()
+	if sea_morning:
+		SeaBeat.windy(self)
 	# the way back from the Bachlauf (B3) lands at the marker spawn_bach; super() clears the name
 	var from_bachlauf := SceneTravel.pending_spawn == "bach"
 	super()
 	if morning_after:
 		ReturnBeat.attach_morning(self, "morning_valley")
+	if sea_morning:
+		SeaBeat.attach_morning(self, "morning_valley")
 	if MiraLeaves.due():
 		MiraLeaves.attach(self)
 	# the way out of Elysia (Act VI, R7): the light is gone, and the valley says what stands there
