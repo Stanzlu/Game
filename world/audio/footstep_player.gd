@@ -1,11 +1,13 @@
 class_name FootstepPlayer
 extends AudioStreamPlayer2D
 ## Plays a footstep for a surface. Sound prefixes per surface; unknown surfaces fall back to dirt.
+## Sand (Act VII, the coast) is soft like grass and a little under dirt.
 
 const SURFACE_SOUNDS := {
 	&"grass": "footstep_grass",
 	&"tall_grass": "rustle",
 	&"dirt": "footstep_dirt",
+	&"sand": "footstep_sand",
 	&"stone": "footstep_stone",
 	&"wood": "footstep_wood",
 	&"puddle": "footstep_puddle",
@@ -19,6 +21,7 @@ const SURFACE_DB := {
 	&"grass": Vector2(-5.0, -1.0),
 	&"tall_grass": Vector2(-8.0, -4.0),
 	&"dirt": Vector2(-3.0, 1.0),
+	&"sand": Vector2(-4.0, 0.0),
 	&"stone": Vector2(-2.0, 2.0),
 	&"wood": Vector2(-2.0, 2.0),
 	&"puddle": Vector2(-1.0, 3.0),

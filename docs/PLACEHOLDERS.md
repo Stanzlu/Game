@@ -47,6 +47,7 @@ Alles aus eigenen Generatoren (Python mit numpy; Godot-Seite nur Daten), ohne fr
 | `assets/generated/sfx/fire_crackle.wav` (mit `.import`) | entfernt (nie aufgerufen; das Feuer ist das Bett `nature_fire_bed`) | – | – |
 | `assets/generated/sfx/*.wav` (alle Effekte außer den Naturklängen) | neu erzeugt, nach Lautheit je Gruppe normiert, gleiche Namen | `make_sfx.py`, `make_slice_sfx.py`, `loudness.py` | projekt-eigen |
 | `assets/placeholder/audio/{footstep_*,rustle_*}.wav` | neu erzeugt: −19 LUFS, Spitzen höchstens −6 dBFS | `tools/placeholders/make_placeholders.py` | projekt-eigen |
+| `assets/placeholder/audio/footstep_sand_0..7.wav` (mit `.import`; Akt VII, M1) | neu: Schritte auf Sand (weiches Nachgeben, ein Rieseln von Körnern), −19 LUFS wie alle Oberflächen | `tools/placeholders/make_placeholders.py` (`fall_sand`, als letzte Oberfläche, damit die Dateien der anderen gleich bleiben) | projekt-eigen |
 | `assets/generated/characters/{player,mira,elysian,antreiber,child,host}.png` | neu erzeugt: Gehzyklus mit vier Bildern, Scheitel im Rahmen; `mira.png` 96×1536 mit Zustand „work“ | `tools/art/make_character.py` | projekt-eigen |
 | `assets/generated/maps/{tal,antreiber_tal,antreiber_tal_bench,look_tal,look_wald}_ground.png` | neu gebacken: ruhigere Wiesen und Wege, Trampelpfad (Elysia bitgleich) | `tools/art/bake_ground.py`, `layout_slice_maps.py` | projekt-eigen |
 | `assets/generated/props/fx/raindrop.png` | 1×5 → 1×8 px | `tools/art/make_sprites.py` | projekt-eigen |

@@ -505,6 +505,15 @@ def fall_dirt(rng, strength):
                         (0.003, gain(grit, 0.35 * strength))])
 
 
+def fall_sand(rng, strength):
+    """Dry and soft (Act VII, the coast): the sand gives way under the sole and a hush of grains runs off it."""
+    give = lowpass(burst(rng, 0.07, 0.004, 0.02), 0.05)
+    hush = bandpass(burst(rng, 0.16, 0.01, 0.05), rng.uniform(2800, 3800), 0.5)
+    grit = grains(rng, 0.1, rng.randint(10, 18), 4200, 1.0, 0.0012)
+    return place(0.2, [(0, gain(give, 3.5 * strength)), (0.004, gain(hush, 1.5 * strength)),
+                       (0.01, gain(grit, 0.4 * strength))])
+
+
 def fall_stone(rng, strength):
     """Hard: a bright click, a short ring of the slab and a scuff of grit."""
     click = highpass(burst(rng, 0.012, 0.0002, 0.0025), 0.3)
@@ -541,6 +550,8 @@ def footstep(rng, surface):
         heel, tip = fall_grass(rng, 1.0), fall_grass(rng, toe)
     elif surface == "dirt":
         heel, tip = fall_dirt(rng, 1.0), fall_dirt(rng, toe * 0.8)
+    elif surface == "sand":
+        heel, tip = fall_sand(rng, 1.0), fall_sand(rng, toe * 0.8)
     elif surface == "stone":
         heel, tip = fall_stone(rng, 1.0), fall_stone(rng, toe)
     elif surface == "wood":
@@ -560,7 +571,8 @@ def footstep(rng, surface):
 
 def make_footsteps(rng):
     a = lambda name: os.path.join(OUT, "audio", name + ".wav")
-    for surface in ("grass", "dirt", "stone", "wood", "puddle"):
+    # new surfaces go last: the random numbers of the earlier ones (and so their files) stay as they were
+    for surface in ("grass", "dirt", "stone", "wood", "puddle", "sand"):
         for i in range(STEP_VARIANTS):
             step = fit_step(footstep(rng, surface))
             write_wav(a(f"footstep_{surface}_{i}"), step, 1.0)

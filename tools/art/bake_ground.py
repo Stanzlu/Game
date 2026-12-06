@@ -22,11 +22,21 @@ from mapfile import (DEFAULT_SEED, T, load_catalog, paint_of, parse_map,  # noqa
                      res_path, shadow_cells, write_stamp)
 
 MATERIALS = ["void", "grass", "path", "mud", "puddle", "cobble", "water", "planks_v", "planks_h",
-             "hedge", "cliff", "marble", "stairs", "fall", "field"]
+             "hedge", "cliff", "marble", "stairs", "fall", "field", "sand", "sea"]
 M = {name: i for i, name in enumerate(MATERIALS)}
 # Soft materials share one blur so their borders are comparable; (noise amplitude, bias).
 SOFT = {"grass": (0.30, 0.0), "path": (0.30, 0.03), "mud": (0.40, 0.0), "cobble": (0.08, 0.06),
-        "water": (0.18, -0.04), "cliff": (0.10, 0.0), "void": (0.10, 0.0)}
+        "water": (0.18, -0.04), "cliff": (0.10, 0.0), "void": (0.10, 0.0), "sand": (0.34, 0.02),
+        "sea": (0.18, -0.04)}
+# The coast (Act VII, M1, docs/akt7/REGIONSBRIEFE.md O2): warm dry sand and the sea. Own ramps, so no style has to carry
+# them; the sea runs from a pale turquoise shallows over a clear green-blue to a deep blue (six entries, the most a ramp has).
+SAND = np.array([pa.hex_rgb(h) for h in ("#7d6c4e", "#a28e66", "#c6b289", "#e0d1a8", "#f3e9ca")], np.float32)
+SEA = np.array([pa.hex_rgb(h) for h in ("#0f3358", "#17537f", "#26809e", "#4fb0b6", "#9ad9d0", "#e4f7ee")], np.float32)
+# Sand wind ripples run north to south (the wind comes from the west): one crest every this many pixels.
+RIPPLE_PERIOD = 7.0
+# How far (pixels) the sea's colour takes to go from the shallows to the deep, and the width of the wet sand along it.
+SEA_SHALLOWS = 26
+WET_SAND = 7
 BLUR = 7
 # How far the banks of real-world water wander off the cell grid (score units, see labels).
 BANK_WOBBLE = 0.7
@@ -107,6 +117,8 @@ class Baker:
         self._ramp("grass_lush", self.style.get("grass_lush", self.style["grass"]))
         for i, fl in enumerate(self.style["flowers"]):
             self._ramp("flower%d" % i, fl)
+        self._ramp("sand", self.style.get("sand", SAND))
+        self._ramp("sea", self.style.get("sea", SEA))
         self.rid = np.zeros((self.h, self.w), np.int32)
         self.idx = np.zeros((self.h, self.w), np.int32)
 
@@ -152,6 +164,12 @@ class Baker:
             wobble = centered(pa.value_noise(self.h, self.w, 13, rng, 2))
             close = np.clip(pa.box_blur(up((cells == M["water"]).astype(np.float32)), BLUR, 3) * 3.0, 0, 1)
             score[M["water"]] += wobble * BANK_WOBBLE * close
+        if (cells == M["sea"]).any():
+            # the sea's shore wanders the same way (an own generator again: the maps without a sea keep theirs)
+            rng = np.random.default_rng(self.seed + 1013)
+            wobble = centered(pa.value_noise(self.h, self.w, 13, rng, 2))
+            close = np.clip(pa.box_blur(up((cells == M["sea"]).astype(np.float32)), BLUR, 3) * 3.0, 0, 1)
+            score[M["sea"]] += wobble * BANK_WOBBLE * close
         lab = np.argmax(score, 0)
         for name, (blur, threshold) in SMOOTH.items():
             onehot = (cells == M[name]).astype(np.float32)
@@ -183,6 +201,7 @@ class Baker:
         under = is_["hedge"] if self.wild else np.zeros_like(is_["hedge"])
         self._grass(is_["grass"] | is_["puddle"] | under)
         self._path(is_["path"])
+        self._sand(is_["sand"], is_["sea"])
         self._mud(is_["mud"] | is_["puddle"])
         self._cobble(is_["cobble"])
         self._planks(is_)
@@ -190,6 +209,7 @@ class Baker:
         self._field(is_["field"])
         self._stairs(is_["stairs"])
         deep = self._water(is_)
+        self._sea(is_["sea"])
         self._fall(is_["fall"])
         self._puddles(is_["puddle"])
         self._bare_patches(is_["grass"])
@@ -225,7 +245,7 @@ class Baker:
         alpha = np.where(fall & (fade < b), 0.0, alpha)
         ground = np.concatenate([rgb, alpha[..., None]], -1)
         water = np.zeros((self.h, self.w, 4), np.float32)
-        wt, pd = self.lab == M["water"], self.lab == M["puddle"]
+        wt, pd = (self.lab == M["water"]) | (self.lab == M["sea"]), self.lab == M["puddle"]
         water[..., 0] = (wt | pd | fall) * 255.0
         water[..., 1] = deep * 255.0 * wt + fall * 128.0
         # B: 255 puddle, 128 waterfall, 0 open water
@@ -329,6 +349,61 @@ class Baker:
         lit = pa.bump_light(np.clip(size - f1, 0, 2) * pick, 1.4)
         pid = np.where(lit > 0.56, 4, np.where(lit < 0.44, 1, 3))
         self.idx[peb] = pid[peb]
+
+    def _sand(self, sd, sea):
+        """Dry sand of the coast (Act VII, M1): pale and warm, wind ripples that run north to south (the wind comes from
+        the west), a darker wet band along the sea and a few flecks of shell and grit. Calm: no area noise."""
+        if not sd.any():
+            return
+        yy, xx = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
+        bend = centered(self.noise((24, 9), 2)) * 3.2 + centered(self.noise(6, 1)) * 0.6
+        crest = np.sin((xx / RIPPLE_PERIOD + bend) * np.pi * 2.0)
+        v = 0.56 + 0.06 * centered(self.noise(16)) + 0.035 * centered(self.noise(5, 1)) + 0.05 * crest
+        self.put(sd, "sand", v, contrast=5.0)
+        b = pa.BAYER4[np.arange(self.h)[:, None] % 4, np.arange(self.w)[None, :] % 4]
+        if sea.any():
+            wet = sd & near(sea, WET_SAND)
+            self.idx[wet & (b < 0.6)] = np.maximum(self.idx[wet & (b < 0.6)] - 1, 0)
+            self.idx[sd & near(sea, 2)] = 0
+            self.idx[sd & near(sea, 3) & ~near(sea, 2) & (b < 0.5)] = 1
+        # flecks: a light shell, a dark grain, in loose scatter, never in rows
+        n = int(sd.sum()) // 260
+        ys = self.rng.integers(1, self.h - 1, n * 3)
+        xs = self.rng.integers(1, self.w - 1, n * 3)
+        placed = 0
+        for y, x in zip(ys, xs):
+            if placed >= n or not (sd[y, x] and sd[y, x + 1]):
+                continue
+            kind = int(self.rng.integers(0, 3))
+            if kind == 0:
+                self.idx[y, x] = 4
+                self.idx[y + 1, x] = max(self.idx[y + 1, x] - 1, 0)
+            elif kind == 1:
+                self.idx[y, x] = 0
+            else:
+                self.idx[y, x] = 4
+                self.idx[y, x + 1] = 3
+            placed += 1
+
+    def _sea(self, sea):
+        """The open sea (Act VII, M1): pale turquoise in the shallows over a clear green-blue to deep blue further out,
+        low wave streaks across the wind and two lines of foam at the shore, one at the sand and one a little out where
+        the breakers stand. The animated water shader moves it (the water mask holds it); this is its colour."""
+        if not sea.any():
+            return
+        shallows = pa.box_blur(sea.astype(np.float32), SEA_SHALLOWS, 2)
+        depth = np.clip((shallows - 0.5) * 2.0, 0, 1)
+        streak = np.sin((np.mgrid[0:self.h, 0:self.w][0].astype(np.float32) / 3.4
+                         + centered(self.noise((3, 22), 2)) * 4.0) * np.pi * 2.0)
+        v = 0.86 - 0.7 * depth + 0.05 * centered(self.noise(12)) + 0.045 * streak
+        self.put(sea, "sea", v, contrast=2.8)
+        land = ~sea & (self.lab != M["void"]) & (self.lab != M["fall"])
+        b = pa.BAYER4[np.arange(self.h)[:, None] % 4, np.arange(self.w)[None, :] % 4]
+        # the first foam lies right at the sand, the second one is a wandering line where the breakers stand
+        self.idx[sea & near(land, 1)] = 5
+        self.idx[sea & near(land, 3) & ~near(land, 1) & (b < 0.55)] = 4
+        line = np.abs(depth - 0.3) < 0.035 + 0.03 * self.noise((5, 14), 2)
+        self.idx[sea & line & (self.noise((4, 12), 2) > 0.45) & (b < 0.8)] = 4
 
     def _mud(self, md):
         v = 0.47 + 0.12 * centered(self.noise(9)) + 0.06 * centered(self.noise(3, 1))
@@ -462,7 +537,7 @@ class Baker:
         self.idx[spray & (b >= 0.6)] = 3
 
     def _water(self, is_):
-        wt = is_["water"]
+        wt = is_["water"] | is_["sea"]
         depth = pa.box_blur(wt.astype(np.float32), 9)
         deep = np.clip((depth - 0.5) * 2.0, 0, 1)
         v = 0.8 - 0.68 * deep + 0.05 * centered(self.noise(12))
@@ -514,7 +589,7 @@ class Baker:
 
     def _shore(self, is_):
         """A narrow band of damp sand and earth between grass and open water."""
-        wt = is_["water"]
+        wt = is_["water"] | is_["sea"]
         g = is_["grass"]
         b = pa.BAYER4[np.arange(self.h)[:, None] % 4, np.arange(self.w)[None, :] % 4]
         band = g & near(wt, 3)
@@ -526,7 +601,7 @@ class Baker:
 
     def _edges(self, is_):
         g = is_["grass"]
-        low = is_["path"] | is_["mud"] | is_["cobble"]
+        low = is_["path"] | is_["mud"] | is_["cobble"] | is_["sand"]
         self.idx[within_below(g, 1) & low] -= 2
         self.idx[(within_below(g, 3) & ~within_below(g, 1)) & low] -= 1
         lip = g & shift(low, -1, 0)

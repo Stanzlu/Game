@@ -138,7 +138,9 @@ func test_footstep_levels_stay_close_and_tall_grass_does_not_jump() -> void:
 	for column: int in [0, 1]:
 		var low := 99.0
 		var high := -99.0
-		for surface: StringName in [&"grass", &"dirt", &"stone", &"wood", &"puddle", &"water"]:
+		for surface: StringName in [
+			&"grass", &"dirt", &"sand", &"stone", &"wood", &"puddle", &"water"
+		]:
 			var db: float = levels[surface][column]
 			low = minf(low, db)
 			high = maxf(high, db)
