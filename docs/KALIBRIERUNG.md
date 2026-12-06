@@ -234,8 +234,7 @@ passt das Modell an einen echten Durchlauf an (gezählt ab dem Beat `act6_mornin
   die Heimkehr (der Wirt kommt und setzt sich, Elysias Lied von gut zehn Sekunden) und das Sitzen am Tisch, das der Lauf nach drei Angeboten beendet und ein Spieler nicht muss.
 - **Der Lauf ist der eingefrorene Stand `v2_akt6_end.json`:** sein letzter Autosave, im Haus nach dem Ende (`chapter.act6`, Quest `done` mit acht Stufen, die acht Facetten, 321 Flags, vier
   Beziehungen: Tess `close`, Mira, Orin und Lio `familiar`, der Wirt am Kamin, die Suppe in der Tasche). Der Stand wird nie von Hand geändert; `test_save_policy` prüft, dass er ohne Reparatur lädt
-  und seine Geschichte erzählt, `test_save_system`, dass er als Ende des Spiels zählt (`Chapter.LAST` ist `act6`: das Menü zeigt „fertig“, „Neues Spiel“ fragt zurück). In ihm endet dieser Bau;
-  Akt VII beginnt, wenn er gebaut wird, in ihm.
+  und seine Geschichte erzählt, `test_save_system`, dass er seit Akt VII, M1, nicht mehr als Ende des Spiels zählt (`Chapter.LAST` ist `act7`; bis dahin zeigte das Menü in ihm „fertig“). Akt VII beginnt in ihm.
 
 ## Benutzen
 
