@@ -33,6 +33,8 @@ const TRAVEL_PROPS: PackedStringArray = [
 ## ("beat.<id>") are read by the beat log and the autosave, not by logic.
 const WRITE_ONLY_FLAG_PREFIXES: PackedStringArray = ["beat.", "fragment.", "melody."]
 const WRITE_ONLY_FLAGS := {
+	"sea.mira_aboard": "M2 (Akt VII): Mira rides along; the voyage (M3 to M8) reads it",
+	"sea.mira_ashore": "M2 (Akt VII): Mira stays ashore (strained); M3 to M8 read it",
 	"house.mira_knocked": "marker that tests and autopilot scripts wait for; no reader in the game",
 	"elysia.rift_crossed":
 	"marker for tests; the crossing is a reserve for the consequence register",

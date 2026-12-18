@@ -43,6 +43,12 @@ d = {"ground": ",", "marker": "spawn_land"}
 Q = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_pier_post"}}
 L = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_lighthouse", "cue": "lighthouse", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 30}}
 A = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_net_rack", "cue": "net", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 28}}
+; Miras Lager in der Bucht (M2): das Boot auf Böcken (B), der Stapel Planken (P), das Fass (O), das Segeltuch an der Leine (S) und Mira (N); keine Schatten im Katalog, denn die Bucht blieb beim Bake frei
+B = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_boat", "cue": "boat", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 40}}
+P = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_planks", "cue": "planks", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 24}}
+O = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_barrel", "cue": "barrel", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 18}}
+S = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_sailcloth", "cue": "sail", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 28}}
+N = {"ground": "s", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_mira_look.tres", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "cue": "mira_meet", "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/mira.dialogue", "cue": "mira_again"}}, "glance": true, "route": [[0, 0], [1, 1], [-1, 1]], "pause": [6, 12], "speed": 18}}
 [map]
 ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhh..D..hhhhhhhhhhhhh
@@ -80,14 +86,14 @@ ZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss........................................
 ZZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssMs..m......u.........................................hhhhh
 ZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssssss......T.............................g.....g..g....hhhhh
 ZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss....g..............................................hhhhh
-ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss.m........g..........................................hhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssPssssssOss.m........g..........................................hhhhh
 ZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssss......................................g..Tg.....T..hhhhhh
 ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss.......g.R..........................................hhhhhh
-ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss..............R....................................hhhhhhh
-ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...................................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzssssssNssssssss..............R....................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZzzzsssssssssBsssss...................................................hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...................................................hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss...................u.............C.................hhhhhhh
-ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssss...................................................hhhhhhh
+ZZZZZZZZZZZZZZZZZZZZZzzzssssssssssSsss...................................................hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZzzzxssssssssssssm.....m............................................hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssssMss.....g.........gC......................R......T.hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssssss...............................................hhhhhhh

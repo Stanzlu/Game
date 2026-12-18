@@ -1,0 +1,112 @@
+# Mira am Boot, Akt VII, Segment M2 (docs/akt7/REGIONSBRIEFE.md, Voreinstellungen O7, O12, O17; Bible §13, §51). Mira ist schon da und baut aus Angespültem ein Boot: Planken von der Mole, ein Segel aus Segeltuch, ein Fass das schwimmt.
+# Ihr Ton liest relationships.mira.state als Haltung, nie als Wertung: close (Wärme ohne Sentimentalität), familiar (trocken, ein Nicken), strained (Abstand, sie arbeitet weiter, das Boot liegt offen da, der Streit wird nicht aufgearbeitet).
+# Sie bittet nie. Die Facette connection zeigt sich als zusätzliche Antwort "Fahren wir zusammen?" neben der unbedingten und dem Schweigen; close und familiar: ja (familiar: bis dahin, wo sie es sagt), strained: "Fahr du. Ich seh zu."
+# Gesetzt wird sea.mira_aboard oder sea.mira_ashore (M3 bis M8 lesen es), die Erinnerung sea (die einzige neue). Setzer und Leser stehen in getrennten Cues. Humor in den Dingen und in ihrer Trockenheit (das Boot, der Name), nie in der Antwort.
+
+# --- Das Boot und das Lager: Dinge ------------------------------------------------------------------------------------------------
+
+~ boat
+Das Boot liegt auf zwei Böcken und ist zur Hälfte ein Boot. Vorn sind die Planken zu, hinten stehen nur die Rippen. [ID:mir_boat_1] [#draft]
+Keine zwei Bretter sind gleich grau. Jemand hat sie nach Länge sortiert und nicht nach Farbe. [ID:mir_boat_2] [#draft]
+Am Bug steht in Teer der Name Sturmfest. Der Teer ist trockener als das Boot. [ID:mir_boat_3] [#draft]
+Auf dem Querbrett liegt ein Segel, aufgerollt um einen Mast, der noch keiner ist. [ID:mir_boat_4] [#draft]
+=> END
+
+~ planks
+Planken von der Mole, jede mit dem Rest eines Nagels. Obenauf liegt eine Säge, der zwei Zähne fehlen. [ID:mir_planks_1] [#draft]
+Im Sand daneben liegen Späne, noch hell. Hier ist heute gearbeitet worden. [ID:mir_planks_2] [#draft]
+=> END
+
+~ barrel
+Ein Fass, das schwimmt. Der Spund ist aus anderem Holz als der Rest. [ID:mir_barrel_1] [#draft]
+Es klingt leer, wenn man darauf klopft, und das soll es auch. [ID:mir_barrel_2] [#draft]
+=> END
+
+~ sail
+Segeltuch an einer Leine zum Trocknen, steif vom Salz. Mitten darin ein rosa Flicken, mit anderem Faden genäht. [ID:mir_sail_1] [#draft]
+Eine Ecke hält ein Stein unten. Der Wind kommt von Westen und will sie haben. [ID:mir_sail_2] [#draft]
+Der Flicken sitzt gerade. Es ist das Ordentlichste am ganzen Strand. [ID:mir_sail_3] [#draft]
+=> END
+
+# --- Das erste Mal ----------------------------------------------------------------------------------------------------------------
+# Die Spielerin sucht sie nicht, sie ist da. Die erste Zeile für alle: Mira hobelt. Dann der Ton nach dem Stand der Beziehung (die Fälle ohne Treffer, etwa ein fremder Stand, lesen wie familiar), danach drei Zeilen für alle über das Boot.
+
+~ mira_meet
+do WorldState.set_flag("coast.mira_met")
+Mira sitzt im Sand neben dem Boot und hobelt an einer Planke. Sie sieht nicht gleich auf. [ID:mir_meet_1] [#draft]
+if WorldState.relationship_state("mira") == "close"
+	Mira: Du hast lang gebraucht. [ID:mir_meet_2] [#draft]
+	Sie legt den Hobel hin und nickt zum Boot, als hätte sie dir einen Stuhl hingestellt. [ID:mir_meet_3] [#draft]
+elif WorldState.relationship_state("mira") == "strained"
+	Sie sieht kurz auf und wieder auf die Planke. Der Hobel hört nicht auf. [ID:mir_meet_4] [#draft]
+	Mira: Der Strand ist groß genug. [ID:mir_meet_5] [#draft]
+else
+	Mira: Du hast es gefunden. [ID:mir_meet_6] [#draft]
+	Sie nickt einmal, kurz, und hobelt weiter. [ID:mir_meet_7] [#draft]
+Mira: Das ist ein Boot. Fast. [ID:mir_meet_8] [#draft]
+Mira: Die Planken sind von der Mole. Das Segel hat das Meer mitgebracht. Entschuldigt hat es sich nicht. [ID:mir_meet_9] [#draft]
+Mira: Es heißt Sturmfest. Das war vor dem ersten Test. [ID:mir_meet_10] [#draft]
+=> END
+
+# --- Wieder ansprechen ------------------------------------------------------------------------------------------------------------
+# Kurze Zeilen nach dem Stand; wer schon gefragt hat, bekommt keine Frage mehr. Die Antworten: "Wann fährst du los?" (unbedingt), "Fahren wir zusammen?" (nur mit connection und solange nicht gefragt), das Schweigen zuletzt.
+
+~ mira_again
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Ich bin hier. Das Boot auch. Meistens. [ID:mir_again_1] [#draft]
+elif WorldState.has_flag("sea.mira_ashore")
+	Mira: Es liegt noch. Ich auch. [ID:mir_again_2] [#draft]
+elif WorldState.relationship_state("mira") == "close"
+	Mira: Setz dich, wenn du magst. Du stehst im Licht. [ID:mir_again_3] [#draft]
+elif WorldState.relationship_state("mira") == "strained"
+	Mira hobelt. Der Span kommt in einem Stück. [ID:mir_again_4] [#draft]
+else
+	Mira: Noch da. [ID:mir_again_5] [#draft]
+- Wann fährst du los? [ID:mir_again_r1] [#draft]
+	=> mira_when
+- Fahren wir zusammen? [if WorldState.has_facet("connection") and not WorldState.has_flag("sea.mira_aboard") and not WorldState.has_flag("sea.mira_ashore") /] [ID:mir_again_r2] [#draft]
+	=> mira_ask
+- … [ID:mir_again_r3] [#draft]
+	Mira hobelt weiter. Die Späne fallen in den Sand und bleiben liegen. [ID:mir_again_6] [#draft]
+=> END
+
+~ mira_when
+Mira: Wenn es schwimmt. Das ist der Stand. [ID:mir_when_1] [#draft]
+Sie klopft mit der flachen Hand auf die Planke, wie man ein Pferd beruhigt, das noch keine Meinung hat. [ID:mir_when_2] [#draft]
+Mira: Bis dahin ist es ein Haufen Bretter mit einem Namen. [ID:mir_when_3] [#draft]
+=> END
+
+# --- Die Bitte (die Spielerin fragt, Mira bittet nie) ------------------------------------------------------------------------------
+
+~ mira_ask
+if WorldState.relationship_state("mira") == "close"
+	=> mira_ask_close
+elif WorldState.relationship_state("mira") == "strained"
+	=> mira_ask_strained
+else
+	=> mira_ask_familiar
+=> END
+
+~ mira_ask_close
+do WorldState.set_flag("sea.mira_aboard")
+do WorldState.add_memory("mira", "sea")
+Mira hobelt einen Zug zu Ende, bevor sie antwortet. [ID:mir_ask_c1] [#draft]
+Mira: Ja. Falls das Boot mitmacht. [ID:mir_ask_c2] [#draft]
+Mira: Du sitzt hinten. Da ist weniger Boot. [ID:mir_ask_c3] [#draft]
+=> END
+
+~ mira_ask_familiar
+do WorldState.set_flag("sea.mira_aboard")
+do WorldState.add_memory("mira", "sea")
+Mira: Ja. Bis dahin, wo ich es sage. [ID:mir_ask_f1] [#draft]
+Mira: Wenn ich sage, es ist genug, ist es genug. Ohne Aussprache. [ID:mir_ask_f2] [#draft]
+Sie klopft mit dem Hobel einmal auf die Planke, wie auf eine Abmachung. [ID:mir_ask_f3] [#draft]
+=> END
+
+~ mira_ask_strained
+do WorldState.set_flag("sea.mira_ashore")
+do WorldState.add_memory("mira", "sea")
+Mira hobelt weiter. Der Span kommt in einem Stück und rollt sich im Sand ein. [ID:mir_ask_s1] [#draft]
+Mira: Fahr du. Ich seh zu. [ID:mir_ask_s2] [#draft]
+Sie sagt es zur Planke, nicht gegen dich. [ID:mir_ask_s3] [#draft]
+=> END

@@ -2534,6 +2534,41 @@
    "res://assets/generated/props/tal/house_dark.png"
   ]
  },
+ "tal/ks_barrel": {
+  "anchor": [
+   7,
+   16
+  ],
+  "shape": {
+   "circle": 5,
+   "offset": [
+    0,
+    -3
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_barrel.png"
+  ]
+ },
+ "tal/ks_boat": {
+  "anchor": [
+   32,
+   36
+  ],
+  "shape": {
+   "offset": [
+    0,
+    -8
+   ],
+   "rect": [
+    52,
+    12
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_boat.png"
+  ]
+ },
  "tal/ks_cart_ruts": {
   "anchor": [
    10,
@@ -2651,6 +2686,44 @@
   },
   "textures": [
    "res://assets/generated/props/tal/ks_pier_post.png"
+  ]
+ },
+ "tal/ks_planks": {
+  "anchor": [
+   15,
+   14
+  ],
+  "shape": {
+   "offset": [
+    0,
+    -3
+   ],
+   "rect": [
+    24,
+    6
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_planks.png"
+  ]
+ },
+ "tal/ks_sailcloth": {
+  "anchor": [
+   22,
+   34
+  ],
+  "shape": {
+   "offset": [
+    0,
+    -2
+   ],
+   "rect": [
+    38,
+    4
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_sailcloth.png"
   ]
  },
  "tal/ks_shells": {
