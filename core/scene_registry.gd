@@ -22,6 +22,7 @@ const SCENES := {
 	"grat": "res://world/levels/akt5/grat.tscn",
 	"maschine": "res://world/levels/akt5/maschine.tscn",
 	"urhaus": "res://world/levels/akt5/urhaus.tscn",
+	"kueste": "res://world/levels/akt7/kueste.tscn",
 	"gasthaus": "res://world/levels/akt1/gasthaus.tscn",
 	"markt": "res://world/levels/akt1/markt.tscn",
 	"spiegelhalle": "res://world/levels/akt1/spiegelhalle.tscn",
@@ -63,6 +64,7 @@ const SMOKE: PackedStringArray = [
 	"grat",
 	"maschine",
 	"urhaus",
+	"kueste",
 	"weg",
 ]
 const BENCHMARK: PackedStringArray = [
@@ -83,6 +85,7 @@ const BENCHMARK: PackedStringArray = [
 	"grat",
 	"maschine",
 	"urhaus",
+	"kueste",
 	"gasthaus",
 	"markt",
 	"spiegelhalle",

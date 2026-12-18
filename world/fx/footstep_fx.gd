@@ -1,6 +1,6 @@
 class_name FootstepFx
 extends Node2D
-## Visual footstep feedback: splash rings in puddles, dust puffs when running on dirt, and
+## Visual footstep feedback: splash rings in puddles, dust puffs when running on dirt or sand, and
 ## dark wet prints on mud in the rain.
 
 const SPLASH := preload("res://assets/placeholder/props/splash.png")
@@ -39,7 +39,7 @@ func _on_footstep(surface: StringName, at: Vector2, running: bool) -> void:
 	else:
 		if surface == &"dirt" and _is_wet_mud(at):
 			_leave_print(at)
-		if running and (surface == &"dirt" or surface == &"stone"):
+		if running and (surface == &"dirt" or surface == &"stone" or surface == &"sand"):
 			_spawn(DUST, 3, at + Vector2(0, -2), 0.3)
 
 

@@ -322,8 +322,8 @@ func test_the_house_is_not_quiet_before_mira_has_gone() -> void:
 # --- The build ------------------------------------------------------------------------------------
 
 
-func test_the_last_chapter_is_act_six_and_the_walk_has_its_stages_with_their_journal() -> void:
-	assert_eq(Chapter.LAST, "act6")
+func test_the_walk_has_its_stages_with_their_journal_and_act_six_is_not_last() -> void:
+	assert_ne(Chapter.LAST, "act6", "the build goes on in Act VII (M1)")
 	var quest := ContentDB.quest(QUEST)
 	assert_not_null(quest)
 	assert_eq(quest.stages[0].id, "empty")

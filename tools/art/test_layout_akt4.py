@@ -15,15 +15,17 @@ DIALOGUE = os.path.join(mapfile.ROOT, "content", "dialogue", "akt4", "strasse.di
 DIALOGUE_RES = "res://content/dialogue/akt4/strasse.dialogue"
 AUFSTIEG = os.path.join(mapfile.ROOT, "content", "dialogue", "akt5", "aufstieg.dialogue")
 AUFSTIEG_RES = "res://content/dialogue/akt5/aufstieg.dialogue"  # G1: the chalk arrow's cue lives with the climb's text
+WEG = os.path.join(mapfile.ROOT, "content", "dialogue", "akt7", "weg.dialogue")
+WEG_RES = "res://content/dialogue/akt7/weg.dialogue"  # M1 (Act VII): the cart ruts' cue lives with the way to the sea
 # ground cells a person can stand on (the legend's own grounds: grass, path, mud, puddle, tilled soil, cobbles)
 STANDABLE = set(".,mpd_")
 # the road itself: path, mud of the ruts, puddles, cobbles
 ROAD = set(",mp_")
 # spots of the walk, each once on the map (the rest of the letters are scattered forest, fences and hay)
-NAMED = "Nn@WsV1234S5 67bDr8".replace(" ", "")
+NAMED = "Nn@WsV1234S5 67bDr8AcGI".replace(" ", "")
 # the spots with a cue (the cue's name by glyph)
 CUES = {"1": "signpost", "2": "goat_prints", "3": "field_notice", "4": "scarecrow", "5": "milestone", "6": "goat_bell",
-        "7": "view_town", "8": "signpost_third"}
+        "7": "view_town", "8": "signpost_third", "G": "salt_road"}
 # what may stand on the road's cells (a prop with a collision shape anywhere else would narrow the way)
 ON_ROAD = ROAD | set("Nn@sWVqQ2x")
 
@@ -114,9 +116,9 @@ class StrasseLayoutTests(unittest.TestCase):
             params = symbols[glyph].get("params", {})
             if "cue" in params:
                 used[glyph] = params["cue"]
-                self.assertEqual(params["dialogue"], AUFSTIEG_RES if glyph == "8" else DIALOGUE_RES, glyph)
+                self.assertEqual(params["dialogue"], {"8": AUFSTIEG_RES, "G": WEG_RES}.get(glyph, DIALOGUE_RES), glyph)
         self.assertEqual(used, CUES)
-        for path, glyphs in ((DIALOGUE, "1234567" + "56"), (AUFSTIEG, "8")):
+        for path, glyphs in ((DIALOGUE, "1234567" + "56"), (AUFSTIEG, "8"), (WEG, "G")):
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as f:
                     cues = set(re.findall(r"^~ (\w+)", f.read(), re.M))
@@ -373,6 +375,35 @@ class StrasseLayoutTests(unittest.TestCase):
         catalog = mapfile.load_catalog()
         for sprite in ("tal/gb_arrow_chalk", "tal/gb_cairn_road"):
             self.assertNotIn("shadow", catalog[sprite])
+        self.assertEqual(mapfile.stamp(STRASSE), mapfile.read_stamps()["strasse"], "strasse is not baked again: its stamp stays")
+
+    def test_after_act_six_a_door_in_the_southern_bay_leads_to_the_coast_and_the_ground_is_not_baked_again(self):
+        """M1 (Act VII): the door in row 52, x 83 to 87, its arrival one cell north, two cart ruts in front of it."""
+        meta, symbols, rows, spots = _strasse()
+        self.assertEqual(spots["A"], [layout.SALT_DOOR])
+        self.assertEqual(spots["c"], [layout.SALT_ARRIVAL])
+        (dx, dy), (bx, by) = spots["A"][0], spots["c"][0]
+        self.assertEqual((dx, dy), (85, 52), "row 52, five wide: x 83 to 87, like the door to the pass")
+        self.assertEqual((bx, by), (dx, dy - 1), "the arrival lies one cell north of the door")
+        door = symbols["A"]["params"]
+        self.assertEqual((door["target"], door["spawn"], door["auto"], door["size"]), ("kueste", "land", True, [5, 1]))
+        self.assertEqual(door["if"], "chapter.act6", "the way to the sea opens with the end of Act VI")
+        self.assertEqual(symbols["c"]["marker"], "spawn_salzweg")
+        for x in range(dx - 2, dx + 3):
+            self.assertEqual(rows[dy][x] in ".A", True, "the zone lies on the bay's meadow at column %d" % x)
+            self.assertEqual(rows[dy + 1][x], "h", "forest behind the door at column %d" % x)
+        for glyph in "AcGI":
+            self.assertEqual(symbols[glyph].get("ground"), ".", "the meadow under it is what the stamp baked")
+        ruts = [spots["G"][0], spots["I"][0]]
+        self.assertEqual(sorted(ruts), sorted(layout.SALT_RUTS))
+        for glyph in "GI":
+            self.assertEqual(symbols[glyph]["params"]["sprite"], "tal/ks_cart_ruts")
+            self.assertEqual(symbols[glyph]["params"]["if"], "chapter.act6", "they appear with the door")
+        for x, y in ruts:
+            self.assertLess(math.hypot(x - dx, y - dy), 6.0, "the ruts lead to the door")
+        catalog = mapfile.load_catalog()
+        self.assertNotIn("shadow", catalog["tal/ks_cart_ruts"], "no shadow is baked into the old stamp")
+        self.assertTrue(catalog["tal/ks_cart_ruts"].get("flat"), "ruts lie on the ground")
         self.assertEqual(mapfile.stamp(STRASSE), mapfile.read_stamps()["strasse"], "strasse is not baked again: its stamp stays")
 
     def test_the_meta_names_the_baked_images(self):

@@ -64,6 +64,7 @@ PREFIX = {
     "akt6/tanz": "R11a-",
     "akt6/plan": "R11b-",
     "akt6/heimkehr": "R8-",  # Act V has a heimkehr.dialogue too (akt5/heimkehr): the folder keeps it apart
+    "akt7/weg": "M1-",  # Act VII: one prefix per segment ("M1-1")
 }
 # The order in which the slice plays its places; other files follow by name.
 ORDER = ["elysia", "tal", "antreiber", "haus"]

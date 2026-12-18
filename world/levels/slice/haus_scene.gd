@@ -184,6 +184,8 @@ func _ready() -> void:
 	var morning_after := ReturnBeat.morning_due()
 	if morning_after:
 		ReturnBeat.prepare_morning()
+	# the day after the end of Act VI (Act VII, M1): "Weiter" begins here with a few lines of things
+	var sea_morning := SeaBeat.morning_due()
 	super()
 	if city_home:
 		CityHomecoming.attach(self)
@@ -196,6 +198,8 @@ func _ready() -> void:
 		ReturnBeat.attach_morning(self, "morning_house")
 	elif ReturnBeat.quiet_due():
 		ReturnBeat.attach_quiet(self)
+	if sea_morning:
+		SeaBeat.attach_morning(self, "morning_house")
 	_add_window_light()
 	_add_night_surround()
 	view.bounds = Rect2(

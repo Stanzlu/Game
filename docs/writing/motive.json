@@ -4326,6 +4326,79 @@
     "hk6_15",
     "hk6_16"
    ]
+  },
+  {
+   "id": "wind-westen",
+   "kind": "vorausdeutung",
+   "title": "Der Wind aus einer Richtung (Akt VII, der Weg zum Meer)",
+   "bible": "§13, §37, §40, §46",
+   "appears": [
+    {
+     "type": "line",
+     "ref": "weg_morn_4"
+    },
+    {
+     "type": "line",
+     "ref": "weg_vmorn_1"
+    },
+    {
+     "type": "line",
+     "ref": "weg_vmorn_4"
+    },
+    {
+     "type": "line",
+     "ref": "weg_salt_3"
+    },
+    {
+     "type": "line",
+     "ref": "weg_first_1"
+    },
+    {
+     "type": "flag",
+     "ref": "coast.sea_seen"
+    },
+    {
+     "type": "line",
+     "ref": "tal_shell_1"
+    },
+    {
+     "type": "line",
+     "ref": "weg_vmorn_2"
+    }
+   ],
+   "payoff": "Der Morgen nach Akt VI sagt nur, dass der Wind aus einer Richtung kommt (Westen), nie wohin; die Küste liegt im Westen, die Muschel an der Plane (`tal_shell_1`) war das einzige Stück Meer, das die Spielerin kannte. Die Fahrt (M3 bis M7) liest den Wind als Ding, nie als Auftrag; Mira wollte „zum Meer“, und das Wort fällt an der Küste nirgends, wo ein Ding es zeigt.",
+   "payoff_lines": [
+    "weg_first_1"
+   ]
+  },
+  {
+   "id": "dinge-warten",
+   "kind": "gag",
+   "title": "Dinge, die auf etwas warten (Akt VII, die Küste)",
+   "bible": "§31, §32, §33",
+   "appears": [
+    {
+     "type": "line",
+     "ref": "weg_morn_3"
+    },
+    {
+     "type": "line",
+     "ref": "weg_pier_2"
+    },
+    {
+     "type": "line",
+     "ref": "weg_light_3"
+    },
+    {
+     "type": "line",
+     "ref": "weg_net_3"
+    },
+    {
+     "type": "line",
+     "ref": "weg_crate_1"
+    }
+   ],
+   "payoff": "Das Blatt, das nicht weiterkommt, der Steg mit dem Seil für etwas, das heute nicht da ist, der Leuchtturm mit Feierabend, das Netz, das sich nicht abnehmen lässt: Dinge warten, ohne zu klagen, und keines wird erklärt. Mira baut ihr Boot aus dem, was angespült wurde (M2); die Dinge der Küste sind ihr Vorrat, nicht ihr Rätsel. Kein Witz über die Spielerin und keiner im ersten Blick auf das Wasser."
   }
  ],
  "register": [
@@ -5603,6 +5676,11 @@
    "flag": "melody.elysia_home",
    "axis": "Fortschritt",
    "meaning": "Elysias Lied ist im Haus erklungen (Akt VI, R8, Brief O15; Melodie und kein Fragment, Muster `melody.house_hum`): das Motiv des Gartens, langsam, mit dem Ende der Antwort des Tals. Die Szene (`ReturnHomecoming`) setzt es und spielt den Klang jedes Mal, wenn die Heimkehr spielt; kein Leser (Präfix `melody.` ist ausgenommen). Für jeden, wer ins Haus kommt, nicht nur mit dem Wirt."
+  },
+  {
+   "flag": "coast.sea_seen",
+   "axis": "Wahrnehmung",
+   "meaning": "Sie hat vom Rand der Dünen aus das Meer zum ersten Mal gesehen: das Land hört auf und das Wasser reicht bis an den Rand des Bildes, ohne Erklärung und ohne Witz (Akt VII, M1, `sea_first`). Die Szene liest es und markiert den Beat kueste_view; das zweite Ansehen wählt die Karte (`sea_again`, `talk_when`)."
   }
  ]
 }

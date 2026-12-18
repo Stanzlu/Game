@@ -2534,6 +2534,148 @@
    "res://assets/generated/props/tal/house_dark.png"
   ]
  },
+ "tal/ks_cart_ruts": {
+  "anchor": [
+   10,
+   36
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/tal/ks_cart_ruts.png"
+  ]
+ },
+ "tal/ks_crate": {
+  "anchor": [
+   10,
+   14
+  ],
+  "shadow": [
+   9,
+   3
+  ],
+  "shape": {
+   "circle": 6,
+   "offset": [
+    0,
+    -3
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_crate.png"
+  ]
+ },
+ "tal/ks_driftwood": {
+  "anchor": [
+   17,
+   5
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/tal/ks_driftwood_0.png",
+   "res://assets/generated/props/tal/ks_driftwood_1.png"
+  ]
+ },
+ "tal/ks_lighthouse": {
+  "anchor": [
+   20,
+   108
+  ],
+  "shadow": [
+   17,
+   4
+  ],
+  "shape": {
+   "offset": [
+    0,
+    -5
+   ],
+   "rect": [
+    24,
+    10
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_lighthouse.png"
+  ]
+ },
+ "tal/ks_marram": {
+  "anchor": [
+   8,
+   20
+  ],
+  "sway": 0.9,
+  "textures": [
+   "res://assets/generated/props/tal/ks_marram_0.png",
+   "res://assets/generated/props/tal/ks_marram_1.png",
+   "res://assets/generated/props/tal/ks_marram_2.png"
+  ]
+ },
+ "tal/ks_net_rack": {
+  "anchor": [
+   26,
+   38
+  ],
+  "shadow": [
+   22,
+   3
+  ],
+  "shape": {
+   "offset": [
+    0,
+    -3
+   ],
+   "rect": [
+    46,
+    5
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_net_rack.png"
+  ]
+ },
+ "tal/ks_pier_post": {
+  "anchor": [
+   4,
+   26
+  ],
+  "shadow": [
+   5,
+   2
+  ],
+  "shape": {
+   "circle": 3,
+   "offset": [
+    0,
+    -2
+   ]
+  },
+  "textures": [
+   "res://assets/generated/props/tal/ks_pier_post.png"
+  ]
+ },
+ "tal/ks_shells": {
+  "anchor": [
+   6,
+   4
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/tal/ks_shells_0.png",
+   "res://assets/generated/props/tal/ks_shells_1.png",
+   "res://assets/generated/props/tal/ks_shells_2.png"
+  ]
+ },
+ "tal/ks_weed": {
+  "anchor": [
+   20,
+   3
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/tal/ks_weed_0.png",
+   "res://assets/generated/props/tal/ks_weed_1.png"
+  ]
+ },
  "tal/lantern": {
   "anchor": [
    6,

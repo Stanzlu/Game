@@ -189,8 +189,9 @@ func test_the_end_of_the_game_is_read_from_the_saves() -> void:
 func test_the_frozen_ends_of_the_acts_say_whether_the_game_is_over() -> void:
 	# real runs, not made-up chapters: the end of Act II goes on in the morning, the end of Act III
 	# on the road west (ADR-070, ADR-071), the end of Act IV in the mountains (ADR-073), the end of
-	# Act V in the day after (ADR-074); the build's last chapter is Act VI's (R1), so only the end of
-	# Act VI (R9) counts as the end of the game
+	# Act V in the day after (ADR-074), the end of Act VI on the way to the sea (ADR-075); the
+	# build's last chapter is Act VII's (M1), so none of the frozen ends counts as the end of the
+	# game
 	var fixtures := "res://tests/fixtures/saves/"
 	_write_raw("slot_1", FileAccess.get_file_as_string(fixtures + "v2_akt2_end.json"))
 	assert_false(saves.summary("slot_1")["finished"], "the evening after the rift is not the end")
@@ -206,9 +207,18 @@ func test_the_frozen_ends_of_the_acts_say_whether_the_game_is_over() -> void:
 	_write_raw("slot_3", FileAccess.get_file_as_string(fixtures + "v2_akt5_end.json"))
 	assert_false(saves.summary("slot_3")["finished"], "the mountains are climbed and left")
 	assert_false(saves.slice_finished(), "and the newest save says nothing")
-	# the end of Act VI is the end of this build: she went back, stood up and came home (R9)
+	# the end of Act VI is not the end any more: the day after goes on, to the sea (M1)
 	_write_raw("slot_3", FileAccess.get_file_as_string(fixtures + "v2_akt6_end.json"))
-	assert_true(saves.summary("slot_3")["finished"], "the way back is walked, the house is home")
+	assert_false(saves.summary("slot_3")["finished"], "the way back is walked, the way goes on")
+	assert_false(saves.slice_finished(), "and the newest save says nothing")
+	# the end of the build is the mark of Act VII: the same end with the mark added is "finished"
+	# (the frozen file stays as it is, the copy gets the flag)
+	var ended: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(fixtures + "v2_akt6_end.json")
+	)
+	ended["world_state"]["flags"][Chapter.flag_for(Chapter.LAST)] = true
+	_write_raw("slot_3", JSON.stringify(ended))
+	assert_true(saves.summary("slot_3")["finished"], "the mark of Act VII is the end of the game")
 	assert_true(saves.slice_finished(), "and the newest save says so")
 
 

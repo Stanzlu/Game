@@ -161,8 +161,8 @@ func test_the_frozen_v2_end_of_act_three_keeps_its_story() -> void:
 
 func test_the_frozen_v2_end_of_act_six_keeps_its_story() -> void:
 	# a real run of tools/autopilot/akt6_full.json from v2_akt5_end.json, frozen where it ends: the
-	# house after the way home, the host at the fire, the act over and the build's last chapter
-	# reached (R9, ADR-074). Nothing was set up: the soup came from the host, the facet from the water
+	# house after the way home, the host at the fire, the act over (R9, ADR-074); the build goes on
+	# in Act VII (M1). Nothing was set up: the soup came from the host, the facet from the water
 	var result := SaveCodec.decode(_fixture("v2_akt6_end.json"))
 	assert_true(result.ok, result.error)
 	assert_eq(result.schema_version, 2)
@@ -172,7 +172,13 @@ func test_the_frozen_v2_end_of_act_six_keeps_its_story() -> void:
 	assert_eq(s.ui_mode, GameState.UiMode.REAL, "she came back out of Elysia")
 	for chapter: String in ["act1", "act2", "slice", "act3", "act4", "act5", "act6"]:
 		assert_true(Chapter.in_flags(s.flags, chapter), "%s is marked as reached" % chapter)
-	assert_true(Chapter.in_flags(s.flags, Chapter.LAST), "the last chapter of this build")
+	assert_false(Chapter.in_flags(s.flags, Chapter.LAST), "but the day after goes on (Act VII)")
+	assert_false(s.flags.has("beat.act7_morning"), "the day after is still to be told")
+	# the last chapter of the build is a mark of Act VII: a save that carries it is the end of the
+	# game, and the frozen file stays as it is (the flag is added to a copy of the decoded state)
+	var ended := result.state.flags.duplicate()
+	ended[Chapter.flag_for(Chapter.LAST)] = true
+	assert_true(Chapter.in_flags(ended, Chapter.LAST), "a save with the mark of Act VII is the end")
 	for facet: String in [
 		"care", "connection", "integrity", "perception", "boundaries", "trust", "courage"
 	]:

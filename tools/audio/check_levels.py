@@ -283,7 +283,7 @@ def check_steps(report, failures):
             f"  peak {min(r[1] for r in rows):.1f}..{max(r[1] for r in rows):.1f}"
         )
     table = surface_db()
-    ground = [table[s] for s in ("grass", "dirt", "stone", "wood", "puddle", "water") if s in table]
+    ground = [table[s] for s in ("grass", "dirt", "sand", "stone", "wood", "puddle", "water") if s in table]
     for column, label in ((0, "walking"), (1, "running")):
         values = [row[column] for row in ground]
         if max(values) - min(values) > 6.0:
@@ -384,7 +384,8 @@ def check_classes(report, failures, notes, places):
     # footsteps: file loudness + SURFACE_DB + SFX trim over the bed of the ground's place
     surfaces = surface_db()
     homes = {"grass": "tal_regentag", "tall_grass": "tal_regentag", "dirt": "tal_regentag",
-             "stone": "tal_regentag", "wood": "haus_feuer", "puddle": "tal_regentag", "water": "tal_regentag"}
+             "stone": "tal_regentag", "wood": "haus_feuer", "puddle": "tal_regentag", "water": "tal_regentag",
+             "sand": "tal_regentag"}
     for surface, (walk, run) in surfaces.items():
         # tall grass: a 0.24 s rustle that measures louder over 100 ms than it sounds
         shift = 4.0 if surface == "tall_grass" else 0.0

@@ -65,6 +65,12 @@ D = {"ground": ".", "prop": "res://world/props/door.tscn", "params": {"target": 
 r = {"ground": ".", "marker": "spawn_pass"}
 8 = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/gb_arrow_chalk", "cue": "signpost_third", "dialogue": "res://content/dialogue/akt5/aufstieg.dialogue", "radius": 16, "if": "chapter.act4"}}
 K = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/gb_cairn_road", "if": "chapter.act4"}}
+; Akt VII, M1: nach chapter.act6 führt eine Tür in der südlichen Bucht (Reihe 52, x 83 bis 87) auf einem Karrenweg in die Küste (kueste, Ankunft spawn_land); die Spielerin kommt eine Zelle nördlich davon an (spawn_salzweg).
+; Zwei Karrenspuren davor liegen flach auf der Wiese. Alles Wiesenzellen des alten Stempels: nur bedingte Dinge ohne Katalogschatten, der Boden von strasse wird nicht neu gebacken.
+A = {"ground": ".", "prop": "res://world/props/door.tscn", "params": {"target": "kueste", "spawn": "land", "auto": true, "size": [5, 1], "if": "chapter.act6"}}
+c = {"ground": ".", "marker": "spawn_salzweg"}
+G = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_cart_ruts", "cue": "salt_road", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 22, "if": "chapter.act6"}}
+I = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_cart_ruts", "if": "chapter.act6"}}
 [map]
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
@@ -115,10 +121,10 @@ hhhhh....g..................E...O.............E............~~~.......E..........
 hhhhh.......................E.................E..........R..~~.......E.................hhhhhhhhh
 hhhhhh....g...R.........C...E.........g.....P.E......P......~~~......E.................hhhhhhhhh
 hhhhhhhh..........R.........E...O..g..Og..O...E...P......hhhh~~~.....E.........Pg.......hhhhhhhh
-hhhhhhhhh...................E......Ohhhhhhh...E........hhhhhh~~~h....E.ghhhhhh..........hhhhhhhh
+hhhhhhhhh...................E......Ohhhhhhh...E........hhhhhh~~~h....E.ghhhhhh....G....Ihhhhhhhh
 hhhhhhhhhh......P...hhhhhh..E.....hhhhhhhhhhh.E......hhhhhhhhh~~~hhhhhhhhhhhhhhh.....P...hhhhhhh
-hhhhhhhhhh........hhhhhhhhhhhhhhhhhhhhhhhhhhhhh....hhhhhhhhhhhh~~hhhhhhhhhhhhhhhh........hhhhhhh
-hhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhh.....hhhhhhhh
+hhhhhhhhhh........hhhhhhhhhhhhhhhhhhhhhhhhhhhhh....hhhhhhhhhhhh~~hhhhhhhhhhhhhhhh....c...hhhhhhh
+hhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhh..A..hhhhhhhh
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~hhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhhhhhhhh
