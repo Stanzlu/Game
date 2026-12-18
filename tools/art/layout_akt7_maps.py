@@ -12,7 +12,7 @@ up to the knee (`z`), and three cells further out it is deep and a wall (`Z`): t
 collision stays a cell wide, KNOWN_ISSUES #15). A pier of planks (`y`) runs from the beach out over the deep water, three cells wide,
 with a post at either corner of its end. In the north end of the beach stands a lighthouse (dark: no light). On the dunes east of the
 beach a net hangs on two poles. Drift wood, shells, weed along the tide line and a half-buried crate are scattered by the generator;
-the stretch of beach in the bay (M2_AREA) stays free of everything.
+the stretch of beach in the bay (M2_AREA) holds Mira's camp (M2: `CAMP`) and nothing else.
 The sea is seen for the first time from the rim of the dunes (the spot `1`): on the way down from the door it comes into the picture
 where the sand begins (the camera's left edge reaches the shore there).
 
@@ -41,6 +41,8 @@ PIER_ROWS = (18, 19, 20)
 PIER_END_X = 10  # the first plank column at the sea end of the pier
 POSTS = ((PIER_END_X, 18), (PIER_END_X, 20))
 PIER_CUE = (PIER_END_X + 2, 19)  # an invisible spot to look from at the head of the pier
+# Mira's camp (M2) stands inside M2_AREA: the boat on its trestles, the stack of planks, the barrel, the sail cloth on its line, and Mira
+CAMP = {"B": (32, 40), "P": (28, 36), "O": (35, 36), "S": (34, 43), "N": (29, 39)}
 LIGHTHOUSE = (42, 9)
 NET = (47, 22)
 # the cart track: waypoints from the arrival to the dunes, and its width
@@ -52,6 +54,7 @@ GROUND = {  # the ground each glyph of the map paints (the legend of kueste.txt)
     "D": ",", "d": ",", "@": ".", "1": "s", "2": "y", "L": ".", "A": ".", "Q": "y",
     "W": "s", "X": "s", "x": "s", "K": "s", "M": "s", "m": ".", "r": "s", "R": ".",
     "T": ".", "C": ".", "u": ".", "g": ".", "n": ".",
+    "B": "s", "P": "s", "O": "s", "S": "s", "N": "s",
 }
 STAND = set(".,sz")  # grounds a person can stand on (and `y`, the planks: STAND_ALL)
 STAND_ALL = STAND | set("y")
@@ -223,6 +226,8 @@ def build():
         put("Q", px, py)
     put("L", *LIGHTHOUSE)
     put("A", *NET)
+    for glyph, (cx, cy) in CAMP.items():
+        put(glyph, cx, cy)
     # ---- no tall crown hides a spot with a cue, nor the track (a crown hides what lies behind it, south of its foot)
     for glyph in "Dd12LA@":
         for x, y in named.get(glyph, []):
