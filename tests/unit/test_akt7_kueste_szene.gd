@@ -126,44 +126,42 @@ func test_the_things_of_the_coast_are_on_the_map_with_their_cues() -> void:
 	assert_null(lighthouse.get_node_or_null("Emissive"), "and nothing glows in the lantern")
 
 
-func test_nobody_is_on_the_coast_and_no_prop_has_a_light() -> void:
+func test_only_mira_is_on_the_coast_and_no_prop_has_a_light() -> void:
 	var scene := await _coast()
 	for node in scene.map.entities.get_children():
 		if node.is_queued_for_deletion():
 			continue
 		var script: Script = node.get_script()
 		var path := script.resource_path if script != null else ""
-		assert_false(
-			path.ends_with("npc_walker.gd"), "no figure on the coast in M1: " + str(node.name)
-		)
+		if path.ends_with("npc_walker.gd"):
+			assert_eq(
+				scene.map.world_to_cell((node as Node2D).global_position).x,
+				KuesteScene.CAMP["N"].x,
+				"the one figure on the coast is Mira, at her boat (M2): " + str(node.name)
+			)
 	assert_eq(scene.get_tree().get_nodes_in_group(&"lamp_props").size(), 0, "no lamp")
 	for light in scene.find_children("*", "PointLight2D", true, false):
 		assert_false(light.get_parent() is Decor, "no point light on a prop of the coast")
 
 
-func test_the_beach_of_the_bay_is_free_for_miras_boat() -> void:
+func test_the_beach_of_the_bay_holds_miras_camp_and_nothing_else() -> void:
 	var scene := await _coast()
 	var data := scene.map.data
 	assert_eq(KuesteScene.FREE_BEACH, FREE_BEACH, "the scene names the same ground as the layout")
-	for y in range(FREE_BEACH.position.y - 1, FREE_BEACH.end.y + 1):
-		for x in range(FREE_BEACH.position.x - 1, FREE_BEACH.end.x + 1):
-			var cell := Vector2i(x, y)
-			assert_false(data.is_solid(cell), "walkable at %s" % cell)
-			assert_eq(data.surface_at_cell(cell), &"sand", "sand at %s" % cell)
+	var padded := Rect2i(FREE_BEACH.position - Vector2i.ONE, FREE_BEACH.size + Vector2i(2, 2))
+	for y in range(padded.position.y, padded.end.y):
+		for x in range(padded.position.x, padded.end.x):
+			assert_eq(data.surface_at_cell(Vector2i(x, y)), &"sand", "sand at (%d, %d)" % [x, y])
+	var camp_cells: Array = KuesteScene.CAMP.values()
 	for placement: Dictionary in data.placements:
 		var cell: Vector2i = placement["cell"]
-		assert_false(
-			Rect2i(FREE_BEACH.position - Vector2i.ONE, FREE_BEACH.size + Vector2i(2, 2)).has_point(
-				cell
-			),
-			"nothing is placed on or beside the free beach: %s at %s" % [placement["prop"], cell]
-		)
-	for node in scene.map.entities.get_children():
-		if node.is_queued_for_deletion() or not node is Node2D:
-			continue
-		var at := scene.map.world_to_cell((node as Node2D).global_position)
-		var padded := Rect2i(FREE_BEACH.position - Vector2i.ONE, FREE_BEACH.size + Vector2i(2, 2))
-		assert_false(padded.has_point(at), "no node on the free beach: %s at %s" % [node.name, at])
+		if padded.has_point(cell):
+			assert_true(
+				cell in camp_cells,
+				"only the camp stands there: %s at %s" % [placement["prop"], cell]
+			)
+	for cell: Vector2i in camp_cells:
+		assert_true(FREE_BEACH.has_point(cell), "the camp is inside the area: %s" % cell)
 
 
 func test_the_wind_of_the_coast_blows_the_leaves_to_the_east() -> void:
@@ -203,7 +201,8 @@ func test_the_walk_to_the_sea_has_one_stage_with_its_journal_and_no_number() -> 
 	var quest := ContentDB.quest(QUEST)
 	assert_not_null(quest)
 	assert_eq(quest.first_stage().id, "coast")
-	assert_true(quest.stage("coast").is_final(), "the next stages come with the next segments")
+	assert_false(quest.stage("coast").is_final(), "Mira is the next stage")
+	assert_true(quest.stage("mira").is_final(), "the boat's stages come with the next segments")
 	assert_eq(tr("QUEST_MAIN_SEA_WAY_TITLE"), "Zum Meer")
 	var line := tr("QUEST_MAIN_SEA_WAY_COAST")
 	assert_ne(line, "QUEST_MAIN_SEA_WAY_COAST")

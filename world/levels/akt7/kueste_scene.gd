@@ -10,8 +10,17 @@ extends LookScene
 
 const QUEST := "main_sea_way"
 ## The free ground of the beach in the bay (cells x0, y0, x1, y1, inclusive): nothing stands on it
-## in M1.
+## in M1; M2 builds Mira's camp there.
 const FREE_BEACH := Rect2i(27, 34, 10, 10)
+## Mira's camp stands on it (M2): the cells of the boat, the planks, the barrel, the sail cloth and
+## Mira herself (the generator's `CAMP`).
+const CAMP := {
+	"B": Vector2i(32, 40),
+	"P": Vector2i(28, 36),
+	"O": Vector2i(35, 36),
+	"S": Vector2i(34, 43),
+	"N": Vector2i(29, 39)
+}
 
 
 func _build_world() -> void:
@@ -25,12 +34,24 @@ func _ready() -> void:
 	# the way to the sea: the walk begins with the morning, a game begun on the coast has it too
 	if not WorldState.is_quest_started(QUEST):
 		WorldState.start_quest(QUEST)
+	if WorldState.has_flag("coast.mira_met") and WorldState.quest_stage(QUEST) == "coast":
+		WorldState.advance_quest(QUEST, "mira")
 	Beat.mark("kueste_enter")
 
 
 func _on_flag_changed(id: String, value: bool) -> void:
 	if value and id == "coast.sea_seen":
 		Beat.mark("kueste_view")
+	elif value and id == "coast.mira_met":
+		_mira_met()
+
+
+## The first talk with Mira (`mira_meet` sets the flag on its first line) moves the walk to its
+## next stage; a game loaded after it finds it done. Nothing else hangs on it (never a lock).
+func _mira_met() -> void:
+	if WorldState.quest_stage(QUEST) == "coast":
+		WorldState.advance_quest(QUEST, "mira")
+	Beat.mark("kueste_mira")
 
 
 ## The leaves of the real world's wind drift west by default (they are blown from the east); here

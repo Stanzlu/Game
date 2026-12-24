@@ -18,6 +18,9 @@ STANDABLE = set(".,szy")
 NAMED = "Dd@12LA"
 # the cues of the map by glyph (the contract of M1)
 CUES = {"1": "sea_first", "2": "pier", "L": "lighthouse", "A": "net", "K": "crate"}
+MIRA = os.path.join(mapfile.ROOT, "content", "dialogue", "akt7", "mira.dialogue")
+MIRA_RES = "res://content/dialogue/akt7/mira.dialogue"
+CAMP_CUES = {"B": "boat", "P": "planks", "O": "barrel", "S": "sail", "N": "mira_meet"}
 # a prop with a collision shape: what the benchmark's walk must not meet and what M2's ground must be free of
 SOLID_PROPS = set("TCuRrLAQK")
 
@@ -101,10 +104,13 @@ class KuesteLayoutTests(unittest.TestCase):
             params = symbols[glyph].get("params", {})
             if "cue" in params:
                 used[glyph] = params["cue"]
-                self.assertEqual(params["dialogue"], DIALOGUE_RES, glyph)
-        self.assertEqual(used, CUES)
+                self.assertEqual(params["dialogue"], MIRA_RES if glyph in CAMP_CUES else DIALOGUE_RES, glyph)
+        self.assertEqual({g: c for g, c in used.items() if g not in CAMP_CUES}, CUES)
+        self.assertEqual({g: c for g, c in used.items() if g in CAMP_CUES}, CAMP_CUES)
         with open(DIALOGUE, encoding="utf-8") as f:
             text = f.read()
+        with open(MIRA, encoding="utf-8") as f:
+            text += f.read()
         cues = set(re.findall(r"^~ (\w+)", text, re.M))
         self.assertLessEqual(set(used.values()), cues, "every cue of the map is a cue of the dialogue")
         # the second look at the sea is the map's choice (`talk_when`), and its cue exists too
@@ -252,16 +258,20 @@ class KuesteLayoutTests(unittest.TestCase):
         self.assertNotIn("sprite", symbols["1"]["params"], "an invisible spot: the picture is the sea, the line comes after")
 
     def test_the_free_beach_of_the_bay_stays_free_for_miras_boat(self):
-        """M2 builds Mira's camp and boat on this ground: all sand, nothing placed on it (nor a cell around it), and big enough."""
+        """Mira's camp (M2) stands on this ground: all sand, nothing but the camp's own glyphs on it (and nothing in the cell around it), and big enough."""
         _, symbols, rows = _map()
         x0, y0, x1, y1 = layout.M2_AREA
         self.assertGreaterEqual((x1 - x0 + 1) * (y1 - y0 + 1), 90, "ten by ten cells at least")
         for y in range(y0 - 1, y1 + 2):
             for x in range(x0 - 1, x1 + 2):
-                self.assertIn(rows[y][x], "sz", "nothing is placed on or beside the free beach (%d,%d: %s)" % (x, y, rows[y][x]))
+                inside = x0 <= x <= x1 and y0 <= y <= y1
+                self.assertIn(rows[y][x], "szBPOSN" if inside else "sz", "nothing else is placed on or beside the free beach (%d,%d: %s)" % (x, y, rows[y][x]))
+        for glyph, (cx, cy) in layout.CAMP.items():
+            self.assertEqual(rows[cy][cx], glyph, "the camp stands where the generator puts it")
+            self.assertTrue(x0 + 1 <= cx <= x1 - 1 and y0 + 1 <= cy <= y1, "inside the area, off its edge: " + glyph)
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
-                self.assertEqual(rows[y][x], "s", "sand at %d,%d" % (x, y))
+                self.assertIn(rows[y][x], "sBPOSN", "sand or the camp at %d,%d" % (x, y))
         self.assertGreaterEqual(y0, layout.PIER_ROWS[-1] + 8, "well south of the pier")
         # the sea is within reach of the boat: the shore is at most six cells west of the area
         for y in range(y0, y1 + 1):

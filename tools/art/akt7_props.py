@@ -287,6 +287,103 @@ def cart_ruts(ms):
     return c
 
 
+# --------------------------------------------------------------------------- Mira's camp (M2, prefix `ks_`)
+TAR = ramp("#14110f", "#2a231d", "#463a2e", "#6a5744")  # tar: the lettering on the bow, the seams
+CANVAS_CLOTH = ramp("#7a6e58", "#a79a7e", "#cbbf9f", "#e8dfc4", "#f6efd9")  # sail cloth the sea brought, dried stiff
+
+
+def boat(ms):
+    """Mira's boat on two trestles, not finished and not for lack of trying: a hull of mismatched planks (three boards, three
+    shades of grey), the bow half planked and the stern half still ribs, a name in tar on the bow (the boat has not earned it),
+    one plank laid across as a seat, a mast stump with a rolled sail lashed to it. 64 x 38, anchor (32, 36); the hull blocks."""
+    rng = np.random.default_rng(3201)
+    st, ex = pa.STYLES["tal"], ms.EXTRA["tal"]
+    c = ms.Canvas(64, 38)
+    for x0 in (14, 46):  # the trestles
+        c.paint(c.rect(x0, 24, x0 + 3, 37), DRIFT, 0.35, contrast=2.0, dither=False)
+        c.paint(c.rect(x0 - 3, 35, x0 + 6, 37), DRIFT, 0.28, dither=False)
+    hull = _poly(c, [(4, 14), (60, 14), (56, 26), (40, 31), (22, 31), (8, 24)])
+    grain = pa.value_noise(38, 64, (1, 6), rng)
+    shade = np.zeros((38, 64))
+    for k, (y0, y1) in enumerate(((14, 19), (19, 24), (24, 31))):  # three boards, each its own grey
+        shade[y0:y1, :] = (0.34, 0.58, 0.44)[k]
+    c.paint(hull, DRIFT, shade + 0.1 * (grain - 0.5) + 0.12 * c.cylinder(14, 31), contrast=2.0, dither=False)
+    for y in (19, 24):
+        c.paint(c.rect(4, y, 60, y + 1) & hull, DRIFT, 0.1, dither=False)
+    # the stern half is ribs: the planking stops, dark gaps between pale ribs
+    ribs = c.rect(36, 15, 59, 30) & hull
+    c.paint(ribs, st["mud"], 0.04, dither=False)
+    for x in range(38, 58, 5):
+        c.paint(c.rect(x, 15, x + 2, 30) & hull, DRIFT, 0.7, dither=False)
+    c.paint(c.rect(36, 14, 60, 16), DRIFT, 0.8, dither=False)  # the gunwale
+    for x in range(8, 34, 7):  # nails along the planks
+        _px(c, x, 21, ex["iron"][2])
+        _px(c, x + 3, 26, ex["iron"][2])
+    for x, y in ((11, 16), (12, 16), (14, 16), (15, 16), (16, 17), (18, 16), (19, 16)):  # a name in tar on the bow
+        _px(c, x, y, TAR[1])
+    c.paint(c.rect(26, 11, 40, 13), DRIFT, 0.74, dither=False)  # the seat plank across the hull
+    c.fill(c.rect(17, 3, 20, 14), DRIFT[2])  # the mast stump
+    c.paint(c.ellipse(18.5, 8.5, 5.5, 2.6), CANVAS_CLOTH, 0.62, contrast=1.6, dither=False)  # the rolled sail round it
+    c.fill(c.rect(14, 8, 24, 9) & c.ellipse(18.5, 8.5, 5.5, 2.6), ROPE[2])
+    c.outline(st["outline"])
+    return c
+
+
+def planks(ms):
+    """A stack of planks from the pier, no two the same: five boards of different length, one with a rope's end, a saw left on top,
+    a few shavings in the sand beside. 30 x 16, anchor (15, 14); a flat rectangle blocks."""
+    rng = np.random.default_rng(3211)
+    st, ex = pa.STYLES["tal"], ms.EXTRA["tal"]
+    c = ms.Canvas(30, 16)
+    for k, (x0, x1) in enumerate(((2, 27), (4, 24), (1, 22), (5, 28), (3, 25))):
+        y = 3 + 2 * k
+        c.paint(c.rect(x0, y, x1, y + 2), DRIFT, 0.3 + 0.12 * k + 0.1 * rng.random(), contrast=2.0, dither=False)
+        c.fill(c.rect(x0, y + 1, x1, y + 2), DRIFT[1])
+    c.fill(c.rect(9, 1, 20, 2), ex["iron"][2])  # the saw: a blade
+    c.fill(c.rect(20, 0, 23, 2), DRIFT[0])  # its handle
+    for x, y in ((4, 14), (8, 13), (12, 14), (24, 14), (27, 13)):  # shavings
+        _px(c, x, y, SHELL[3])
+    c.outline(st["outline"])
+    return c
+
+
+def barrel(ms):
+    """A barrel that floats: grey staves, three iron hoops, the lid knocked in and pegged shut with a bung of wood that does not
+    match. 14 x 18, anchor (7, 16); a small round collision."""
+    rng = np.random.default_rng(3221)
+    st, ex = pa.STYLES["tal"], ms.EXTRA["tal"]
+    c = ms.Canvas(14, 18)
+    body = c.ellipse(7, 10, 6.4, 7.6) | c.rect(1, 6, 13, 14)
+    c.paint(body, DRIFT, 0.3 + 0.55 * c.cylinder(0, 14) + 0.08 * (pa.value_noise(18, 14, (6, 1), rng) - 0.5), contrast=2.0, dither=False)
+    for y in (5, 9, 14):
+        c.fill(c.rect(1, y, 13, y + 1) & body, ex["iron"][2])
+    c.paint(c.ellipse(7, 3.4, 4.6, 1.6), DRIFT, 0.9, dither=False)  # the lid
+    c.fill(c.rect(9, 3, 11, 4), DRIFT[1])  # the bung
+    c.outline(st["outline"])
+    return c
+
+
+def sailcloth(ms):
+    """Sail cloth hung over a line between two poles to dry, a patch sewn on in thread of another colour, one corner weighted with a
+    stone. 44 x 36, anchor (22, 34); the two poles block, the cloth does not (it hangs high enough to walk behind)."""
+    rng = np.random.default_rng(3231)
+    st = pa.STYLES["tal"]
+    c = ms.Canvas(44, 36)
+    for x0 in (2, 38):
+        c.paint(c.rect(x0, 3, x0 + 3, 35), DRIFT, 0.3 + 0.5 * c.cylinder(x0 - 1, x0 + 4), contrast=2.0, dither=False)
+    c.fill(c.rect(2, 4, 41, 5), ROPE[2])
+    hang = c.rect(6, 5, 37, 25) & (c.yy < 22 + 2.5 * np.sin(c.xx / 5.0))
+    fold = np.abs(np.sin(c.xx / 3.2)) * 0.18
+    c.paint(hang, CANVAS_CLOTH, 0.55 + fold + 0.1 * (pa.value_noise(36, 44, (4, 4), rng) - 0.5), contrast=1.8, dither=False)
+    c.fill(c.rect(15, 11, 23, 17) & hang, SHELL_PINK[2])  # a patch of another cloth
+    for x in range(15, 24, 2):
+        _px(c, x, 11, ROPE[3])
+        _px(c, x, 17, ROPE[3])
+    c.paint(c.ellipse(34, 25.5, 2.4, 2.0), WASH, 0.5, dither=False)  # the stone on the corner
+    c.outline(st["outline"])
+    return c
+
+
 # --------------------------------------------------------------------------- catalog
 def build(ms):
     """Registers the sprites of Act VII in the catalog (no light anywhere). The cart ruts stand on cells of the road's older
@@ -301,6 +398,11 @@ def build(ms):
     ms.save("tal", "ks_net_rack", net_rack(ms), (26, 38), shape={"rect": [46, 5], "offset": [0, -3]}, shadow=[22, 3])
     ms.save("tal", "ks_lighthouse", lighthouse(ms), (20, 108), shape={"rect": [24, 10], "offset": [0, -5]}, shadow=[17, 4])
     ms.save("tal", "ks_cart_ruts", cart_ruts(ms), (10, 36), flat=True)
+    # Mira's camp (M2): the free beach was left unbaked for it, so no prop of the camp casts a shadow in the catalog
+    ms.save("tal", "ks_boat", boat(ms), (32, 36), shape={"rect": [52, 12], "offset": [0, -8]})
+    ms.save("tal", "ks_planks", planks(ms), (15, 14), shape={"rect": [24, 6], "offset": [0, -3]})
+    ms.save("tal", "ks_barrel", barrel(ms), (7, 16), shape={"circle": 5, "offset": [0, -3]})
+    ms.save("tal", "ks_sailcloth", sailcloth(ms), (22, 34), shape={"rect": [38, 4], "offset": [0, -2]})
 
 
 def preview(path):
@@ -309,12 +411,12 @@ def preview(path):
     from PIL import Image
     items = [marram(ms, 3001), marram(ms, 3002), marram(ms, 3003), driftwood(ms, 3011, 34), driftwood(ms, 3012, 26),
              shells(ms, 3021), shells(ms, 3022), shells(ms, 3023), weed(ms, 3031), weed(ms, 3032), crate(ms), pier_post(ms),
-             net_rack(ms), lighthouse(ms), cart_ruts(ms)]
-    sheet = Image.new("RGBA", (460, 130), (200, 184, 142, 255))
+             net_rack(ms), lighthouse(ms), cart_ruts(ms), boat(ms), planks(ms), barrel(ms), sailcloth(ms)]
+    sheet = Image.new("RGBA", (700, 130), (200, 184, 142, 255))
     x = 6
     for item in items:
         img = Image.fromarray(item.rgba().astype(np.uint8), "RGBA")
-        if x + img.width > 454:
+        if x + img.width > 694:
             break
         sheet.alpha_composite(img, (x, 126 - img.height if img.height < 126 else 0))
         x += img.width + 6
