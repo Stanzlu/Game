@@ -44,11 +44,15 @@ Q = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 L = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_lighthouse", "cue": "lighthouse", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 30}}
 A = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_net_rack", "cue": "net", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 28}}
 ; Miras Lager in der Bucht (M2): das Boot auf Böcken (B), der Stapel Planken (P), das Fass (O), das Segeltuch an der Leine (S) und Mira (N); keine Schatten im Katalog, denn die Bucht blieb beim Bake frei
-B = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_boat", "cue": "boat", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 40}}
-P = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_planks", "cue": "planks", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 24}}
-O = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_barrel", "cue": "barrel", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 18}}
+B = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_boat", "cue": "boat", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 40, "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "cue": "boat_after"}}}}
+P = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_planks", "cue": "planks", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 24, "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "cue": "planks_after"}}}}
+O = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_barrel", "cue": "barrel", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 18, "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "cue": "barrel_after"}}}}
 S = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_sailcloth", "cue": "sail", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "radius": 28}}
 N = {"ground": "s", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_mira_look.tres", "dialogue": "res://content/dialogue/akt7/mira.dialogue", "cue": "mira_meet", "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/mira.dialogue", "cue": "mira_again"}}, "glance": true, "route": [[0, 0], [1, 1], [-1, 1]], "pause": [6, 12], "speed": 18}}
+; M11, was zu sammeln ist: die Furche eines Kiels (F, flach, Spur der Welt), ein Muschelhaufen mit einem Splitter (V), ein Korken im Tang (f)
+F = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_keel_furrow", "cue": "keel_furrow", "dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "radius": 22}}
+V = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_shells", "cue": "shell_splinter", "dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "radius": 14}}
+f = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_weed", "cue": "weed_float", "dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "radius": 16}}
 [map]
 ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhhh..D..hhhhhhhhhhhhh
@@ -56,9 +60,9 @@ ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssshhhhhhhhhhhhhhhhh........hhhhhhh.hhhhhhhhhhh..,
 ZZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssssshhhhhhhh.....................hhhhhhh...,,,.........hhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssrssssMss..hhh.........................hhhh....,,,.........hhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssWsssrsssss.....................................,,..........hhhhh
-ZZZZZZZZZZZZZZZZZZZZZZZZZzzzxsxsssKssssssr.........g..........................,,,.........hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZZzzzfsxsssKssssssr.........g..........................,,,.........hhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssssMrs....................T....u.........,,,...u......hhhhhh
-ZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssXs...s.......u............................,,,..........hhhhhh
+ZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssVs...s.......u............................,,,..........hhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzssssssssss.ssML....................R.....u......,,,........u.hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsssssssssMs....................................,,,...........hhhhhhh
 ZZZZZZZZZZZZZZZZZZZZZZZZZzzzsXsssssssss..................................,,,,............hhhhhhh
@@ -76,7 +80,7 @@ ZZZZZZZZZZZZZZZZZZZZzzzsssssssssss.............A.......,,,,,....................
 ZZZZZZZZZZZZZZZZZZZzzzsssssssssMss...................,,,,,.............................hhhhhhhhh
 ZZZZZZZZZZZZZZZZZZZzzzssssssssssss.........g........,,,,,...................u....g.....hhhhhhhhh
 ZZZZZZZZZZZZZZZZZZZzzzsssssWsssMsM......m........,,,,,,.....................u..........hhhhhhhhh
-ZZZZZZZZZZZZZZZZZZZzzzsssssssssss.............,,,,,,,................................T.hhhhhhhhh
+ZZZZZZZZZZZZZZZZZZZzzzsssFsssssss.............,,,,,,,................................T.hhhhhhhhh
 ZZZZZZZZZZZZZZZZZZZzzzsssssssssss.......,,,,,,,,,,,......R..............................hhhhhhhh
 ZZZZZZZZZZZZZZZZZZZZzzzsxssssss1ss..ss.,,,,,,,,,,.......................................hhhhhhhh
 ZZZZZZZZZZZZZZZZZZZZzzzsssssssssss..sss.,,,,.............................................hhhhhhh

@@ -77,6 +77,8 @@ SFX_GROUPS = [
     (r"crowd_clap_", make_slice_sfx.GROUPS["claps"]),
     (r"machine_count_", make_slice_sfx.GROUPS["machine"]),
     (r"elysia_home_", make_slice_sfx.GROUPS["home_song"]),
+    (r"mira_whistle_", make_slice_sfx.GROUPS["coast_whistle"]),
+    (r"sea_song_", make_slice_sfx.GROUPS["sea_song"]),
     (r"purr$", make_slice_sfx.GROUPS["purr"]),
     (r"sit$|stand$", make_slice_sfx.GROUPS["cloth"]),
     (r"bird$", make_slice_sfx.GROUPS["bird"]),
@@ -165,6 +167,12 @@ CLASSES = [
     # other tunes of the Real world are (the flute, the lute), a hair over it, and a group under the hum (-21 against
     # -20 LUFS): it comes into the room and does not fill it.
     ("song come home", ["elysia_home_0"], -2.0, "SFX", "haus_feuer", 0.0, 6.0),
+    # Mira's whistling at her boat and the water's song from the head of the pier (Act VII, M11): the coast plays the
+    # valley's morning bed (the preset morgen, see KuesteScene). The whistle is Tess's (a pure tone with no peaks) outdoors:
+    # a group under the lute and a hair over the bed. The water's song is surf in the shape of waves with a music box
+    # in the wash: it lies in the bed and is heard when one listens, a little under it.
+    ("whistle at the boat", ["mira_whistle_0"], -2.0, "SFX", "tal_morgen", 0.0, 4.0),
+    ("water's song at the pier", ["sea_song_0"], -2.0, "SFX", "tal_morgen", -4.0, 1.0),
     # The Nachtwald plays no bed at all (music "silence", no ambience): the hum is the only sound there. It is measured
     # against the wood's night bed it would sit in, and it is meant to be quiet (a little under the bed, W5 O10).
     ("hum in the night wood", ["child_hum_0", "child_hum_1"], -8.0, "SFX", "wald_nacht", -4.0, 1.0),

@@ -5683,6 +5683,61 @@
    "meaning": "Sie hat vom Rand der Dünen aus das Meer zum ersten Mal gesehen: das Land hört auf und das Wasser reicht bis an den Rand des Bildes, ohne Erklärung und ohne Witz (Akt VII, M1, `sea_first`). Die Szene liest es und markiert den Beat kueste_view; das zweite Ansehen wählt die Karte (`sea_again`, `talk_when`)."
   },
   {
+   "flag": "coast.splinter_taken",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat den Muschelsplitter aus dem Muschelhaufen am Strand genommen (Akt VII, M11, `shell_splinter`, Kuriosität `curiosity_shell_splinter`). Die Antwort liest das Flag und verschwindet; sonst hängt nichts daran."
+  },
+  {
+   "flag": "coast.float_taken",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat den Korken aus dem Tang am nassen Sand genommen (Akt VII, M11, `weed_float`, Kuriosität `curiosity_net_float`). Die Antwort liest das Flag und verschwindet; sonst hängt nichts daran."
+  },
+  {
+   "flag": "coast.salt_taken",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat das Glas Salz vom Fass in Miras Lager genommen (Akt VII, M11, `barrel_after`, Kuriosität `curiosity_salt_jar`; erst nach dem Treffen mit Mira). Die Antwort liest das Flag und verschwindet; Mira sagt nichts dazu."
+  },
+  {
+   "flag": "coast.compass_taken",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat den Kompass ohne Nadel aus den Spänen bei den Planken genommen (Akt VII, M11, `planks_after`, Kuriosität `curiosity_empty_compass`; erst nach dem Treffen mit Mira). Die Antwort liest das Flag und verschwindet; Mira sagt nichts dazu."
+  },
+  {
+   "flag": "coast.shell_taken",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat die Muschel von der Plane im Tal abgenommen (Akt VII, M11, `shell_hung`; Nebenquest `side_coast_shell`, `item_hung_shell`). Die Antwort liest das Flag und verschwindet, der Cue zeigt dann nur die Schnur."
+  },
+  {
+   "flag": "melody.mira_whistle",
+   "axis": "Musik",
+   "meaning": "Sie hat Mira an ihrem Boot pfeifen hören (Akt VII, M11): beim Näherkommen an das Lager, nie während jemand spricht (`KuesteScene`). Eine Melodie, kein Fragment; die letzten Töne sind die Antwort des Hauptthemas. Nichts wird gezählt."
+  },
+  {
+   "flag": "melody.sea_song",
+   "axis": "Musik",
+   "meaning": "Sie hat am Kopf des Stegs das Lied des Wassers gehört (Akt VII, M11): Wellen, in einer von ihnen ein paar Töne des Motivs aus dem Garten (`KuesteScene`). Eine Melodie, kein Fragment; nichts wird gezählt."
+  },
+  {
+   "flag": "coast.christened",
+   "axis": "Fortschritt",
+   "meaning": "Sie hat eine Prise Salz an den Bug von Miras Boot gestreut (Akt VII, M11, `boat_after`; Nebenquest `side_coast_christen`). Die Antwort liest das Flag und verschwindet; Mira sagt nichts dazu."
+  },
+  {
+   "flag": "fragment.keel_furrow",
+   "axis": "Wahrnehmung",
+   "meaning": "Sie hat die Furche eines Kiels im Sand der Küste angesehen: sie kommt von den Dünen und endet, wo der Sand nass wird (Spur der Welt, Akt VII, M11, `keel_furrow`; keine Figur, keine Ursache). Der Text sagt nicht, wessen Boot es war."
+  },
+  {
+   "flag": "fragment.dark_lighthouse",
+   "axis": "Wahrnehmung",
+   "meaning": "Sie hat den Leuchtturm ohne Licht angesehen: die Tür ist zu, nichts brennt, er steht da wie jemand mit Feierabend (Spur der Welt, Akt VII, M11, `lighthouse` in `weg.dialogue`; keine Figur, keine Ursache)."
+  },
+  {
+   "flag": "fragment.forgotten_net",
+   "axis": "Wahrnehmung",
+   "meaning": "Sie hat das Netz angesehen, das jemand zum Trocknen aufgehängt und nicht abgenommen hat: ein Loch in der Mitte, ein Streifen Tang in den Maschen (Spur der Welt, Akt VII, M11, `net` in `weg.dialogue`; keine Figur, keine Ursache)."
+  },
+  {
    "flag": "coast.mira_met",
    "axis": "Beziehung",
    "meaning": "Sie hat Mira am Boot in der Bucht angesprochen (Akt VII, M2, `mira_meet`; die Karte wählt danach `mira_again`, `talk_when`). Die Szene liest es, rückt die Heldenquest `main_sea_way` auf `mira` und markiert den Beat kueste_mira. Ihr Ton liest `relationships.mira.state` als Haltung (close, familiar, strained), nie als Wertung."

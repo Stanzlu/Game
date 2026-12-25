@@ -407,7 +407,115 @@ def antreiber():
     finish(tr, "antreiber_loop", reverb=0.15, rev_seconds=1.2)
 
 
-TRACKS = {"elysia": elysia_stages, "valley": valley, "forest": forest, "antreiber": antreiber}
+# --- The main theme (Act VII, M11, docs/akt7/REGIONSBRIEFE.md O14) -----------------------------------
+# The theme comes home to D major from the pieces that carried its fragments: the garden's motif (3-5-6-5-3-2 in
+# C major bells), the valley's answer (2-3-5-3-2-1 in D dorian on a piano). Eight files, theme_0 to theme_7: the
+# more tunes the player has heard (melody.*), the more voices play, in a fixed order, and never fewer than the
+# first: a guitar, a pad and a bass that carry the answer alone. The voices come from the tunes of the people on
+# the way: the child (music box), the hermit (flute), Lio (lute chords), Tess and Mira (a whistle), the plant (a
+# soft click), Elysia (the answer on a piano) and the sea (a wash). A voice that is not there is not missed.
+THEME_VOICES = ("child", "hermit", "lio", "whistle", "plant", "elysia", "sea")
+THEME_CHORDS = [1, 5, 6, 4, 1, 5, 4, 1]  # degrees of D major, one chord to a bar
+
+
+def flute_tone(freq, seconds, rng):
+    """A breathy sine with a late vibrato: the hermit's flute as a voice of the theme."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.1 * t) * np.clip((t - 0.35) / 0.5, 0, 1)
+    sig = np.sin(2 * np.pi * freq * vib * t) + 0.08 * np.sin(4 * np.pi * freq * vib * t)
+    air = lowpass_np(rng.uniform(-1, 1, n), alpha_hz(2400)) * 0.07
+    env = np.minimum(1, t / 0.12) * np.clip((seconds - t) / 0.35, 0, 1)
+    return (sig + air) * env * 0.5
+
+
+def whistle_tone(freq, seconds, rng):
+    """A pure tone with a little air in front: Tess and Mira whistling the answer."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    sig = np.sin(2 * np.pi * freq * t) + 0.03 * np.sin(4 * np.pi * freq * t)
+    air = lowpass_np(rng.uniform(-1, 1, n), alpha_hz(3200)) * 0.05 * np.exp(-t * 14.0)
+    env = np.minimum(1, t / 0.05) * np.clip((seconds - t) / 0.25, 0, 1)
+    return (sig + air) * env * 0.4
+
+
+def sea_wash(seconds, rng):
+    """A swell of surf, rising and falling once over the length."""
+    n = int(RATE * seconds)
+    t = np.arange(n) / RATE
+    wave = np.sin(np.pi * t / seconds) ** 2
+    return lowpass_np(rng.uniform(-1, 1, n), alpha_hz(900)) * wave * 0.35
+
+
+def main_theme(voices):
+    """The main theme with the first `voices` of THEME_VOICES, 8 bars at 72 bpm in D major (about 26.7 s)."""
+    rng = np.random.default_rng(131)
+    tr = Track(bpm=72, bars=8)
+    root = 62  # D4
+    # the carrier: a pad that never stops, a bass under every bar, a fingerpicked guitar
+    tr.add(0, pad([midi_hz(root - 12), midi_hz(root - 5)], tr.beat * 32 + 4.0, rng, attack=4.0, release=4.0,
+                  detune=0.002, loop=tr.n / RATE), gain=0.2)
+    for bar, chord in enumerate(THEME_CHORDS):
+        beat0 = bar * 4
+        notes = [degree(root - 12, MAJOR, chord + k, 0) for k in (0, 2, 4)]
+        if bar % 2 == 0:
+            tr.add(beat0, soft_bass(midi_hz(notes[0] - 12), tr.beat * 6), gain=0.5)
+        for i, step in enumerate([0, 2, 1, 2]):
+            jitter = rng.normal(0, 0.02) / tr.beat
+            vel = rng.uniform(0.55, 0.85)
+            tr.add(beat0 + i + jitter, pluck(midi_hz(notes[step] + (12 if step else 0)), 2.4, rng, 0.4),
+                   pan=-0.25 + 0.15 * step, gain=0.36 * vel)
+    # the answer on the guitar once, bars 7-8, so that the carrier alone says the theme (3-2-1 over the last chord)
+    pos = 28.0
+    for deg, eighths in ANSWER[3:]:
+        tr.add(pos, pluck(midi_hz(degree(root, MAJOR, deg, 0)), 3.0, rng, 0.5), pan=0.2, gain=0.42)
+        pos += eighths * 0.75
+    active = THEME_VOICES[:voices]
+    if "child" in active:  # the music box hums the motif, an octave up, in bars 1-2 and 5-6
+        for start in (0.0, 16.0):
+            pos = start
+            for deg, eighths in MOTIF:
+                tr.add(pos, music_box(midi_hz(degree(root, MAJOR, deg, 1)), 2.6, 1.0), pan=0.3, gain=0.34)
+                pos += eighths * 0.5
+    if "hermit" in active:  # the flute holds the third and the fifth of the bars 3 and 7
+        for start, deg in ((8.0, 6), (24.0, 5)):
+            tr.add(start, flute_tone(midi_hz(degree(root, MAJOR, deg, 0)), tr.beat * 7, rng), pan=-0.35, gain=0.3)
+    if "lio" in active:  # a lute strums the chord at the start of the bars 2, 4, 6 and 8
+        for bar in (1, 3, 5, 7):
+            chord = THEME_CHORDS[bar]
+            for k, step in enumerate((0, 2, 4)):
+                m = degree(root, MAJOR, chord + step, 0)
+                tr.add(bar * 4 + 0.04 * k, pluck(midi_hz(m), 2.2, rng, 0.65), pan=-0.5, gain=0.26)
+    if "whistle" in active:  # two whistlers answer one after the other: 2-3-5-3 then 2-1 at the ends of the lines
+        for start in (14.0, 30.0):
+            pos = start
+            for deg, beats in ((2, 0.5), (3, 0.5), (5, 1.0), (3, 0.5), (2, 0.5), (1, 1.0)):
+                tr.add(pos, whistle_tone(midi_hz(degree(root, MAJOR, deg, 1)), beats * tr.beat * 0.95, rng), pan=0.55,
+                       gain=0.3)
+                pos += beats
+    if "plant" in active:  # the click of a lever, soft, on the first and third beat of every second bar
+        for bar in range(0, 8, 2):
+            for beat in (0, 2):
+                tr.add(bar * 4 + beat, tick(rng, bright=0.5), pan=-0.1, gain=0.5)
+    if "elysia" in active:  # the answer comes home on a piano, bars 5-6
+        pos = 16.0
+        for deg, eighths in ANSWER:
+            tr.add(pos + rng.normal(0.03, 0.02) / tr.beat, piano(midi_hz(degree(root, MAJOR, deg, 0)), 3.4, 0.6, rng),
+                   pan=0.15, gain=0.6)
+            pos += eighths * 0.75
+    if "sea" in active:  # a wash of surf under the second half
+        tr.add(16.0, sea_wash(tr.beat * 12, rng), pan=0.0, gain=0.5)
+    tr.buf = np.stack([circular_filter(ch, lo=45, hi=9000, tilt=-0.05) for ch in tr.buf])
+    finish(tr, "theme_%d_loop" % voices, reverb=0.3, rev_seconds=2.8)
+
+
+def main_themes():
+    """theme_0 to theme_7: the theme with none to all of its voices."""
+    for voices in range(len(THEME_VOICES) + 1):
+        main_theme(voices)
+
+
+TRACKS = {"elysia": elysia_stages, "valley": valley, "forest": forest, "antreiber": antreiber, "theme": main_themes}
 
 
 if __name__ == "__main__":

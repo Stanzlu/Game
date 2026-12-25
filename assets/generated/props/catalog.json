@@ -2610,6 +2610,16 @@
    "res://assets/generated/props/tal/ks_driftwood_1.png"
   ]
  },
+ "tal/ks_keel_furrow": {
+  "anchor": [
+   24,
+   4
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/tal/ks_keel_furrow.png"
+  ]
+ },
  "tal/ks_lighthouse": {
   "anchor": [
    20,

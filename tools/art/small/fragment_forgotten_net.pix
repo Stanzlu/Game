@@ -1,0 +1,23 @@
+# Fragment Netz (Akt VII, M11): ein Netz zum Trocknen zwischen zwei Pfählen, ein rundes Loch in der Mitte, ein Streifen Tang; eine Spur der Welt, keine Figur
+name: fragment_forgotten_net
+out: assets/generated/fragments
+size: 16x16
+palette: o=#2a2418 p=#6a4a2a q=#a07a46 c=#c8a064 n=#a09878 m=#6c6650 w=#455230
+outline: o
+---
+.ooo........ooo.
+.opo........oqo.
+.opooooooooooqo.
+.opocqcqcqcqoqo.
+.oponmnmnmnmoqo.
+.opomnmnmnmnoqo.
+.oponmoooonmoqo.
+.opomno..omnoqo.
+.oponmo..onmoqo.
+.opomno..omnoqo.
+.oponwoooonmoqo.
+.opomwwnmnmnoqo.
+.opowmwmnmnmoqo.
+.opooooooooooqo.
+.opo........oqo.
+.ooo........ooo.

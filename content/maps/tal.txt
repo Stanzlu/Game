@@ -53,7 +53,7 @@ c = {"ground": "m", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 r = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/net_rack", "cue": "net", "dialogue": "res://content/dialogue/slice/tal.dialogue", "radius": 16}}
 ; Dinge zum Ansehen, Riechen, Schmecken: die Muschel an Miras Plane, der Stein mit dem Stiefelabdruck,
 ; Wildblumen, Brombeeren, ein krummer Baum, die Zaunlücke (gerade breit genug für eine Ziege).
-u = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"cue": "shell", "dialogue": "res://content/dialogue/slice/tal.dialogue", "radius": 14}}
+u = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"cue": "shell", "dialogue": "res://content/dialogue/slice/tal.dialogue", "radius": 14, "talk_when": {"beat.act7_morning": {"dialogue": "res://content/dialogue/akt7/sammlung.dialogue", "cue": "shell_hung"}}}}
 z = {"ground": ",", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/stone_flat", "cue": "boot_print", "dialogue": "res://content/dialogue/slice/tal.dialogue"}}
 f = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/wildflowers", "cue": "wildflower", "dialogue": "res://content/dialogue/slice/tal.dialogue"}}
 a = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/bush", "cue": "berries", "dialogue": "res://content/dialogue/slice/tal.dialogue", "radius": 16}}

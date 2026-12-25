@@ -21,6 +21,10 @@ CUES = {"1": "sea_first", "2": "pier", "L": "lighthouse", "A": "net", "K": "crat
 MIRA = os.path.join(mapfile.ROOT, "content", "dialogue", "akt7", "mira.dialogue")
 MIRA_RES = "res://content/dialogue/akt7/mira.dialogue"
 CAMP_CUES = {"B": "boat", "P": "planks", "O": "barrel", "S": "sail", "N": "mira_meet"}
+# M11, what lies on the coast to be found: the furrow of a keel, a shell scatter with a splinter, a cork in the weed
+FIND_CUES = {"F": "keel_furrow", "V": "shell_splinter", "f": "weed_float"}
+SAMMLUNG = os.path.join(mapfile.ROOT, "content", "dialogue", "akt7", "sammlung.dialogue")
+SAMMLUNG_RES = "res://content/dialogue/akt7/sammlung.dialogue"
 # a prop with a collision shape: what the benchmark's walk must not meet and what M2's ground must be free of
 SOLID_PROPS = set("TCuRrLAQK")
 
@@ -104,12 +108,16 @@ class KuesteLayoutTests(unittest.TestCase):
             params = symbols[glyph].get("params", {})
             if "cue" in params:
                 used[glyph] = params["cue"]
-                self.assertEqual(params["dialogue"], MIRA_RES if glyph in CAMP_CUES else DIALOGUE_RES, glyph)
-        self.assertEqual({g: c for g, c in used.items() if g not in CAMP_CUES}, CUES)
+                expected = MIRA_RES if glyph in CAMP_CUES else SAMMLUNG_RES if glyph in FIND_CUES else DIALOGUE_RES
+                self.assertEqual(params["dialogue"], expected, glyph)
+        self.assertEqual({g: c for g, c in used.items() if g not in CAMP_CUES and g not in FIND_CUES}, CUES)
+        self.assertEqual({g: c for g, c in used.items() if g in FIND_CUES}, FIND_CUES)
         self.assertEqual({g: c for g, c in used.items() if g in CAMP_CUES}, CAMP_CUES)
         with open(DIALOGUE, encoding="utf-8") as f:
             text = f.read()
         with open(MIRA, encoding="utf-8") as f:
+            text += f.read()
+        with open(SAMMLUNG, encoding="utf-8") as f:
             text += f.read()
         cues = set(re.findall(r"^~ (\w+)", text, re.M))
         self.assertLessEqual(set(used.values()), cues, "every cue of the map is a cue of the dialogue")

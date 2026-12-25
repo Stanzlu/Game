@@ -30,6 +30,7 @@ LANTERN_GLASS = ramp("#0d171d", "#16262e", "#233a44", "#36525e")  # dark glass: 
 SLATE_ROOF = ramp("#1a2026", "#2b343c", "#3f4b54", "#5b6a74")
 ROPE = ramp("#4a3e2a", "#7a6a48", "#a89868", "#d0c490")
 CORK = ramp("#6a4a2a", "#a07a46", "#c8a064", "#e4c488")
+SAND_DARK = ramp("#7d6c4e", "#a28e66", "#c6b289", "#e0d1a8", "#f3e9ca")  # the sand of the coast, as the ground bakes it
 NET_CORD = ramp("#3e3a2e", "#6c6650", "#a09878", "#d0c8a4")
 
 
@@ -117,6 +118,24 @@ def shells(ms, seed):
         elif k == 1:  # the spiral's middle
             _px(c, int(cx), int(cy), ramp_k[0])
     c.outline(st["outline"])
+    return c
+
+
+def keel_furrow(ms):
+    """The furrow of a keel in the sand (M11, a trace of the world): one groove with a low pale ridge on each side, running
+    east to west and ending where the wet sand begins, the far end thinning out; no boat, no person. Flat; 48 x 8, anchor (24, 4).
+    Nothing is written on it."""
+    rng = np.random.default_rng(2718)
+    c = ms.Canvas(48, 8)
+    along, across = c.xx, c.yy
+    bend = 0.8 * np.sin(along / 9.0 + 0.4)
+    bayer = pa.BAYER4[np.arange(8)[:, None] % 4, np.arange(48)[None, :] % 4]
+    thin = bayer < np.clip(np.minimum(along - 1, 46 - along) / 8.0, 0, 1)
+    groove = (np.abs(across + 0.5 - 4.0 - bend) < 1.2) & (along >= 1) & (along < 47) & thin
+    c.paint(groove, SAND_DARK, 0.2 + 0.15 * (pa.value_noise(8, 48, 3, rng) - 0.5), dither=False)
+    for off in (-2.4, 2.4):
+        ridge = (np.abs(across + 0.5 - 4.0 - bend - off) < 0.8) & (along >= 3) & (along < 45) & thin
+        c.paint(ridge & ~groove, SAND_DARK, 0.9, dither=False)
     return c
 
 
@@ -430,6 +449,7 @@ def build(ms):
     ms.save("tal", "ks_driftwood", [driftwood(ms, 3011, 34), driftwood(ms, 3012, 26)], (17, 5), flat=True)
     ms.save("tal", "ks_shells", [shells(ms, 3021), shells(ms, 3022), shells(ms, 3023)], (6, 4), flat=True)
     ms.save("tal", "ks_seed_bed", seed_bed(ms), (6, 12))
+    ms.save("tal", "ks_keel_furrow", keel_furrow(ms), (24, 4), flat=True)
     ms.save("tal", "ks_weed", [weed(ms, 3031), weed(ms, 3032)], (20, 3), flat=True)
     ms.save("tal", "ks_crate", crate(ms), (10, 14), shape={"circle": 6, "offset": [0, -3]}, shadow=[9, 3])
     ms.save("tal", "ks_pier_post", pier_post(ms), (4, 26), shape={"circle": 3, "offset": [0, -2]}, shadow=[5, 2])

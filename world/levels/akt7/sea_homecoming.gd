@@ -58,6 +58,8 @@ func _physics_process(delta: float) -> void:
 		Part.WAIT:
 			if _scene.is_quiet() and not _scene.player.is_locked():
 				_cut = Cutscene.begin(_scene)
+				# the last scene plays the main theme (O14), as many voices as tunes were heard
+				AudioDirector.play_music(AudioDirector.theme_track(WorldState.has_flag), 6.0)
 				_to(Part.IN)
 		Part.IN:
 			if _clock >= PAUSE:

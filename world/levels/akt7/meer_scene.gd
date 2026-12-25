@@ -101,6 +101,8 @@ func _ready() -> void:
 	hud.hide_area()
 	if WorldState.quest_stage(QUEST) in ["coast", "mira"]:
 		WorldState.advance_quest(QUEST, "boat")
+	# the main theme, with as many voices as tunes were heard (O14); the scene's own track is silence
+	AudioDirector.play_music(AudioDirector.theme_track(WorldState.has_flag), 4.0)
 	Beat.mark("meer_enter")
 	Beat.mark("sea_start")
 

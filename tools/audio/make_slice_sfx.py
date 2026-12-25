@@ -537,24 +537,27 @@ TESS_TURNS = 9  # notes of the trill (it begins on the lower one)
 TESS_TURN = 0.113  # seconds per note of the trill
 
 
-def tess_whistle(rng, unit=TESS_UNIT, space=None):
+def tess_whistle(rng, unit=TESS_UNIT, space=None, tune=None, root=None, turns=None):
     """Tess's whistling (Act IV, S4): see TESS_TUNE. One breath, one oscillator: the pitch is a
     curve (notes slide into each other, a note after a rest is scooped up from a hair under, the
     long ones carry a shallow late vibrato, the last one sags), the tone is nearly a sine with a
     faint second partial, and the air is noise around the tone (it follows the pitch) and a hiss
     above it that comes with the start of a note. Not a loop; no pitch spread when it is played
     (AudioDirector.sfx(..., 1.0)): a tune stays a tune, and the low note is its own."""
+    tune = TESS_TUNE if tune is None else tune
+    root = TESS_ROOT if root is None else root
+    turns = TESS_TURNS if turns is None else turns
     notes = []  # (start, end, semitones, cents off, after a rest)
     pos = 0.35
     after_rest = True
-    for semis, units, off, rest in TESS_TUNE:
+    for semis, units, off, rest in tune:
         length = units * unit * rng.uniform(0.97, 1.05)
         if off == 0:
             off = float(np.clip(rng.normal(0, 6), -11, 11))  # a whistle is never quite on the note
         notes.append((pos, pos + length, semis, off, after_rest))
         pos += length + rest * unit
         after_rest = rest > 0
-    for k in range(TESS_TURNS):
+    for k in range(turns):
         length = TESS_TURN * rng.uniform(0.94, 1.06)
         notes.append((pos, pos + length, TESS_TRILL[k % 2], float(rng.normal(-8, 4)), False))
         pos += length
@@ -566,7 +569,7 @@ def tess_whistle(rng, unit=TESS_UNIT, space=None):
     knots = []
     for i, (s, e, semis, off, rested) in enumerate(notes):
         cents = 100.0 * semis + off
-        glide = 0.018 if i >= len(TESS_TUNE) and i < len(notes) - 1 else 0.06
+        glide = 0.018 if i >= len(tune) and i < len(notes) - 1 else 0.06
         if rested:
             knots += [(s, cents - 45), (s + 0.09, cents)]  # scooped up from under
         else:
@@ -588,15 +591,15 @@ def tess_whistle(rng, unit=TESS_UNIT, space=None):
     cents = cents + np.interp(t, wander_t, rng.normal(0, 3.0, len(wander_t)))
     smooth = int(RATE * 0.012)
     cents = np.convolve(np.pad(cents, smooth, mode="edge"), np.ones(smooth) / smooth, mode="same")[smooth:-smooth]
-    freq = midi_hz(TESS_ROOT) * 2 ** (cents / 1200)
+    freq = midi_hz(root) * 2 ** (cents / 1200)
     phase = 2 * np.pi * np.cumsum(freq) / RATE
 
     # the breath: up quickly, a little swell, down; a rest is silence. Between the turns of the
     # trill the breath dips but does not stop.
     breaks = [(0.0, 0.0)]
     for i, (s, e, semis, off, rested) in enumerate(notes):
-        trill = len(TESS_TUNE) <= i < len(notes) - 1
-        level = rng.uniform(0.86, 1.0) if not trill else 0.80 + 0.12 * np.sin(np.pi * (i - len(TESS_TUNE) + 0.5) / TESS_TURNS)
+        trill = len(tune) <= i < len(notes) - 1
+        level = rng.uniform(0.86, 1.0) if not trill else 0.80 + 0.12 * np.sin(np.pi * (i - len(tune) + 0.5) / turns)
         last = i == len(notes) - 1
         next_rest = (not last) and i + 1 < len(notes) and notes[i + 1][0] - e > 0.2
         if rested or i == 0:
@@ -1077,6 +1080,56 @@ def elysia_home(rng, unit=HOME_UNIT):
     return out * np.minimum(1.0, t / 0.004) * np.clip((total - t) / 0.9, 0.0, 1.0)
 
 
+# --- The coast (Act VII, M11) ---------------------------------------------------------------------
+
+# Mira whistles when she works and never when she speaks (docs/akt7/REGIONSBRIEFE.md, O14): the same breath and
+# the same air as Tess's whistling, outdoors, a root of her own, a tune that wanders and does not trill. Its last
+# three notes (E, F, D over the root C) are the answer of the main theme.
+MIRA_ROOT = 72  # C5
+MIRA_TUNE = [(7, 1.0, 0, 0.0), (9, 0.5, 0, 0.0), (7, 1.0, 0, 0.0), (4, 1.5, 0, 1.4), (5, 1.0, 0, 0.0),
+             (4, 1.0, 0, 0.0), (2, 1.5, 0, 0.0)]
+MIRA_UNIT = 0.38
+
+
+def mira_whistle(rng, unit=MIRA_UNIT):
+    """Mira's whistling at her boat, about 7 s (Act VII, M11, melody.mira_whistle): see MIRA_TUNE."""
+    return tess_whistle(rng, unit, space=lambda x: outdoors(x, 0.12), tune=MIRA_TUNE, root=MIRA_ROOT, turns=0)
+
+
+# The water's song: waves as the motif. A swell of surf that comes and goes, five times, each one a little slower
+# than the one before, and in the wash of the second, third and fourth a note of the garden's motif (3-5-6-5-3 of C
+# major, music box) as if the sea were humming it back and forgot the rest. No loop; it is the melody of the
+# coast, heard from the head of the pier.
+WATER_SWELL = 3.2  # seconds of the first wave
+
+
+def water_song(rng):
+    """The water's song, about 16 s (Act VII, M11, melody.sea_song): see WATER_SWELL."""
+    total = 16.0
+    n = int(RATE * total)
+    t = np.arange(n) / RATE
+    surf = fft_band(noise(n, rng), 120, 1800, 2)
+    surf = surf / (np.std(surf) + 1e-9)
+    amp = np.zeros(n)
+    start = 0.4
+    length = WATER_SWELL
+    for k in range(5):
+        rise = length * 0.45
+        shape = np.where(t < start, 0.0, np.where(t < start + rise, np.clip((t - start) / rise, 0.0, 1.0) ** 1.6,
+                         np.exp(-(t - start - rise) / (length * 0.38))))
+        amp += shape * (0.7 + 0.1 * k)
+        start += length * 0.92
+        length *= 1.08
+    parts = [surf * amp * 0.5]
+    t0 = 4.1
+    for deg, eighths in MOTIF[:5]:
+        f = midi_hz(degree(72, MAJOR, deg, 0)) * rng.uniform(0.9985, 1.0015)
+        parts.append(at(music_box(f, 3.0, 0.55) * rng.uniform(0.7, 0.9), max(t0 + rng.normal(0, 0.02), 0.0)))
+        t0 += eighths * 0.62 * rng.uniform(0.96, 1.07)
+    out = lowpass(mix(*parts), 5200)[:n]
+    return out * np.minimum(1.0, t / 0.05) * np.clip((total - t) / 1.5, 0.0, 1.0)
+
+
 # Loudness per group (LUFS, K-weighted), see make_sfx.GROUPS: the Real world's foley sits a
 # few dB over the beds (-27 LUFS) so that doors, steps and animals are heard. The door,
 # water and stone targets are what their sharp peaks allow under the -1 dBFS ceiling. The plant's beat is clicks
@@ -1084,7 +1137,7 @@ def elysia_home(rng, unit=HOME_UNIT):
 GROUPS = {"door": -18.0, "knock": -15.0, "water": -15.5, "stone": -18.0, "fire": -16.0,
           "animal": -17.0, "wood": -17.0, "child_hum": -18.0, "house_hum": -20.0, "cat": -17.0, "purr": -20.0,
           "cloth": -18.0, "bird": -16.0, "bark": -17.0, "flute": -20.0, "lute": -20.0, "whistle": -21.0,
-          "snap": -17.0, "claps": -21.0, "machine": -26.0, "home_song": -21.0}
+          "snap": -17.0, "claps": -21.0, "machine": -26.0, "home_song": -21.0, "coast_whistle": -21.0, "sea_song": -23.0}
 LOOPS = set()
 
 
@@ -1141,6 +1194,9 @@ def build(only=None):
     sounds["machine_count_0"] = (machine_count(np.random.default_rng(73)), "machine")
     # Elysia's song come home (Act VI, R8): its own random stream again
     sounds["elysia_home_0"] = (elysia_home(np.random.default_rng(79)), "home_song")
+    # Mira's whistling and the water's song (Act VII, M11): their own random streams again
+    sounds["mira_whistle_0"] = (mira_whistle(np.random.default_rng(83)), "coast_whistle")
+    sounds["sea_song_0"] = (water_song(np.random.default_rng(89)), "sea_song")
     for name, (sig, group) in sounds.items():
         if only and not name.startswith(only):
             continue

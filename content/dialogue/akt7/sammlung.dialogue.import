@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cwrsy7s8hqmtn"
+path="res://.godot/imported/sammlung.dialogue-a86e192b3d485a658321ddfa94f2307c.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt7/sammlung.dialogue"
+dest_files=["res://.godot/imported/sammlung.dialogue-a86e192b3d485a658321ddfa94f2307c.tres"]
+
+[params]
+
+defaults=true

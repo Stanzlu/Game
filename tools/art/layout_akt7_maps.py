@@ -45,6 +45,7 @@ PIER_CUE = (PIER_END_X + 2, 19)  # an invisible spot to look from at the head of
 CAMP = {"B": (32, 40), "P": (28, 36), "O": (35, 36), "S": (34, 43), "N": (29, 39)}
 LIGHTHOUSE = (42, 9)
 NET = (47, 22)
+FURROW = (25, 26)  # the furrow of a keel: the beach south of the pier, dry sand a few cells above the tide line
 # the cart track: waypoints from the arrival to the dunes, and its width
 TRACK = [(80, 2), (79, 6), (75, 11), (69, 14), (63, 18), (57, 22), (51, 25.5), (45, 27.5), (40, 28)]
 TRACK_W = 2.6
@@ -55,6 +56,7 @@ GROUND = {  # the ground each glyph of the map paints (the legend of kueste.txt)
     "W": "s", "X": "s", "x": "s", "K": "s", "M": "s", "m": ".", "r": "s", "R": ".",
     "T": ".", "C": ".", "u": ".", "g": ".", "n": ".",
     "B": "s", "P": "s", "O": "s", "S": "s", "N": "s",
+    "F": "s", "V": "s", "f": "s",
 }
 STAND = set(".,sz")  # grounds a person can stand on (and `y`, the planks: STAND_ALL)
 STAND_ALL = STAND | set("y")
@@ -251,6 +253,18 @@ def build():
     scatter("K", 1, "s", (28, 44, 4, 14), clearance=1, test=lambda x, y: shore(y) + 4 <= x <= shore(y) + 7)
     scatter("r", 4, "s", (28, 46, 4, 16), test=lambda x, y: abs(x - LIGHTHOUSE[0]) <= 9 and abs(y - LIGHTHOUSE[1]) <= 6
             and shore(y) + 3 <= x)
+    # ---- M11, the things to collect: the furrow of a keel that ends at the water (F) and one of the shell scatters with a splinter in
+    # it (V) and a piece of weed with a cork float in it (f). Both are swapped in after the scatter, so that no random number changes: the layout stays as it was baked
+    fx, fy = FURROW
+    put("F", fx, fy)
+    vx, vy = min(named["X"], key=lambda cell: (cell[1], cell[0]))
+    g.set(vx, vy, "V")
+    named["X"].remove((vx, vy))
+    named.setdefault("V", []).append((vx, vy))
+    fx2, fy2 = min(named["x"], key=lambda cell: (cell[1], cell[0]))
+    g.set(fx2, fy2, "f")
+    named["x"].remove((fx2, fy2))
+    named.setdefault("f", []).append((fx2, fy2))
     build.shortfall = shortfall
     return g, named
 
