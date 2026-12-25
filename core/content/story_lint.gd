@@ -34,6 +34,9 @@ const TRAVEL_PROPS: PackedStringArray = [
 const WRITE_ONLY_FLAG_PREFIXES: PackedStringArray = ["beat.", "fragment.", "melody."]
 const WRITE_ONLY_FLAGS := {
 	"sea.mira_aboard": "M2 (Akt VII): Mira rides along; the voyage (M3 to M8) reads it",
+	"sea.fog_onward": "M5 (Akt VII): the answer in the fog; M6 to M8 may read it",
+	"sea.fog_lookout": "M5 (Akt VII): Mira kept the lookout in the fog; M6 to M8 may read it",
+	"sea.fog_rest": "M5 (Akt VII): a rest on the water (care); M6 to M8 may read it",
 	"sea.cast_off": "M4 (Akt VII): a request the coast scene takes on flag_changed and clears",
 	"sea.mira_ashore": "M2 (Akt VII): Mira stays ashore (strained); M3 to M8 read it",
 	"house.mira_knocked": "marker that tests and autopilot scripts wait for; no reader in the game",

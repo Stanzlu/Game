@@ -5701,6 +5701,21 @@
    "flag": "sea.cast_off",
    "axis": "Weg",
    "meaning": "Die Antwort „Ablegen.“ am Steg (Akt VII, M4, `pier_cast`) bittet die Szene der Küste, das Boot hinauszuschicken; die Szene liest `flag_changed`, löscht das Flag wieder und fährt nach dem Schließen der Box in die Szene `meer`. Eine Bitte, kein Zustand: kein Leser sonst, kein Zähler."
+  },
+  {
+   "flag": "sea.fog_onward",
+   "axis": "Weg",
+   "meaning": "Die unbedingte Antwort „Weiterfahren.“ im Nebel (Akt VII, M5, `fog_choice`): sie hält den Kurs und ändert nichts. Gleichwertig mit den anderen; M6 bis M8 dürfen es lesen, bis dahin in `WRITE_ONLY_FLAGS`."
+  },
+  {
+   "flag": "sea.fog_lookout",
+   "axis": "Weg",
+   "meaning": "Mira hält im Nebel Ausguck, weil die Spielerin sie darum bat (Akt VII, M5, Antwort nur mit `connection` und `sea.mira_aboard`). Sie bittet nie von sich aus. M6 bis M8 dürfen es lesen."
+  },
+  {
+   "flag": "sea.fog_rest",
+   "axis": "Weg",
+   "meaning": "Die Spielerin rastet auf dem Wasser und trinkt etwas (Akt VII, M5, Antwort nur mit `care`). Kein Zähler, keine Folge in der Fahrt. M6 bis M8 dürfen es lesen."
   }
  ]
 }

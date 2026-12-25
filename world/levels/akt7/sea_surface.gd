@@ -9,6 +9,8 @@ const WATER := Color("#2f5d6e")
 const WATER_DEEP := Color("#294f60")
 const SWELL_LINE := Color("#4f8294")
 const WIND_LINE := Color("#8fb4bd")
+## The fog (M5, `fog` 0 to 1): a pale veil over everything but the boat, never a flash.
+const FOG := Color("#c4cdd0")
 const SKY_CLOUD := Color("#1f4150")
 
 ## Set by the scene each frame: where the camera is and the boat's play time.
@@ -16,6 +18,7 @@ var focus := Vector2.ZERO
 var time := 0.0
 var slow := 1.0
 var view_size := Vector2(640, 360)
+var fog := 0.0
 
 
 func _process(_delta: float) -> void:
@@ -67,3 +70,6 @@ func _draw() -> void:
 				WIND_LINE,
 				1.0
 			)
+
+	if fog > 0.0:
+		draw_rect(Rect2(-half, half * 2.0), Color(FOG.r, FOG.g, FOG.b, 0.78 * fog))
