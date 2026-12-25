@@ -66,3 +66,10 @@ do WorldState.advance_quest("side_after_goat", "done")
 ~ clerk_after
 Beamtin: Die Ziege ist abgelegt unter Erledigt. Der Stuhl bleibt weiterhin ein Rätsel. Ich habe die Frage abgelegt. [ID:nach_clerk_6] [#draft]
 => END
+
+# --- Die Spieluhr im Haus ---------------------------------------------------------------------------------------------------------
+# Bible §31: die Melodien können zuhause gehört werden. Die Spieluhr steht auf dem Brett an der Wand (haus.txt, `if house.shelves`) und öffnet die Liste (MelodyMenu); wer noch keine Melodie gehört hat, findet sie still.
+
+~ music_box_empty
+Auf dem Brett steht eine kleine Spieluhr. Du drehst die Kurbel, und sie macht ein Geräusch, das noch nichts weiß. [ID:nach_box_1] [#draft]
+=> END

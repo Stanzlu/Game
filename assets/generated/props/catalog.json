@@ -1248,6 +1248,16 @@
    "res://assets/generated/props/haus/loaf.png"
   ]
  },
+ "haus/music_box": {
+  "anchor": [
+   10,
+   14
+  ],
+  "flat": true,
+  "textures": [
+   "res://assets/generated/props/haus/music_box.png"
+  ]
+ },
  "haus/plan_board": {
   "anchor": [
    14,
