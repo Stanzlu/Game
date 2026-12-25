@@ -135,3 +135,52 @@ func test_the_signs_are_read_over_the_picture_while_the_boat_sails_on() -> void:
 			break
 	assert_gt(spoke[0], 0, "a line was on the picture")
 	assert_true(ended[0], "and the stretch still ended by itself, after the last line")
+
+
+# --- M5: the fog -------------------------------------------------------------------------------
+
+
+func test_the_fog_question_has_the_unconditional_answer_and_the_silence_last() -> void:
+	var plain := await DialogueWalk.answers(FILE, "fog_choice")
+	assert_eq(plain.size(), 2, "without facets: keep going, and the silence")
+	assert_true(plain[0].begins_with("Weiterfahren"))
+	assert_eq(plain[plain.size() - 1], "…")
+	WorldState.set_facet("care")
+	WorldState.set_flag("sea.mira_aboard")
+	WorldState.set_facet("connection")
+	var full := await DialogueWalk.answers(FILE, "fog_choice")
+	assert_eq(full.size(), 4)
+	assert_eq(full[full.size() - 1], "…")
+
+
+func test_connection_needs_mira_aboard_and_each_answer_sets_only_its_own_flag() -> void:
+	WorldState.set_facet("connection")
+	var alone := await DialogueWalk.answers(FILE, "fog_choice")
+	assert_eq(alone.size(), 2, "she is not aboard: nobody to ask")
+	WorldState.set_flag("sea.mira_aboard")
+	await DialogueWalk.play(FILE, "fog_choice", ["Ausguck"])
+	assert_true(WorldState.has_flag("sea.fog_lookout"))
+	assert_false(WorldState.has_flag("sea.fog_onward"))
+	WorldState.new_game()
+	await DialogueWalk.play(FILE, "fog_choice", ["…"])
+	assert_false(WorldState.has_flag("sea.fog_onward"), "the silence sets nothing")
+
+
+func test_the_fog_thickens_after_the_signs_and_the_second_stretch_ends_by_itself() -> void:
+	WorldState.start_quest("main_sea_way")
+	var scene: MeerScene = MEER.instantiate()
+	add_child_autofree(scene)
+	scene.skip_questions = true
+	await wait_physics_frames(2)
+	var delta := 1.0 / 60.0
+	var top := 0.0
+	for i in int(400.0 / delta):
+		scene.advance(delta, Vector2.ZERO, false)
+		top = maxf(top, scene.fog)
+		if i % 30 == 0:
+			await wait_physics_frames(1)
+		if WorldState.has_flag("beat.sea_section_2"):
+			break
+	assert_eq(top, 1.0, "the fog grows to its full")
+	assert_eq(WorldState.quest_stage("main_sea_way"), "fog")
+	assert_true(WorldState.has_flag("beat.sea_section_2"))

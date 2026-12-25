@@ -142,9 +142,10 @@ func test_the_camera_follows_the_boat_and_the_screen_never_shakes() -> void:
 	assert_eq(scene.boat.position, scene.model.position)
 
 
-func test_the_quest_has_the_boat_stage_and_the_journal_helps_with_the_steering() -> void:
+func test_the_quest_has_the_boat_and_fog_stages_and_the_journal_helps_with_the_steering() -> void:
 	var quest := ContentDB.quest(QUEST)
-	assert_true(quest.stage("boat").is_final())
+	assert_false(quest.stage("boat").is_final())
+	assert_true(quest.stage("fog").is_final())
 	assert_false(quest.stage("mira").is_final())
 	var help := tr("QUEST_MAIN_SEA_WAY_BOAT")
 	assert_ne(help, "QUEST_MAIN_SEA_WAY_BOAT")

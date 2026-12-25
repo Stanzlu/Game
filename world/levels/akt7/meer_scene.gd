@@ -18,6 +18,10 @@ const BOAT_FRAMES := "res://assets/generated/props/tal/ks_sea_boat_%d.png"
 const SECTION_LENGTH := 1200.0
 ## The signs on the water (M4): the way at which each is read and its cue in navigieren.dialogue.
 const SIGNS := [[100.0, "sea_a"], [480.0, "sea_b"], [860.0, "sea_c"]]
+## The fog (M5): it thickens over this many pixels of way after the signs, then one question
+## is asked, then the second stretch runs this far.
+const FOG_RAMP := 360.0
+const FOG_LENGTH := 900.0
 const SIGN_DIALOGUE := "res://content/dialogue/akt7/navigieren.dialogue"
 ## The pause after the last line before the stretch is over.
 const END_PAUSE := 2.0
@@ -27,6 +31,9 @@ const START := Vector2(0, 0)
 var model := BoatModel.new()
 var boat: Node2D
 var sea: SeaSurface
+## Tests that cannot answer a box set this: the question is then not asked.
+var skip_questions := false
+var fog := 0.0
 var steer_override := Vector2.ZERO
 var sail_override := false
 var _sprite: Sprite2D
@@ -34,6 +41,10 @@ var _pennant: Line2D
 var _frames: Array[Texture2D] = []
 var _time := 0.0
 var _done := false
+var _section := 1
+var _fog_start := 0.0
+var _asked := false
+var _talking := false
 var _next_sign := 0
 var _queue: Array[DialogueLine] = []
 var _line_wait := 0.0
@@ -78,7 +89,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _done:
+	if _done or _talking:
 		return
 	var steer := steer_override
 	var sail := sail_override
@@ -107,19 +118,50 @@ func advance(delta: float, steer: Vector2, sail: bool) -> void:
 	sea.time = _time
 	sea.slow = BoatModel.stretch()
 	_read_signs(delta)
-	if model.progress >= SECTION_LENGTH and _queue.is_empty() and _line_wait <= 0.0 and not _done:
+	if _section == 2:
+		_step_fog()
+	var length := SECTION_LENGTH if _section == 1 else _fog_start + FOG_LENGTH
+	if model.progress >= length and _queue.is_empty() and _line_wait <= 0.0 and not _done:
 		_end_wait = END_PAUSE if _end_wait < 0.0 else _end_wait
 		_end_wait -= delta
 		if _end_wait <= 0.0:
-			_done = true
-			Beat.mark("sea_section_1")
-			section_done.emit()
-			_return_to_coast()
+			_end_wait = -1.0
+			_end_section()
 
 
-## Until the fog (M5) takes the voyage on, the first stretch ends at the coast it began from.
-func _return_to_coast() -> void:
-	SceneTravel.go(self, "kueste", "land")
+func _end_section() -> void:
+	if _section == 1:
+		Beat.mark("sea_section_1")
+		_section = 2
+		_fog_start = model.progress
+		if WorldState.quest_stage(QUEST) == "boat":
+			WorldState.advance_quest(QUEST, "fog")
+		_enqueue("fog_in")
+		section_done.emit()
+		return
+	_done = true
+	Beat.mark("sea_section_2")
+	section_done.emit()
+	_return_to_coast()
+
+
+## The fog grows with the way and the one question is asked when it is thick; nothing on the
+## screen says where the goal lies.
+func _step_fog() -> void:
+	fog = clampf((model.progress - _fog_start) / FOG_RAMP, 0.0, 1.0)
+	sea.fog = fog
+	if fog >= 1.0 and not _asked and _queue.is_empty() and _line_wait <= 0.0:
+		_asked = true
+		if not skip_questions:
+			_ask_fog()
+
+
+func _ask_fog() -> void:
+	_talking = true
+	await Talk.present(self, SIGN_DIALOGUE, "fog_choice", null)
+	if is_instance_valid(self):
+		_talking = false
+		Beat.mark("sea_fog")
 
 
 ## The signs are read when the boat comes to them, line by line, over the picture and never in a
@@ -147,3 +189,8 @@ func _enqueue(cue: String) -> void:
 	while line != null:
 		_queue.append(line)
 		line = await DialogueManager.get_next_dialogue_line(resource, line.next_id)
+
+
+## Until the open sea (M6, M7) takes the voyage on, the stretches end at the coast they began at.
+func _return_to_coast() -> void:
+	SceneTravel.go(self, "kueste", "land")

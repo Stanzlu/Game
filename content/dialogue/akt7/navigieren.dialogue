@@ -50,3 +50,36 @@ else
 if WorldState.has_facet("perception")
 	Der Strich ist nicht ganz gerade. Weit links hat er eine Kerbe, wie ein Ort, der Land sein möchte. [ID:nav_sea_c5] [#draft]
 => END
+
+# --- Der Nebel (M5) -----------------------------------------------------------------------------------------------------------------
+# Nach den drei Zeichen kommt Nebel: das Ziel ist nicht mehr zu sehen, das Spiel zeigt nichts an, kein Witz. fog_in liest die Szene über dem Bild, fog_choice ist die eine Frage der Strecke (Box, das Boot hält). Verbindung (nur mit Mira an Bord) und Fürsorge öffnen je eine Antwort neben der unbedingten und dem Schweigen; die Strecke läuft mit jeder gleich weiter.
+
+~ fog_in
+Der helle Strich am Horizont wird dünner und ist dann nicht mehr da. [ID:nav_fog_1] [#draft]
+Das Wasser bleibt, wie es ist, nur sein Rand rückt näher heran, bis er am Bug endet. [ID:nav_fog_2] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Ich sehe nichts. Das ist neu für mich, und ich sage es nur, weil es stimmt. [ID:nav_fog_3] [#draft]
+else
+	Der Zettel am Mast ist feucht geworden und sagt nichts Neues. [ID:nav_fog_4] [#draft]
+=> END
+
+~ fog_choice
+Der Nebel ist jetzt überall gleich. Wohin das Boot zeigt, ist nur noch eine Behauptung. [ID:nav_fog_5] [#draft]
+- Weiterfahren. [ID:nav_fog_r1] [#draft]
+	do WorldState.set_flag("sea.fog_onward")
+	Du hältst den Kurs, den du hattest. Das Wasser bleibt unter dem Boot, und mehr verlangt es nicht. [ID:nav_fog_6] [#draft]
+	=> END
+- Mira bitten, Ausguck zu halten. [if WorldState.has_facet("connection") and WorldState.has_flag("sea.mira_aboard") /] [ID:nav_fog_r2] [#draft]
+	do WorldState.set_flag("sea.fog_lookout")
+	Mira kniet sich in den Bug, eine Hand am Mast. [ID:nav_fog_7] [#draft]
+	Mira: Links ist etwas Dunkleres. Oder ich wünsche es mir. Ich sage es, wenn es sich bewegt. [ID:nav_fog_8] [#draft]
+	=> END
+- Rasten und etwas trinken. [if WorldState.has_facet("care") /] [ID:nav_fog_r3] [#draft]
+	do WorldState.set_flag("sea.fog_rest")
+	Du holst das Tuch ein und lässt das Boot treiben. Im Wasserkrug ist noch ein Rest, kalt und nach Holz schmeckend. [ID:nav_fog_9] [#draft]
+	Der Nebel wartet. Er hat Zeit, und du merkst, dass du auch welche hast. [ID:nav_fog_10] [#draft]
+	=> END
+- … [ID:nav_fog_r4] [#draft]
+	Du sagst nichts. Das Boot treibt ruhig weiter. [ID:nav_fog_11] [#draft]
+	=> END
+
