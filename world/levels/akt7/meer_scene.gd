@@ -26,6 +26,14 @@ const FOG_LENGTH := 900.0
 const SWELL_RAMP := 300.0
 const SWELL_LENGTH := 800.0
 const SURF_BOOST := 1.6
+## The open sea (M7): calm water, three quiet moments (way from the start of the stretch, cue, the
+## item it asks about), in this order, the seed last; then the stretch runs on to its length.
+const OPEN_LENGTH := 700.0
+const MOMENTS := [
+	[150.0, "give_stone", "item_stone"],
+	[330.0, "give_soup", "item_soup"],
+	[510.0, "give_seed", "item_seed"]
+]
 const SIGN_DIALOGUE := "res://content/dialogue/akt7/navigieren.dialogue"
 ## The pause after the last line before the stretch is over.
 const END_PAUSE := 2.0
@@ -49,6 +57,9 @@ var _section := 1
 var _fog_start := 0.0
 var _asked := false
 var _swell_asked := false
+var _open_start := 0.0
+var _next_moment := 0
+var _moment_open := false
 var _swell_start := 0.0
 var _talking := false
 var _next_sign := 0
@@ -128,6 +139,8 @@ func advance(delta: float, steer: Vector2, sail: bool) -> void:
 		_step_fog()
 	elif _section == 3:
 		_step_swell()
+	elif _section == 4:
+		_step_open()
 	var length := _section_end()
 	if model.progress >= length and _queue.is_empty() and _line_wait <= 0.0 and not _done:
 		_end_wait = END_PAUSE if _end_wait < 0.0 else _end_wait
@@ -143,7 +156,9 @@ func _section_end() -> float:
 		return SECTION_LENGTH
 	if _section == 2:
 		return _fog_start + FOG_LENGTH
-	return _swell_start + SWELL_LENGTH
+	if _section == 3:
+		return _swell_start + SWELL_LENGTH
+	return _open_start + OPEN_LENGTH
 
 
 func _end_section() -> void:
@@ -165,8 +180,20 @@ func _end_section() -> void:
 		_enqueue("swell_in")
 		section_done.emit()
 		return
+	if _section == 3:
+		Beat.mark("sea_section_3")
+		_section = 4
+		_open_start = model.progress
+		model.rough = 0.0
+		model.hands_off = false
+		model.boost = 1.0
+		if WorldState.quest_stage(QUEST) == "swell":
+			WorldState.advance_quest(QUEST, "open")
+		_enqueue("open_in")
+		section_done.emit()
+		return
 	_done = true
-	Beat.mark("sea_section_3")
+	Beat.mark("sea_section_4")
 	section_done.emit()
 	_return_to_coast()
 
@@ -205,6 +232,32 @@ func _ask_swell() -> void:
 	if WorldState.has_flag("sea.swell_surf"):
 		model.boost = SURF_BOOST
 	Beat.mark("sea_swell")
+
+
+## The three quiet moments of the open sea: each one only for the one who carries the thing.
+func _step_open() -> void:
+	fog = 0.0
+	sea.fog = 0.0
+	if _next_moment >= MOMENTS.size() or _moment_open:
+		return
+	var moment: Array = MOMENTS[_next_moment]
+	if model.progress - _open_start < float(moment[0]) or not _queue.is_empty():
+		return
+	if _line_wait > 0.0:
+		return
+	_next_moment += 1
+	if skip_questions or not WorldState.has_item(str(moment[2])):
+		return
+	_ask_moment(str(moment[1]))
+
+
+func _ask_moment(cue: String) -> void:
+	_talking = true
+	_moment_open = true
+	await Talk.present(self, SIGN_DIALOGUE, cue, null)
+	if is_instance_valid(self):
+		_talking = false
+		_moment_open = false
 
 
 func _ask_fog() -> void:

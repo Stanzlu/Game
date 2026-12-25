@@ -5731,6 +5731,21 @@
    "flag": "sea.swell_declined",
    "axis": "Weg",
    "meaning": "Das Nein zur Abkürzung (Akt VII, M6, Antwort nur mit `boundaries`): mit Mira schlägt sie die Rinne vor und nimmt das Nein ohne Aufhebens, ohne sie ist es ein Brett am Pfahl. M7 und M8 dürfen es lesen."
+  },
+  {
+   "flag": "sea.gave_stone",
+   "axis": "Gegenstände",
+   "meaning": "Der Stein (`item_stone`) wurde auf offener See dem Wasser gegeben (Akt VII, M7, `give_stone`; gleichwertig mit Behalten, kein Lob). Der Gegenstand ist weg; M8 liest es als Ding im Haus (der Platz auf dem Regal)."
+  },
+  {
+   "flag": "sea.gave_soup",
+   "axis": "Gegenstände",
+   "meaning": "Die Suppe (`item_soup`) wurde dem Wasser gegeben (Akt VII, M7, `give_soup`). M8 liest es als Ding im Haus (am Herd)."
+  },
+  {
+   "flag": "sea.gave_seed",
+   "axis": "Gegenstände",
+   "meaning": "Der Samen (`item_seed`) wurde dem Wasser gegeben (Akt VII, M7, `give_seed`, zuletzt; nie erklärt, was er ist). M8 liest es als Beet: mit Samen kann man ihn pflanzen, ohne hat das Beet den Trieb und nichts zu tun."
   }
  ]
 }
