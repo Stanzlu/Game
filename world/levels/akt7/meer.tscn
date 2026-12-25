@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/levels/akt7/meer_scene.gd" id="1_scene"]
+
+[node name="Meer" type="Node"]
+script = ExtResource("1_scene")
+music = "silence"
+view_zoom = 1.25

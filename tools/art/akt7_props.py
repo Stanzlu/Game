@@ -384,6 +384,28 @@ def sailcloth(ms):
     return c
 
 
+# --------------------------------------------------------------------------- the boat at sea (M3, prefix `ks_`)
+def sea_boat(ms, tilt):
+    """Mira's boat under way, seen from the side with its bow to the west: the hull of mismatched grey planks, a mast, a sail of the cloth with the pink
+    patch, a dark waterline. `tilt` -1, 0, 1 lifts the bow, keeps level or lifts the stern (the swell is a change of picture, never a movement of the camera).
+    48 x 52, anchor (24, 42)."""
+    rng = np.random.default_rng(3301)
+    st = pa.STYLES["tal"]
+    c = ms.Canvas(48, 52)
+    bow, stern = 30 - 2 * (tilt == -1) + 2 * (tilt == 1), 30 + 2 * (tilt == -1) - 2 * (tilt == 1)
+    hull = _poly(c, [(3, bow), (45, stern), (40, 42 + (tilt == 1)), (9, 42 - (tilt == -1))])
+    shade = np.where(c.yy < 35, 0.36, np.where(c.yy < 39, 0.6, 0.46))
+    c.paint(hull, DRIFT, shade + 0.08 * (pa.value_noise(52, 48, (1, 6), rng) - 0.5), contrast=2.0, dither=False)
+    c.fill(c.rect(3, 40, 45, 42) & hull, TAR[2])  # the waterline
+    c.fill(c.rect(21, 4, 24, 32), DRIFT[2])  # the mast
+    sail = _poly(c, [(25, 6), (25, 29 + tilt), (43, 29 + tilt)])
+    c.paint(sail, CANVAS_CLOTH, 0.6 + 0.22 * (c.xx < 33) - 0.1 * (c.yy > 24), contrast=1.8, dither=False)
+    c.fill(c.rect(30, 21, 36, 26) & sail, SHELL_PINK[2])
+    c.fill(c.rect(25, 29 + tilt, 44, 30 + tilt), ROPE[2])  # the boom
+    c.outline(st["outline"])
+    return c
+
+
 # --------------------------------------------------------------------------- catalog
 def build(ms):
     """Registers the sprites of Act VII in the catalog (no light anywhere). The cart ruts stand on cells of the road's older
@@ -403,6 +425,8 @@ def build(ms):
     ms.save("tal", "ks_planks", planks(ms), (15, 14), shape={"rect": [24, 6], "offset": [0, -3]})
     ms.save("tal", "ks_barrel", barrel(ms), (7, 16), shape={"circle": 5, "offset": [0, -3]})
     ms.save("tal", "ks_sailcloth", sailcloth(ms), (22, 34), shape={"rect": [38, 4], "offset": [0, -2]})
+    # the boat at sea (M3): three pictures of the swell (bow up, level, stern up), no shadow, no collision
+    ms.save("tal", "ks_sea_boat", [sea_boat(ms, -1), sea_boat(ms, 0), sea_boat(ms, 1)], (24, 42))
 
 
 def preview(path):
@@ -411,12 +435,12 @@ def preview(path):
     from PIL import Image
     items = [marram(ms, 3001), marram(ms, 3002), marram(ms, 3003), driftwood(ms, 3011, 34), driftwood(ms, 3012, 26),
              shells(ms, 3021), shells(ms, 3022), shells(ms, 3023), weed(ms, 3031), weed(ms, 3032), crate(ms), pier_post(ms),
-             net_rack(ms), lighthouse(ms), cart_ruts(ms), boat(ms), planks(ms), barrel(ms), sailcloth(ms)]
-    sheet = Image.new("RGBA", (700, 130), (200, 184, 142, 255))
+             net_rack(ms), lighthouse(ms), cart_ruts(ms), boat(ms), planks(ms), barrel(ms), sailcloth(ms), sea_boat(ms, -1), sea_boat(ms, 0), sea_boat(ms, 1)]
+    sheet = Image.new("RGBA", (780, 130), (200, 184, 142, 255))
     x = 6
     for item in items:
         img = Image.fromarray(item.rgba().astype(np.uint8), "RGBA")
-        if x + img.width > 694:
+        if x + img.width > 774:
             break
         sheet.alpha_composite(img, (x, 126 - img.height if img.height < 126 else 0))
         x += img.width + 6
