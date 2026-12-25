@@ -2726,6 +2726,17 @@
    "res://assets/generated/props/tal/ks_sailcloth.png"
   ]
  },
+ "tal/ks_sea_boat": {
+  "anchor": [
+   24,
+   42
+  ],
+  "textures": [
+   "res://assets/generated/props/tal/ks_sea_boat_0.png",
+   "res://assets/generated/props/tal/ks_sea_boat_1.png",
+   "res://assets/generated/props/tal/ks_sea_boat_2.png"
+  ]
+ },
  "tal/ks_shells": {
   "anchor": [
    6,

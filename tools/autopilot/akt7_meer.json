@@ -1,0 +1,8 @@
+[
+  {"relative": true},
+  {"log": "Act VII, M3: the boat at sea (the prototype): a section runs by itself without a single key; the sea carries the boat", "t": 0.0},
+  {"wait_for": {"scene": "meer"}, "timeout": 30, "t": 0.1},
+  {"wait_for": {"beat": "sea_start"}, "timeout": 30, "t": 0.1},
+  {"wait_for": {"beat": "sea_section_1"}, "timeout": 120, "log": "the first stretch ends by itself", "t": 0.1},
+  {"log": "segment finished", "quit": true, "t": 0.5}
+]

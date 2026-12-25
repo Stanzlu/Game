@@ -202,7 +202,7 @@ func test_the_walk_to_the_sea_has_one_stage_with_its_journal_and_no_number() -> 
 	assert_not_null(quest)
 	assert_eq(quest.first_stage().id, "coast")
 	assert_false(quest.stage("coast").is_final(), "Mira is the next stage")
-	assert_true(quest.stage("mira").is_final(), "the boat's stages come with the next segments")
+	assert_false(quest.stage("mira").is_final(), "the boat is the next stage (M3)")
 	assert_eq(tr("QUEST_MAIN_SEA_WAY_TITLE"), "Zum Meer")
 	var line := tr("QUEST_MAIN_SEA_WAY_COAST")
 	assert_ne(line, "QUEST_MAIN_SEA_WAY_COAST")
