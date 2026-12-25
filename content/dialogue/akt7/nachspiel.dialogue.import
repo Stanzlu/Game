@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dhdbp0t6w3w7a"
+path="res://.godot/imported/nachspiel.dialogue-d71a62f402075a7a02efeeec4d31667e.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt7/nachspiel.dialogue"
+dest_files=["res://.godot/imported/nachspiel.dialogue-d71a62f402075a7a02efeeec4d31667e.tres"]
+
+[params]
+
+defaults=true

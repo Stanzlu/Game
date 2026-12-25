@@ -22,7 +22,7 @@ S = {"ground": "W", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 ; die Tür zurück auf den Platz (wie in der Hütte: zwei Zellen vor ihr kommt man an)
 D = {"ground": "_", "prop": "res://world/props/door.tscn", "params": {"target": "stadt", "spawn": "rathaus", "auto": true, "sound": "door_close"}}
 ; die Beamtin im Schalterfenster, sie blinzelt und sieht nach der Uhr und der Plantafel (glance)
-C = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_beamtin_look.tres", "dialogue": "res://content/dialogue/akt4/rathaus.dialogue", "cue": "clerk", "face": "s", "glance": true}}
+C = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_beamtin_look.tres", "dialogue": "res://content/dialogue/akt4/rathaus.dialogue", "cue": "clerk", "face": "s", "glance": true, "talk_when": {"after.goat_done": {"dialogue": "res://content/dialogue/akt7/nachspiel.dialogue", "cue": "clerk_after"}, "after.goat_asked": {"dialogue": "res://content/dialogue/akt7/nachspiel.dialogue", "cue": "clerk_goat"}}}}
 ; der Tresen steht mit dem linken Ende in der Zelle (5, 9) und reicht 18 Zellen weit; sein Fenster liegt über den Spalten 12 bis 14
 K = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rh_counter"}}
 ; die Regale (drei Zellen breit, das Bild steht mit dem linken Ende in der markierten Zelle)
@@ -40,6 +40,8 @@ g = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 k = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rh_key", "lift": 29, "unless": "city.lost_key"}}
 t = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rh_buttons", "lift": 45, "unless": "city.lost_buttons"}}
 c = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/rh_cup", "lift": 32, "unless": "city.lost_cup"}}
+; Nachspiel: die Ziege steht an der Stelle des fehlenden Stuhls, bis die Beamtin sie abgelegt hat
+Γ = {"ground": "_", "prop": "res://world/props/goat.tscn", "params": {"dialogue": "res://content/dialogue/akt7/nachspiel.dialogue", "cue": "goat_hall", "if": "beat.act7_credits", "unless": "after.goat_done"}}
 [map]
 ############################
 ############################
@@ -51,7 +53,7 @@ c = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 ####Wgk________________W####
 ####Wtc______C__d______W####
 ####WK_________________W####
-####W________u_________W####
+####W________u________ΓW####
 ####W_p_______________hW####
 ####W______@__________hW####
 ####W________1________nW####
