@@ -1,0 +1,52 @@
+# Ablegen und Navigieren, Akt VII, Segment M4 (docs/akt7/REGIONSBRIEFE.md, Voreinstellungen O6, O7, O12, O16; Bible §40). Der Steg bekommt sein Boot (nach dem Gespräch mit Mira, die Karte wählt den Cue mit talk_when), und die erste Strecke bei klarem Wetter hat drei Zeichen am Wasser: Vögel, Wasserfarbe, ein heller Strich am Horizont.
+# Die Facette perception öffnet je Zeichen eine zusätzliche Zeile, nie ein Schloss: der Kurs ist ohne sie zu finden (Westen, gegen den Wind), nur ohne den Hinweis. Mira (nur mit sea.mira_aboard) gibt die Handgriffe und sagt, was sie nicht weiß; ohne sie stehen die Handgriffe als Dinge am Boot (Zettel, Schnur mit Stein). Sie bittet nie, in strained fährt sie nicht mit.
+# Die Zeilen der Fahrt liest MeerScene ohne Box (VoiceLine), der Cue steht am Zeichen. Setzer (sea.cast_off) und Leser (KuesteScene) stehen getrennt. Erzählzeilen ohne Doppelpunkt; Humor in den Dingen.
+
+~ pier_cast
+Am Steg liegt ein Boot, das nicht Sturmfest ist. Es ist kleiner und flach, mit einem Mast zum Umlegen, und am Bug steht in Teer Hinterher. [ID:nav_pier_1] [#draft]
+Das Seil ist zweimal um den Pfosten gelegt und endet in einer Schlinge, die ein Zug löst. Jemand hat es für das erste Mal vorbereitet. [ID:nav_pier_2] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira sitzt schon im Heck, einen Fuß im Wasser, und tut, als hätte sie nicht auf dich gewartet. [ID:nav_pier_3] [#draft]
+	Mira: Hinterher ist die Probe. Sturmfest kommt, wenn es darf. [ID:nav_pier_4] [#draft]
+elif WorldState.has_flag("sea.mira_ashore")
+	Am Strand hebt Mira kurz die Hand und hobelt weiter. Die Hand sagt Fahr. [ID:nav_pier_5] [#draft]
+- Ablegen. [ID:nav_pier_r1] [#draft]
+	do WorldState.set_flag("sea.cast_off")
+	Du löst die Schlinge. Das Seil fällt ins Wasser, schwimmt noch ein Stück neben dem Boot her und lässt dann los. [ID:nav_pier_6] [#draft]
+	=> END
+- Noch nicht. [ID:nav_pier_r2] [#draft]
+	Das Boot wartet. Es sieht aus wie etwas, das das kann. [ID:nav_pier_7] [#draft]
+	=> END
+
+# --- Die drei Zeichen ---------------------------------------------------------------------------------------------------------------
+
+~ sea_a
+Das Wasser ist hier hellgrün und trägt das Boot, als wäre das selbstverständlich. [ID:nav_sea_a1] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Das Tuch dichter holen, bis es still wird. Dann ein bisschen weniger. [ID:nav_sea_a2] [#draft]
+else
+	Am Mast hängt ein Zettel, mit Kreide und schief geschrieben, Tuch dichter holen, bis es still wird, dann ein bisschen weniger. [ID:nav_sea_a3] [#draft]
+if WorldState.has_facet("perception")
+	Über dem Wasser zieht eine Reihe Vögel nach Westen, tief und ohne zu rufen. Sie wissen es schon. [ID:nav_sea_a4] [#draft]
+=> END
+
+~ sea_b
+Das Wasser wird dunkler, in einem langen Streifen, als hätte jemand mit dem Daumen darüber gestrichen. Links davon ist es hell und flach. [ID:nav_sea_b1] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Der dunkle Streifen ist tief. Der helle ist Sand. Ich weiß nicht, welcher von beiden besser ist. [ID:nav_sea_b2] [#draft]
+else
+	Am Dollbord hängt an einem Nagel eine Schnur mit einem Stein am Ende. Zum Loten. Der Stein ist trocken. [ID:nav_sea_b3] [#draft]
+if WorldState.has_facet("perception")
+	Im hellen Streifen steht eine Möwe bis zu den Knien im Meer und wirkt nicht beunruhigt. Dort hat es also Grund. [ID:nav_sea_b4] [#draft]
+=> END
+
+~ sea_c
+Am Horizont liegt ein heller Strich, schmal wie ein Lineal, und er bleibt dort, wohin man auch schaut. [ID:nav_sea_c1] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Das ist kein Land. Land ist dunkler. Das ist Licht, das sich nicht erklärt. [ID:nav_sea_c2] [#draft]
+	Mira: Wir fahren drauf zu. Ich sage nichts, wenn es doch Land ist. [ID:nav_sea_c3] [#draft]
+else
+	Der Wind kommt dir entgegen und riecht nach Regen, der woanders fällt. [ID:nav_sea_c4] [#draft]
+if WorldState.has_facet("perception")
+	Der Strich ist nicht ganz gerade. Weit links hat er eine Kerbe, wie ein Ort, der Land sein möchte. [ID:nav_sea_c5] [#draft]
+=> END

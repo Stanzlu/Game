@@ -25,6 +25,8 @@ const TURN_RATE := 1.6
 ## The swell: pixels per second of push at most (before the settings calm it) and the wave length.
 const SWELL_PUSH := 9.0
 const WAVE_LENGTH := 150.0
+## Seconds of one rock of the picture (bow up, level, stern up, level).
+const ROCK_SECONDS := 5.0
 const WAVE_SPEED := 38.0
 
 var position := Vector2.ZERO
@@ -60,7 +62,8 @@ static func swell(at: Vector2, time: float, slow: float = 1.0) -> float:
 
 ## How the boat is lifted now, for the three pictures: -1 bow up, 0 level, 1 stern up.
 func roll() -> int:
-	var h := swell(position, _time, stretch())
+	# the rocking keeps its own slow beat (about five seconds), whatever the speed over the swell
+	var h := sin(TAU * _time / (ROCK_SECONDS * stretch()))
 	if h > 0.4:
 		return -1
 	if h < -0.4:

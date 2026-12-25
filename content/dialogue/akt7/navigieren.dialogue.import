@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://rj20rx8djx1u"
+path="res://.godot/imported/navigieren.dialogue-e3fcd8b831cd42dd9c15dae8aab01da3.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt7/navigieren.dialogue"
+dest_files=["res://.godot/imported/navigieren.dialogue-e3fcd8b831cd42dd9c15dae8aab01da3.tres"]
+
+[params]
+
+defaults=true

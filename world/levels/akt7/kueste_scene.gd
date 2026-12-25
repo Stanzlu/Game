@@ -44,6 +44,11 @@ func _on_flag_changed(id: String, value: bool) -> void:
 		Beat.mark("kueste_view")
 	elif value and id == "coast.mira_met":
 		_mira_met()
+	elif value and id == "sea.cast_off":
+		# the answer "Ablegen." (navigieren.dialogue, `pier_cast`) sets it: the boat leaves when
+		# the box has closed, and the flag is a request, not a state (asking again works)
+		WorldState.clear_flag("sea.cast_off")
+		dialogue_box.finished.connect(_cast_off, CONNECT_ONE_SHOT)
 
 
 ## The first talk with Mira (`mira_meet` sets the flag on its first line) moves the walk to its
@@ -52,6 +57,12 @@ func _mira_met() -> void:
 	if WorldState.quest_stage(QUEST) == "coast":
 		WorldState.advance_quest(QUEST, "mira")
 	Beat.mark("kueste_mira")
+
+
+## M4: the pier's boat sets out (the voyage is the scene `meer`).
+func _cast_off() -> void:
+	Beat.mark("kueste_cast_off")
+	SceneTravel.go(self, "meer")
 
 
 ## The leaves of the real world's wind drift west by default (they are blown from the east); here

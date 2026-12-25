@@ -39,7 +39,7 @@ d = {"ground": ",", "marker": "spawn_land"}
 @ = {"ground": ".", "marker": "player_spawn"}
 ; was an der Küste zu sehen ist: der Rand der Dünen mit der ersten Ansicht des Meeres (unsichtbar), der Steg (ein Ort zum Stehen am Ende, unsichtbar), zwei Pfosten, der Leuchtturm, das Netz
 1 = {"ground": "s", "prop": "res://world/props/decor.tscn", "params": {"cue": "sea_first", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 26, "talk_when": {"coast.sea_seen": {"dialogue": "res://content/dialogue/akt7/weg.dialogue", "cue": "sea_again"}}}}
-2 = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"cue": "pier", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 22}}
+2 = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"cue": "pier", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 22, "talk_when": {"coast.mira_met": {"dialogue": "res://content/dialogue/akt7/navigieren.dialogue", "cue": "pier_cast"}}}}
 Q = {"ground": "y", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_pier_post"}}
 L = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_lighthouse", "cue": "lighthouse", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 30}}
 A = {"ground": ".", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_net_rack", "cue": "net", "dialogue": "res://content/dialogue/akt7/weg.dialogue", "radius": 28}}
