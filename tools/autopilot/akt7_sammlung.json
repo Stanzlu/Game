@@ -1,0 +1,302 @@
+[
+ {
+  "relative": true
+ },
+ {
+  "log": "Act VII, M11: the collectibles of the coast, from the frozen end of Act VI: the shell from the tarp in the valley, the furrow, the shell scatter with its splinter (and the shell laid beside it), the cork in the weed, the glass of salt on Mira's barrel, the compass among her shavings, the lighthouse and the net, the boat christened with a pinch of salt",
+  "t": 0.0
+ },
+ {
+  "wait_for": {
+   "scene": "haus"
+  },
+  "timeout": 30,
+  "log": "the end of Act VI: the house",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "act7_morning"
+  },
+  "timeout": 90,
+  "log": "Weiter begins the day after: the herb bundle swings, the wind comes from the west, nothing is asked",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "main_sea_way",
+   "stage": "coast"
+  },
+  "timeout": 10,
+  "log": "the walk to the sea begins with the morning",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "idle": true
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "enter": "tal",
+  "log": "out into the valley",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "tal"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "log": "the shell on the tarp: take it off",
+  "t": 0.5,
+  "use": [
+   52,
+   18
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.shell_taken"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "side_coast_shell",
+   "stage": "carry"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "enter": "strasse",
+  "log": "the west path leads onto the road",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "strasse"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "use": [
+   82,
+   50
+  ],
+  "face": "up",
+  "log": "the cart ruts in the southern bay: something heavy went that way, they lead to the gap in the hedge",
+  "t": 0.5
+ },
+ {
+  "enter": "kueste",
+  "log": "the door in the southern bay of the road: into the coast",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "kueste"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "kueste_enter"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "use": [
+   31,
+   39
+  ],
+  "face": "right",
+  "log": "the boat on its trestles: half planked, half ribs, a name in tar",
+  "t": 0.5
+ },
+ {
+  "talk": "mira_meet",
+  "log": "Mira at the boat: she planes on, the tone follows the state, the boat is told",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "flag": "coast.mira_met"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "main_sea_way",
+   "stage": "mira"
+  },
+  "timeout": 10,
+  "log": "the walk moves on",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "kueste_mira"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the furrow of a keel: a trace of the world",
+  "t": 0.5,
+  "use": [
+   26,
+   26
+  ],
+  "face": "left"
+ },
+ {
+  "wait_for": {
+   "flag": "fragment.keel_furrow"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the shells: the splinter (the first answer) and nothing else",
+  "t": 0.5,
+  "use": [
+   35,
+   9
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.splinter_taken"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the cork in the weed",
+  "t": 0.5,
+  "use": [
+   28,
+   7
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.float_taken"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "after the meeting, the barrel carries a glass of salt",
+  "t": 0.5,
+  "use": [
+   35,
+   37
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.salt_taken"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "and the planks a compass without a needle",
+  "t": 0.5,
+  "use": [
+   28,
+   37
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.compass_taken"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the boat: the quest begins, the first answer is the pinch of salt",
+  "t": 0.5,
+  "use": [
+   31,
+   39
+  ],
+  "face": "right"
+ },
+ {
+  "wait_for": {
+   "flag": "coast.christened"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the lighthouse without light: a trace",
+  "t": 0.5,
+  "use": [
+   42,
+   10
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "fragment.dark_lighthouse"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "log": "the net nobody took down: a trace",
+  "t": 0.5,
+  "use": [
+   47,
+   23
+  ],
+  "face": "up"
+ },
+ {
+  "wait_for": {
+   "flag": "fragment.forgotten_net"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "flag": "melody.mira_whistle"
+  },
+  "timeout": 10,
+  "log": "on the way Mira's whistling was heard",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "idle": true
+  },
+  "timeout": 30,
+  "t": 0.5
+ },
+ {
+  "log": "segment finished",
+  "quit": true,
+  "t": 0.5
+ }
+]

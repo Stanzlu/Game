@@ -45,6 +45,7 @@ func _play() -> void:
 	var cut := Cutscene.begin(_scene)
 	await cut.wait(1.0)
 	await ScreenFade.fade_out(2.0)
+	AudioDirector.play_music("silence", 3.0)
 	var quote := QuoteCard.play(_scene, QUOTE)
 	await quote.finished
 	var title := TitleCard.play(_scene, "")

@@ -195,3 +195,9 @@ QUEST_MAIN_SEA_WAY_SWELL,"Der Nebel ist weg und die See ist höher. Je fester ic
 QUEST_MAIN_SEA_WAY_OPEN,"Das Wasser ist ruhig und es gibt kein Ufer. Was ich bei mir trage, kann mit mir fahren oder im Wasser bleiben, und beides ist in Ordnung."
 QUEST_MAIN_SEA_WAY_HOME,"Das Haus liegt vor mir, und ich gehe hinein."
 QUEST_MAIN_SEA_WAY_DONE,"Ich bin zurück. Der Tag macht weiter, wie Tage es tun."
+QUEST_SIDE_COAST_SHELL_TITLE,Die Muschel
+QUEST_SIDE_COAST_SHELL_CARRY,"Die Muschel von der Plane im Tal rauscht in meiner Hand. Am Strand liegen Muscheln beieinander, eine mehr würde dort nicht auffallen."
+QUEST_SIDE_COAST_SHELL_DONE,"Ich habe die Muschel zu den anderen am Strand gelegt. Sie fällt nicht auf. Ob sie dorthin gehörte, weiß ich nicht, aber sie sieht aus, als wäre sie angekommen."
+QUEST_SIDE_COAST_CHRISTEN_TITLE,Das Boot braucht einen Namen
+QUEST_SIDE_COAST_CHRISTEN_BARE,"Sturmfest steht in Teer am Bug, aber getauft ist es nicht. Mira tut es nicht, das macht man, wenn es schwimmt. Am Bug hängt ein Stück Schnur ohne Flasche."
+QUEST_SIDE_COAST_CHRISTEN_DONE,"Ich habe eine Prise Salz an den Bug gestreut. Mira hat nichts gesagt und weitergehobelt, etwas gleichmäßiger als vorher."

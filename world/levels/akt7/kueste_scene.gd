@@ -21,6 +21,12 @@ const CAMP := {
 	"S": Vector2i(34, 43),
 	"N": Vector2i(29, 39)
 }
+## M11: what the coast sings. Mira whistles at her work, heard when the player comes near the
+## camp (never while somebody speaks), and the water sings at the head of the pier (the cell of
+## the generator's `PIER_CUE`). Both are one-shot tunes (`melody.*`), no fragment, nothing counted.
+const PIER_HEAD := Vector2i(12, 19)
+const WHISTLE_RANGE := 9
+const SONG_RANGE := 4
 
 
 func _build_world() -> void:
@@ -39,8 +45,25 @@ func _ready() -> void:
 	Beat.mark("kueste_enter")
 
 
+func _physics_process(_delta: float) -> void:
+	if player == null or dialogue_box.is_open():
+		return
+	var cell := map.world_to_cell(player.global_position)
+	if not WorldState.has_flag("melody.mira_whistle"):
+		var camp: Vector2i = CAMP["N"]
+		if absi(cell.x - camp.x) <= WHISTLE_RANGE and absi(cell.y - camp.y) <= WHISTLE_RANGE:
+			WorldState.set_flag("melody.mira_whistle")
+	if not WorldState.has_flag("melody.sea_song"):
+		if absi(cell.x - PIER_HEAD.x) <= SONG_RANGE and absi(cell.y - PIER_HEAD.y) <= SONG_RANGE:
+			WorldState.set_flag("melody.sea_song")
+
+
 func _on_flag_changed(id: String, value: bool) -> void:
-	if value and id == "coast.sea_seen":
+	if value and id == "melody.mira_whistle":
+		AudioDirector.sfx("mira_whistle", -2.0, 1.0)
+	elif value and id == "melody.sea_song":
+		AudioDirector.sfx("sea_song", -2.0, 1.0)
+	elif value and id == "coast.sea_seen":
 		Beat.mark("kueste_view")
 	elif value and id == "coast.mira_met":
 		_mira_met()

@@ -1,0 +1,23 @@
+# Fragment Kielfurche (Akt VII, M11): eine Furche im Sand mit Wall an beiden Seiten, die am nassen Rand endet; eine Spur der Welt, kein Boot, keine Figur
+name: fragment_keel_furrow
+out: assets/generated/fragments
+size: 16x16
+palette: o=#4a3c26 s=#e0d1a8 S=#c6b289 d=#a28e66 D=#7d6c4e b=#4f7a90 B=#8fb4c4
+outline: o
+---
+................
+oooooooooooooooo
+osssssssssssSSdo
+osssssSSSSSSSDdo
+osssSSDDDDDDDDdo
+osSSDDDDDDDDDDdo
+osssSSDDDDDDDDdo
+osssssSSSSSSSDdo
+osssssssssssSSdo
+ossssssssssssSdo
+osssssssSSSSSSdo
+osssssssssssSDdo
+obbbssssssssssdo
+oBBBBbbssssssSdo
+oooooooooooooooo
+................

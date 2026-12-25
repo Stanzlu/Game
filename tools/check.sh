@@ -227,6 +227,7 @@ segments=(
   "akt6_full:@v2_akt5_end:30000:act6_morning act6_mira valley.mira_left act6_quiet valley.rift_light elysia.returned act6_return elysia.back_gift hall.richter_first hall_richter_first hall.richter_late hall_richter_late act6_inn elysia.stay_1 elysia.stay_2 elysia.stay_3 inn_stay elysia.stood_up inn_stood elysia.left act6_exit house.guest_host melody.elysia_home act6_home chapter.act6"
   "akt7_kueste:@v2_akt6_end:9000:act7_morning kueste_enter coast.sea_seen kueste_view"
   "akt7_mira:@v2_akt6_end:12000:act7_morning kueste_enter coast.mira_met kueste_mira"
+  "akt7_sammlung:@v2_akt6_end:20000:act7_morning coast.shell_taken kueste_enter coast.mira_met fragment.keel_furrow coast.splinter_taken coast.float_taken coast.salt_taken coast.compass_taken coast.christened fragment.dark_lighthouse fragment.forgotten_net melody.mira_whistle"
   "akt7_meer:meer:9000:meer_enter sea_start sea_section_1"
   "akt7_heimkehr:@v2_akt6_end:20000:act7_morning act7_home chapter.act7 act7_credits"
   "akt7_full:@v2_akt6_end:60000:act7_morning kueste_enter coast.mira_met kueste_mira sea_section_1 sea_section_2 sea_section_3 sea_section_4 act7_home chapter.act7 act7_credits"

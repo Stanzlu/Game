@@ -21,9 +21,46 @@ signal tape_stopped
 enum SoundSet { FOLLOW, ELYSIA, REAL }
 
 const MUSIC_DIR := "res://assets/generated/music/"
-const TRACKS: PackedStringArray = ["elysia", "valley", "forest", "antreiber"]
+const TRACKS: PackedStringArray = [
+	"elysia",
+	"valley",
+	"forest",
+	"antreiber",
+	"theme_0",
+	"theme_1",
+	"theme_2",
+	"theme_3",
+	"theme_4",
+	"theme_5",
+	"theme_6",
+	"theme_7",
+]
+## The main theme (Act VII, M11): one loop per number of voices, 0 to 7. A voice belongs to the
+## tunes of one person on the way, and it plays when the player has heard one of them.
+const THEME_VOICES: Array = [
+	["melody.child_hum"],
+	["melody.hermit_flute"],
+	["melody.lio_street", "melody.lio_concert"],
+	["melody.tess_whistle", "melody.mira_whistle"],
+	["melody.machine_count"],
+	["melody.elysia_home", "melody.elysia_perfect"],
+	["melody.sea_song"],
+]
 ## Mix level per track (the loops are not loudness-matched by design).
-const TRACK_DB := {"elysia": -10.0, "valley": -7.0, "forest": -6.5, "antreiber": -9.5}
+const TRACK_DB := {
+	"elysia": -10.0,
+	"valley": -7.0,
+	"forest": -6.5,
+	"antreiber": -9.5,
+	"theme_0": -6.5,
+	"theme_1": -6.5,
+	"theme_2": -6.5,
+	"theme_3": -6.5,
+	"theme_4": -7.0,
+	"theme_5": -7.0,
+	"theme_6": -7.0,
+	"theme_7": -7.0,
+}
 const SILENT_DB := -60.0
 ## SILENT_DB as amplitude: the floor of linear fades.
 const MIN_AMPLITUDE := 0.001
@@ -73,6 +110,8 @@ const CAPTIONS := {
 	"crowd_clap": "CAPTION_CLAPS",
 	"machine_count": "CAPTION_MACHINE_COUNT",
 	"elysia_home": "CAPTION_ELYSIA_HOME",
+	"mira_whistle": "CAPTION_MIRA_WHISTLE",
+	"sea_song": "CAPTION_SEA_SONG",
 	"rift_hum": "CAPTION_RIFT",
 	"stone_wobble": "CAPTION_WOBBLE",
 	"bird": "CAPTION_BIRD",
@@ -155,6 +194,18 @@ func _make_player(player_name: String, bus: StringName) -> AudioStreamPlayer:
 	player.volume_db = SILENT_DB
 	add_child(player)
 	return player
+
+
+## The loop of the main theme the player has earned: as many voices as people whose tune was heard.
+## An axis you can hear and never a count: a missing voice is simply not there.
+static func theme_track(has_flag: Callable) -> String:
+	var voices := 0
+	for flags: Array in THEME_VOICES:
+		for flag: String in flags:
+			if has_flag.call(flag):
+				voices += 1
+				break
+	return "theme_%d" % voices
 
 
 static func track_path(track: String) -> String:

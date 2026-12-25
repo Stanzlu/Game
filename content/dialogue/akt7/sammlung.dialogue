@@ -1,0 +1,102 @@
+# Die Sammelstücke von Akt VII (docs/akt7/REGIONSBRIEFE.md, Abschnitt „M11 Sammelstücke“; Plan 5.5; Bible §31, §46, §51). Vier Kuriositäten (der Muschelsplitter, der Korken im Tang, das Glas Salz auf dem Fass, der Kompass ohne Nadel) und eine Spur der Welt (die Furche eines Kiels; die dunkle Lampe des Leuchtturms und das vergessene Netz setzen ihre Spuren in weg.dialogue).
+# Spuren der Welt sind nie ein Kind, keine Figur und keine Ursache (Prüflinse §15, §51): Dinge, die sagen, was an einem Ort geschah, ohne zu sagen, von wem und warum. Erzählzeilen ohne Doppelpunkt, Frage, Ausruf und Auslassung; Zahlen ausgeschrieben oder gar nicht. Kuriositäten sind bedeutungsvoll oder kompletter Unsinn, der Text sagt nicht, welches (Bible §31).
+# Gesetzt wird nur, was die Karte oder die Antwort selbst liest: coast.splinter_taken, coast.float_taken, coast.salt_taken und coast.compass_taken verbergen die Antwort, die den Gegenstand gibt; die Dinge am Lager (Fass, Planken) wählen diese Cues erst, wenn die Spielerin Mira getroffen hat (talk_when auf coast.mira_met), und lassen ihre Beschreibung in mira.dialogue sonst unverändert.
+
+# --- Die Furche eines Kiels: eine Spur der Welt -------------------------------------------------------------------------------------
+
+~ keel_furrow
+Im Sand läuft eine Furche, tief in der Mitte und mit einem flachen Wall an jeder Seite. [ID:ksam_furrow_1] [#draft]
+Sie kommt von den Dünen und hört auf, wo der Sand nass wird. Das Wasser hat sie dort einfach zugedeckt. [ID:ksam_furrow_2] [#draft]
+Die Furche ist breit genug für etwas, das größer ist als ein Mensch und kleiner als ein Haus. [ID:ksam_furrow_3] [#draft]
+do WorldState.set_flag("fragment.keel_furrow")
+=> END
+
+# --- Die Muscheln: der Splitter -----------------------------------------------------------------------------------------------------
+
+~ shell_splinter
+Ein paar Muscheln liegen beieinander, rosa, weiß und eine in einer Spirale. [ID:ksam_shell_1] [#draft]
+Zwischen ihnen steckt ein Splitter von einer, die größer war, scharfkantig und innen wie Perlmutt. [ID:ksam_shell_2] [#draft]
+- Den Splitter aufheben. [if not WorldState.has_flag("coast.splinter_taken") /] [ID:ksam_shell_r1] [#draft]
+	Er liegt leicht in der Hand und fängt das Licht, als wäre es nichts. Von der großen Muschel ist weit und breit keine Spur. [ID:ksam_shell_3] [#draft]
+	do WorldState.add_item("curiosity_shell_splinter")
+	do WorldState.set_flag("coast.splinter_taken")
+- Die Muschel aus dem Tal dazulegen. [if WorldState.has_item("item_hung_shell") /] [ID:ksam_shell_r3] [#draft]
+	Sie liegt zwischen den anderen, weiß, mit ihrem feinen Riss, und fällt nicht auf. Das Rauschen in ihr klingt jetzt genauso wie das draußen. [ID:ksam_shell_5] [#draft]
+	do WorldState.remove_item("item_hung_shell")
+	do WorldState.advance_quest("side_coast_shell", "done")
+- Liegen lassen. [ID:ksam_shell_r2] [#draft]
+	Die Muscheln liegen weiter beieinander, als hätten sie sich verabredet. [ID:ksam_shell_4] [#draft]
+=> END
+
+# --- Der Tang: der Korken ----------------------------------------------------------------------------------------------------------
+
+~ weed_float
+Im Tang auf dem nassen Sand liegt ein Korken, rund wie ein kleiner Brotlaib, mit einem Loch in der Mitte. [ID:ksam_float_1] [#draft]
+Er ist zu groß für eine Angel und zu klein für ein Boot. Er hat trotzdem sehr genau ausgesehen, als er schwamm. [ID:ksam_float_2] [#draft]
+- Den Korken aufheben. [if not WorldState.has_flag("coast.float_taken") /] [ID:ksam_float_r1] [#draft]
+	Er ist trocken und federleicht, und im Loch steckt noch ein Stück Schnur. [ID:ksam_float_3] [#draft]
+	do WorldState.add_item("curiosity_net_float")
+	do WorldState.set_flag("coast.float_taken")
+- Im Tang lassen. [ID:ksam_float_r2] [#draft]
+	Der Tang nimmt ihn wieder, als gehörte er dazu. [ID:ksam_float_4] [#draft]
+=> END
+
+# --- Das Lager: das Glas Salz und der Kompass --------------------------------------------------------------------------------------
+# Nach dem Treffen mit Mira (coast.mira_met): ihre Dinge haben dann einen zweiten Blick. Das Fass trägt ein Glas, die Planken einen Kompass in den Spänen; beides ist da, weil Mira es dorthin gelegt hat, und niemand sagt es.
+
+~ barrel_after
+Ein Fass, das schwimmt. Obenauf steht ein Marmeladenglas, halb voll mit grobem Salz, mit einem Zettel am Hals. [ID:ksam_barrel_1] [#draft]
+Auf dem Zettel steht in Miras Schrift Nicht zum Essen, und das Wort nicht ist zweimal unterstrichen. [ID:ksam_barrel_2] [#draft]
+- Das Glas nehmen. [if not WorldState.has_flag("coast.salt_taken") /] [ID:ksam_barrel_r1] [#draft]
+	Das Salz rieselt leise, wenn man es kippt. Es ist das einzige am Strand, das nicht vom Meer kommt. [ID:ksam_barrel_3] [#draft]
+	do WorldState.add_item("curiosity_salt_jar")
+	do WorldState.set_flag("coast.salt_taken")
+- Stehen lassen. [ID:ksam_barrel_r2] [#draft]
+	Das Glas bleibt, wo es steht, und das Fass klingt leer, wie es soll. [ID:ksam_barrel_4] [#draft]
+=> END
+
+~ planks_after
+Planken von der Mole, jede mit dem Rest eines Nagels, und obenauf die Säge, der zwei Zähne fehlen. [ID:ksam_planks_1] [#draft]
+Zwischen den Spänen blinkt etwas Rundes, ein Kompass in Messing, der Deckel fest zu. [ID:ksam_planks_2] [#draft]
+- Den Kompass aufklappen. [if not WorldState.has_flag("coast.compass_taken") /] [ID:ksam_planks_r1] [#draft]
+	Unter dem Glas ist ein Zifferblatt mit allen Himmelsrichtungen und ohne Nadel. Das Glas ist heil. [ID:ksam_planks_3] [#draft]
+	Er zeigt nirgendwohin und tut es sehr gleichmäßig. Du steckst ihn ein. [ID:ksam_planks_4] [#draft]
+	do WorldState.add_item("curiosity_empty_compass")
+	do WorldState.set_flag("coast.compass_taken")
+- Liegen lassen. [ID:ksam_planks_r2] [#draft]
+	Der Kompass blinkt noch einmal und liegt dann still bei den Spänen. [ID:ksam_planks_5] [#draft]
+=> END
+
+# --- Nebenquest: Die Muschel ----------------------------------------------------------------------------------------------------------
+# Die Muschel an der Plane im Tal (slice/tal.dialogue, Cue shell) hängt weit weg von jedem Meer. Ab dem Morgen von Akt VII (beat.act7_morning) wählt die Karte des Tals diesen Cue: sie lässt sich abnehmen und an den Strand tragen, zu den anderen Muscheln (shell_splinter). Keine Auflösung, die etwas beweist; nichts hängt daran.
+
+~ shell_hung
+if WorldState.has_flag("coast.shell_taken")
+	An der Plane hängt nur noch die Schnur, mit einem Knoten am Ende. Sie schwingt ein wenig, wie nach einem Gespräch. [ID:ksam_hung_1] [#draft]
+else
+	An der Plane hängt die Muschel an ihrer Schnur, weiß, mit einem feinen Riss. Der Wind kommt von Westen und dreht sie sacht. [ID:ksam_hung_2] [#draft]
+	- Die Muschel abnehmen. [ID:ksam_hung_r1] [#draft]
+		Der Knoten gibt nach, als hätte er gewartet. Die Muschel liegt kühl in der Hand, und wenn man sie ans Ohr hält, rauscht es, und es ist keine Einbildung. [ID:ksam_hung_3] [#draft]
+		do WorldState.add_item("item_hung_shell")
+		do WorldState.set_flag("coast.shell_taken")
+		do WorldState.start_quest("side_coast_shell")
+	- Hängen lassen. [ID:ksam_hung_r2] [#draft]
+		Sie dreht sich weiter, weiß auf grau, und sieht aus, als hätte sie Zeit. [ID:ksam_hung_4] [#draft]
+=> END
+
+# --- Nebenquest: Das Boot braucht einen Namen -----------------------------------------------------------------------------------------
+# Das große Boot in Miras Bucht trägt seinen Namen in Teer, aber getauft ist es nicht, und Mira tut es nicht (das macht man, wenn es schwimmt). Nach dem Treffen mit ihr wählt die Karte diesen Cue für das Boot; mit dem Glas Salz vom Fass (barrel_after) geht eine Prise an den Bug. Die Spielerin hält es nicht für eine Taufe, Mira sagt nichts, und das Hobeln wird eine Spur gleichmäßiger.
+
+~ boat_after
+Das Boot liegt auf zwei Böcken und ist zur Hälfte ein Boot. Am Bug steht in Teer Sturmfest, und der Teer ist trockener als das Boot. [ID:ksam_boat_1] [#draft]
+Vom Bug hängt ein Stück Schnur, wo sonst eine Flasche hängt. Keine Flasche, nur die Schnur. [ID:ksam_boat_2] [#draft]
+do WorldState.start_quest("side_coast_christen")
+- Eine Prise Salz an den Bug streuen. [if WorldState.has_item("curiosity_salt_jar") and not WorldState.has_flag("coast.christened") /] [ID:ksam_boat_r1] [#draft]
+	Das Salz rieselt über das Teerwort und bleibt in den Rillen hängen. Das Boot sieht nicht anders aus und gehört trotzdem ein Stück mehr zu sich. [ID:ksam_boat_3] [#draft]
+	Mira hobelt weiter, ohne aufzusehen. Der Hobel geht eine Spur gleichmäßiger. [ID:ksam_boat_4] [#draft]
+	do WorldState.set_flag("coast.christened")
+	do WorldState.advance_quest("side_coast_christen", "done")
+- Das Boot ansehen. [ID:ksam_boat_r2] [#draft]
+	Hinten stehen die Rippen und warten auf ihre Bretter. Es ist ein Boot, das noch nichts versprochen hat. [ID:ksam_boat_5] [#draft]
+=> END
+

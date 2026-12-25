@@ -65,12 +65,14 @@ Unter den Planken schlägt das Wasser leise gegen das Holz, immer an derselben S
 Der Leuchtturm steht auf den Dünen, weiß gekalkt, mit einem Band um die Mitte, das einmal rot war und es der Seeluft überlassen hat. [ID:weg_light_1] [#draft]
 Die Tür ist zu, die Fenster sind schmal, und oben, hinter dem Glas, spiegelt sich nur der Himmel. Es brennt nichts darin. [ID:weg_light_2] [#draft]
 Er steht da wie jemand mit Feierabend, dem keiner gesagt hat, bis wann. [ID:weg_light_3] [#draft]
+do WorldState.set_flag("fragment.dark_lighthouse")
 => END
 
 ~ net
 Zwei Pfähle tragen eine Stange, und an der Stange hängt ein Netz zum Trocknen, mit Korken an der oberen Leine. [ID:weg_net_1] [#draft]
 In der Mitte ist ein Loch, rund und ordentlich gerissen, und niemand hat es zugenäht. In den Maschen hängt ein Streifen Tang, trocken wie Papier. [ID:weg_net_2] [#draft]
 Wer es hier aufgehängt hat, ist nicht zurückgekommen, es abzunehmen. Das Netz wartet damit, ohne die Geduld zu verlieren. [ID:weg_net_3] [#draft]
+do WorldState.set_flag("fragment.forgotten_net")
 => END
 
 ~ crate
