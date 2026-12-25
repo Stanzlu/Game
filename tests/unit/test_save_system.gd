@@ -220,6 +220,9 @@ func test_the_frozen_ends_of_the_acts_say_whether_the_game_is_over() -> void:
 	_write_raw("slot_3", JSON.stringify(ended))
 	assert_true(saves.summary("slot_3")["finished"], "the mark of Act VII is the end of the game")
 	assert_true(saves.slice_finished(), "and the newest save says so")
+	# the frozen end of Act VII (M10) is the end of the game as it is
+	_write_raw("slot_3", FileAccess.get_file_as_string(fixtures + "v2_akt7_end.json"))
+	assert_true(saves.summary("slot_3")["finished"], "the voyage is over, the game is told")
 
 
 func test_the_closing_line_follows_the_newest_save_only() -> void:

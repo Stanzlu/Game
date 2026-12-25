@@ -4,7 +4,7 @@ Je Segment ein Brief nach Abschnitt 4.5 des Produktionsplans, wie in `docs/akt1/
 Scheitern und Speichern, Barrierefreiheit, Endlichkeit. Der Brief eines Segments wird hier verbindlich, sobald es gebaut ist; Änderungen im Pull Request des Segments.
 Zeiten rechnet `tools/writing/calibrate.py` (`docs/KALIBRIERUNG.md`); gebaut wird nach Zeilen, Karten, Requisiten und Pull Requests, die Minuten sind Modell (ADR-066).
 
-**Stand (M2, ADR-075):** V0 (Brief, Voreinstellungen O1 bis O20, ADR-075, `akt7` in der Kalibrierung), M1 (Der Weg zum Meer) und M2 (Mira) und M3 (Das Boot, Prototyp) und M4 (Ablegen und Navigieren) und M5 (Nebel) und M6 (Loslassen) und M7 (Die offene See) und M8 (Rückkehr und letzte Szene) und M9 (Abspann) sind gebaut; die Segmente M10 und M11 folgen. Der Anfang ist der eingefrorene Stand `tests/fixtures/saves/v2_akt6_end.json` (ADR-074, R9).
+**Stand (M2, ADR-075):** V0 (Brief, Voreinstellungen O1 bis O20, ADR-075, `akt7` in der Kalibrierung), M1 (Der Weg zum Meer) und M2 (Mira) und M3 (Das Boot, Prototyp) und M4 (Ablegen und Navigieren) und M5 (Nebel) und M6 (Loslassen) und M7 (Die offene See) und M8 (Rückkehr und letzte Szene) und M9 (Abspann) und M10 (Durchlauf) sind gebaut; das Segment M11 folgt. Der Anfang ist der eingefrorene Stand `tests/fixtures/saves/v2_akt6_end.json` (ADR-074, R9).
 Geplant (Plan 5.1, Bible §37, §39 bis §41): 90 Minuten, Humor 6 bis 7 (Bible §32: „Meer 6–7/10“), „Mira wiederbegegnen. Navigation. Unsicherheit. Loslassen. Finale. Entscheidung über mitgenommene Dinge. Rückkehr zum Haus. Credits.“,
 eine Küste und das Meer („1 L-Küste plus Meer“, nach ADR-068 als Karte der Klasse M, siehe O2), Kunst L (Meer, Boot), Musikfinale L; im Plan 557 abgeleitete Zeilen (90 Minuten zu rund 6,2 Zeilen), im Modell rund 20 Minuten bei dieser Menge.
 
@@ -42,7 +42,7 @@ Was bleibt, wie es ist: alle IDs der Akte I bis VI (nie umbenennen), alle Zeilen
 | M7 | Die offene See: ruhiges Wasser, kein Ufer; **die Entscheidung über mitgenommene Dinge** (Stein, Samen, Suppe: je dem Wasser geben oder behalten, gleichwertig); Elysia wird einmal erwähnt, nie besucht (Bible §39: „Er kennt jetzt einen Ausgang.“); das Hauptthema erklingt | `meer` | 50 | 1 | geplant |
 | M8 | Die Rückkehr zum Haus und die letzte Szene (Bible §64): Haus, Garten, Menschen, Chaos, vielleicht Regen; jede Figur als Ding oder Gast nach ihrem Flag; Mira da, unterwegs oder später; der Samen kann gepflanzt werden | `haus`, `tal` | 50 | 1 | geplant |
 | M9 | Der Abspann: Text auf Schwarz, überspringbar; danach der Titel ohne Zeile; das Startmenü zeigt ab `chapter.act7` eine neue Schlusszeile statt `END_OF_SLICE`; „Weiter“ führt danach in den Tag danach im Haus (das Nachspiel) | `abspann`, Menü | 20 | 1 | geplant |
-| M10 | Durchlauf: `akt7_full.json` aus `v2_akt6_end`, `calibrate.py --akt7`, der eingefrorene Stand `v2_akt7_end.json`, Messung | – | 0 | 1 | geplant |
+| M10 | Durchlauf: `akt7_full.json` aus `v2_akt6_end`, `calibrate.py --akt7`, der eingefrorene Stand `v2_akt7_end.json`, Messung | – | 0 | 1 | gebaut |
 | M11 | Sammelstücke: zwei Nebenquests, vier Kuriositäten, drei Spuren der Welt, drei Melodien | `kueste`, `haus` | rund 30 (außerhalb der Planzahl, wie R10 und R11) | 1 | geplant |
 | **Summe** | | | **330** (M1 bis M9, dazu rund 30 in M11: 360) | **12** | |
 
@@ -156,3 +156,8 @@ Wo die Quellen sich widersprechen oder eine Weiche offen ist, gilt die Voreinste
 ## M9 Der Abspann
 
 **Stand:** gebaut (keine neue Dialogzeile: eine Übersetzungszeile). Nach dem stillen Ende des Aktes (Beat `act7_home`) hängt `SeaHomecoming` die Klasse `Credits` an (`world/levels/akt7/credits.gd`): Pause, Schwarz, **eine Zeile aus dem Spiel** auf Schwarz (`QuoteCard`, `ui/title/quote_card.gd`, Schlüssel `CREDITS_QUOTE`: „Der Tag macht weiter, wie Tage es tun.“, dieselbe wie die Schlusszeile von `home_close`; **keine Werkzeuge, keine Lizenzen, keine Namen**, wie der Projektinhaber es wollte; jede Taste überspringt, sobald die Zeile sichtbar ist), dann der Titel ohne Zeile (`TitleCard`), der Beat `act7_credits` (mit Autosave) und das Startmenü. Ein Spiel, das dazwischen geschlossen wurde (`Credits.due()`: `act7_home` da, `act7_credits` fehlt), spielt den Abspann beim ersten Betreten des Hauses (`HausScene`). **Die Schlusszeile unter dem Logo im Startmenü** ist ab `chapter.act7` neu (`END_OF_GAME`: „Danke, dass du bis hierher mitgekommen bist.“, statt `END_OF_SLICE`). „Weiter“ führt danach in das Haus nach dem Ende (das Nachspiel, später). Test `test_akt7_abspann`; der Lauf `akt7_heimkehr.json` endet mit `act7_credits`.
+
+## M10 Der Durchlauf
+
+**Stand:** gebaut. `tools/autopilot/akt7_full.json` spielt ganz Akt VII aus `@v2_akt6_end` ohne Voreinstellung (in `check.sh`, Marken von der Küste bis `act7_credits`); `calibrate.py --akt7` rechnet daraus (`calibration_akt7.json`, `ACT_STARTS` `act7_morning`, `START_SAVES` `v2_akt6_end`): rund 12 Minuten bei normalem Tempo (10,3 bis 14,5, Obergrenze 25,7). Der letzte Autosave ist der eingefrorene Stand `tests/fixtures/saves/v2_akt7_end.json` und zählt als Ende des Spiels. Offen: dein Durchlauf des ganzen Spiels.
+

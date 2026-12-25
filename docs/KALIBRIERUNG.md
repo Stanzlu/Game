@@ -263,3 +263,19 @@ schreibt die Spielminute jedes Beats): `python3 tools/writing/calibrate.py --log
 aus, der das Modell auf deine Zeit bringt, und je Beat dein Tempo gegen das des Autopiloten. Der Faktor kommt dann
 in `WANDER`. Ohne Durchlauf bleibt das Modell eine Rechnung mit drei ehrlichen Annahmen; es ersetzt keinen Playtest
 (Bible §61).
+
+## Akt VII nach dem Lauf des Autopiloten (P6.25, M10, ADR-075)
+
+`tools/autopilot/akt7_full.json` spielt Akt VII vom eingefrorenen Ende von Akt VI (still im Haus) bis zum Abspann: den Tag danach, den Weg über Tal und Straße an die Küste, Mira an ihrem Boot, das Ablegen, die vier Strecken der Fahrt (Zeichen, Nebel, Dünung, offene See; die Fragen nehmen die erste Antwort, die Hände bleiben ohne Taste), die Heimkehr, das stille Ende und den Abspann. Nichts ist vorgestellt, jedes Flag und jede Stufe kommt aus dem Spiel.
+
+Das Log gibt den Weg: **245 Sekunden** Spielzeit (davon 21 in Gesprächen), 48 geklickte Zeilen (**27 %** der 176 Zeilen von Akt VII, wie `calibrate.py` zählt), 2.254 Pixel Sprünge. Die Fahrt läuft in Spielzeit von selbst, ohne Eingaben und ohne Uhr, die dem Spieler etwas nähme: ihre Strecken sind im Weg schon enthalten.
+
+| Tempo | Akt VII |
+|---|---|
+| langsam | 14,5 min |
+| normal | 11,9 min |
+| schnell | 10,3 min |
+| Obergrenze | 25,7 min |
+
+Die Dichte liegt bei 14,8 Zeilen je Minute. Der Plan rechnete mit 6 je Minute: der Akt ist kürzer als geplant, der Leitsatz des Projektinhabers („nie zäh, immer angenehm“) bleibt die Messlatte, nicht die Planminuten. `python3 tools/writing/calibrate.py --akt7` zeigt die Tabelle, `--record-akt7 <Log>` schreibt `calibration_akt7.json` neu, `--akt7 --log <Log>` passt das Modell an einen echten Durchlauf an (gezählt ab dem Beat `act7_morning`). Der letzte Autosave des Laufs ist der eingefrorene Stand `tests/fixtures/saves/v2_akt7_end.json` (im Haus nach dem Abspann, `chapter.act7`): er zählt als Ende des Spiels (`test_save_policy`, `test_save_system`).
+

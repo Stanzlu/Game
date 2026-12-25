@@ -1,0 +1,66 @@
+{
+ "_comment": "The Akt VII run of the autopilot (tools/autopilot/akt7_full.json, instant text, fixed 30 fps): seconds of play in all, seconds with a conversation open, clicks (lines moved on) and the straight-line pixels of the walks it skipped by teleporting. The way of calibrate.py --akt7. The run starts from tests/fixtures/saves/v2_akt6_end.json, which carries 1356 s of play: taken off here, so the numbers are the act's.",
+ "seconds": 245,
+ "dialogue_seconds": 21,
+ "clicks": 48,
+ "route_px": 2254,
+ "beats": [
+  {
+   "beat": "act7_morning",
+   "seconds": 5
+  },
+  {
+   "beat": "kueste_enter",
+   "seconds": 11
+  },
+  {
+   "beat": "kueste_mira",
+   "seconds": 15
+  },
+  {
+   "beat": "kueste_cast_off",
+   "seconds": 26
+  },
+  {
+   "beat": "meer_enter",
+   "seconds": 26
+  },
+  {
+   "beat": "sea_start",
+   "seconds": 26
+  },
+  {
+   "beat": "sea_section_1",
+   "seconds": 92
+  },
+  {
+   "beat": "sea_fog",
+   "seconds": 110
+  },
+  {
+   "beat": "sea_section_2",
+   "seconds": 136
+  },
+  {
+   "beat": "sea_swell",
+   "seconds": 156
+  },
+  {
+   "beat": "sea_section_3",
+   "seconds": 175
+  },
+  {
+   "beat": "sea_section_4",
+   "seconds": 211
+  },
+  {
+   "beat": "act7_home",
+   "seconds": 221
+  },
+  {
+   "beat": "act7_credits",
+   "seconds": 246
+  }
+ ],
+ "start_seconds": 1356
+}

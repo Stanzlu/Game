@@ -1,0 +1,230 @@
+[
+ {
+  "relative": true
+ },
+ {
+  "log": "Act VII in one piece, from the frozen end of Act VI: the morning after, the road to the coast, Mira at her boat, the cast-off, the four stretches of the voyage (nothing is asked of the hands, the questions take the first answer), the way home, the quiet end of the act and the credits. Nothing is set up: every flag and stage comes from the play",
+  "t": 0.0
+ },
+ {
+  "wait_for": {
+   "scene": "haus"
+  },
+  "timeout": 30,
+  "log": "the end of Act VI: the house",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "act7_morning"
+  },
+  "timeout": 90,
+  "log": "Weiter begins the day after: the herb bundle swings, the wind comes from the west, nothing is asked",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "main_sea_way",
+   "stage": "coast"
+  },
+  "timeout": 10,
+  "log": "the walk to the sea begins with the morning",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "idle": true
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "enter": "tal",
+  "log": "out into the valley",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "tal"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "enter": "strasse",
+  "log": "the west path leads onto the road",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "strasse"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "use": [
+   82,
+   50
+  ],
+  "face": "up",
+  "log": "the cart ruts in the southern bay: something heavy went that way, they lead to the gap in the hedge",
+  "t": 0.5
+ },
+ {
+  "enter": "kueste",
+  "log": "the door in the southern bay of the road: into the coast",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "kueste"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "kueste_enter"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "use": [
+   31,
+   39
+  ],
+  "face": "right",
+  "log": "the boat on its trestles: half planked, half ribs, a name in tar",
+  "t": 0.5
+ },
+ {
+  "talk": "mira_meet",
+  "log": "Mira at the boat: she planes on, the tone follows the state, the boat is told",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "flag": "coast.mira_met"
+  },
+  "timeout": 30,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "main_sea_way",
+   "stage": "mira"
+  },
+  "timeout": 10,
+  "log": "the walk moves on",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "kueste_mira"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "talk": "mira_meet",
+  "log": "talked to again: the short lines (the question needs the facet, the autopilot sets none)",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "idle": true
+  },
+  "timeout": 30,
+  "t": 0.5
+ },
+ {
+  "teleport": [
+   14,
+   19
+  ],
+  "log": "the head of the pier: the boat lies there",
+  "t": 0.5
+ },
+ {
+  "talk": "pier_cast",
+  "log": "Ablegen.",
+  "t": 0.5
+ },
+ {
+  "wait_for": {
+   "scene": "meer"
+  },
+  "timeout": 60,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "sea_section_1"
+  },
+  "timeout": 240,
+  "log": "the signs on the water, the first stretch",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "sea_section_2"
+  },
+  "timeout": 300,
+  "log": "the fog and its one question",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "sea_section_3"
+  },
+  "timeout": 300,
+  "log": "the swell and its question",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "sea_section_4"
+  },
+  "timeout": 300,
+  "log": "the open sea",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "scene": "haus"
+  },
+  "timeout": 60,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "act7_home"
+  },
+  "timeout": 180,
+  "log": "the way home: things, then the quiet end",
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "quest": "main_sea_way",
+   "stage": "done"
+  },
+  "timeout": 10,
+  "t": 0.1
+ },
+ {
+  "wait_for": {
+   "beat": "act7_credits"
+  },
+  "timeout": 120,
+  "log": "black, the one line, the title without a line",
+  "t": 0.1
+ },
+ {
+  "log": "segment finished",
+  "quit": true,
+  "t": 0.5
+ }
+]

@@ -159,6 +159,21 @@ func test_the_frozen_v2_end_of_act_three_keeps_its_story() -> void:
 	assert_gt(s.playtime_seconds, 480.0, "Act II's 375 seconds and the act's own")
 
 
+func test_the_frozen_v2_end_of_act_seven_is_the_end_of_the_game() -> void:
+	# a real run of tools/autopilot/akt7_full.json from v2_akt6_end.json, frozen where it ends: the
+	# house after the voyage, the credits played (M10, ADR-075). Nothing was set up
+	var result := SaveCodec.decode(_fixture("v2_akt7_end.json"))
+	assert_true(result.ok, result.error)
+	assert_eq(result.schema_version, 2)
+	assert_eq(result.warnings, PackedStringArray(), "a v2 file needs no migration")
+	var s := result.state
+	assert_eq(s.player.map, "haus")
+	assert_true(Chapter.in_flags(s.flags, Chapter.LAST), "the last chapter is reached")
+	assert_true(Chapter.in_flags(s.flags, "act7"), "the voyage is over")
+	assert_true(s.flags.has("beat.act7_home"), "the way home is told")
+	assert_true(s.flags.has("beat.act7_credits"), "so are the credits")
+
+
 func test_the_frozen_v2_end_of_act_six_keeps_its_story() -> void:
 	# a real run of tools/autopilot/akt6_full.json from v2_akt5_end.json, frozen where it ends: the
 	# house after the way home, the host at the fire, the act over (R9, ADR-074); the build goes on
