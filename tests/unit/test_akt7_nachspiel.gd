@@ -70,7 +70,18 @@ func test_the_drover_gives_the_goat_as_a_walk_with_a_direction_and_starts_the_qu
 	assert_true(told.contains("Ziege"), "he names the goat")
 	assert_eq(WorldState.quest_stage("side_after_goat"), "crisis")
 	for answer in await DialogueWalk.answers(FILE, "antreiber_after"):
-		assert_true(answer in ["Ich sehe nach.", "Das klingt nach einem Tag.", "…"], answer)
+		assert_true(
+			(
+				answer
+				in [
+					"Ich sehe nach.",
+					"Das klingt nach einem Tag.",
+					"Den Zettel mit Nichts ansehen.",
+					"…"
+				]
+			),
+			answer
+		)
 
 
 func test_the_goat_is_asked_the_clerk_stamps_it_and_a_potato_lies_where_the_chair_is_missing(
@@ -86,6 +97,7 @@ func test_the_goat_is_asked_the_clerk_stamps_it_and_a_potato_lies_where_the_chai
 	assert_true(WorldState.has_flag("after.goat_done"))
 	assert_eq(WorldState.item_count("item_potato"), 1, "the reward is a potato")
 	assert_true(WorldState.is_quest_done("side_after_goat"))
+	assert_eq(WorldState.item_count("curiosity_ticket_one"), 1, "and the number stays behind")
 	var after := "\n".join(await DialogueWalk.play(FILE, "clerk_after"))
 	assert_true(after.contains("Stuhl"), "the chair stays a riddle")
 	assert_eq(WorldState.item_count("item_potato"), 1, "and nothing is given twice")
@@ -137,3 +149,12 @@ func test_the_maps_choose_the_new_cues_after_the_credits() -> void:
 				map.contains('"cue": "%s"' % cue) or map.contains('"%s"' % cue),
 				"%s: %s" % [path, cue]
 			)
+
+
+func test_the_drover_hands_over_the_note_with_nothing_once() -> void:
+	var picks := PackedStringArray(["Den Zettel mit Nichts ansehen."])
+	await DialogueWalk.play(FILE, "antreiber_after", picks)
+	assert_eq(WorldState.item_count("curiosity_nothing_note"), 1)
+	assert_true(WorldState.has_flag("after.note_taken"))
+	for answer in await DialogueWalk.answers(FILE, "antreiber_after"):
+		assert_ne(answer, "Den Zettel mit Nichts ansehen.", "the answer goes once it is taken")

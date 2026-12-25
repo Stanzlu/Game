@@ -80,7 +80,7 @@ func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
 	if tuning == null:
 		tuning = load("res://entities/player/tuning/direkt.tres")
-	sprite.sprite_frames = sheet.build_frames()
+	sprite.sprite_frames = sheet.build_frames(HeroLook.current())
 	sprite.offset = sheet.feet_offset
 	sheet.add_shadow_to(self)
 	sprite.animation_finished.connect(_on_animation_finished)

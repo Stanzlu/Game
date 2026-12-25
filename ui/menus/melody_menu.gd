@@ -17,7 +17,13 @@ const TUNES: Array[Dictionary] = [
 	{"flag": "melody.elysia_home", "sound": "elysia_home", "key": "MELODY_ELYSIA_HOME"},
 	{"flag": "melody.mira_whistle", "sound": "mira_whistle", "key": "MELODY_MIRA_WHISTLE"},
 	{"flag": "melody.sea_song", "sound": "sea_song", "key": "MELODY_SEA_SONG"},
+	# the twelfth: the main theme, in as many voices as tunes were heard (music, so no sound name)
+	{"flag": "melody.main_theme", "sound": "", "key": "MELODY_MAIN_THEME"},
 ]
+
+## The music that played when the menu opened, put back when the last tune was a theme.
+var _resume := ""
+var _theme_played := false
 
 
 ## The tunes the player can play now, in order.
@@ -33,10 +39,26 @@ func _ready() -> void:
 	title_key = "MELODY_TITLE"
 	panel_width = 260
 	super()
+	closed.connect(_on_closed)
 
 
 func _build() -> void:
 	for tune in heard():
 		var sound := str(tune["sound"])
-		list.add_action(str(tune["key"]), func() -> void: AudioDirector.sfx(sound, -2.0, 1.0))
+		if sound.is_empty():
+			list.add_action(str(tune["key"]), _play_theme)
+		else:
+			list.add_action(str(tune["key"]), func() -> void: AudioDirector.sfx(sound, -2.0, 1.0))
 	list.add_action("MENU_BACK", close)
+
+
+func _play_theme() -> void:
+	if not _theme_played:
+		_resume = AudioDirector.current
+		_theme_played = true
+	AudioDirector.play_music(AudioDirector.theme_track(WorldState.has_flag), 1.5)
+
+
+func _on_closed() -> void:
+	if _theme_played:
+		AudioDirector.play_music(_resume, 2.0)

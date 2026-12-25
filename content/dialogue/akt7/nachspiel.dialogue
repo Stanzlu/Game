@@ -15,6 +15,10 @@ do WorldState.start_quest("side_after_goat")
 	Antreiber: Gut. Nein. Das ist keine Aufgabe. Das ist ein Spaziergang, der eine Richtung hat. [ID:nach_antr_4] [#draft]
 - Das klingt nach einem Tag. [ID:nach_antr_r2] [#draft]
 	Er nickt, als hätte er sich selbst gerade überholt, und zieht den Haken noch einmal nach. [ID:nach_antr_5] [#draft]
+- Den Zettel mit Nichts ansehen. [if not WorldState.has_flag("after.note_taken") /] [ID:nach_antr_r4] [#draft]
+	Er hält ihn dir hin, ohne zu fragen, ob du ihn willst. Du nimmst ihn, und er trägt es ein. [ID:nach_antr_7] [#draft]
+	do WorldState.add_item("curiosity_nothing_note")
+	do WorldState.set_flag("after.note_taken")
 - … [ID:nach_antr_r3] [#draft]
 	Er lässt dich in Ruhe, was er sich anmerkt. [ID:nach_antr_6] [#draft]
 => END
@@ -59,6 +63,8 @@ Beamtin: Genehmigt. Wartenummer eins. Sie dürfen jetzt gehen. [ID:nach_clerk_3]
 Die Ziege sieht dich an, als ob das ihre Idee gewesen wäre, und geht, ohne sich umzusehen, zur Tür hinaus. [ID:nach_clerk_4] [#draft]
 Auf dem Platz, an dem der Stuhl fehlt, liegt eine Kartoffel, warm, als hätte sie bis eben jemand gehalten. [ID:nach_clerk_5] [#draft]
 do WorldState.add_item("item_potato")
+Die Wartenummer, die an der Ziege hing, bleibt auf dem Tresen zurück. Du steckst sie ein. [ID:nach_clerk_7] [#draft]
+do WorldState.add_item("curiosity_ticket_one")
 do WorldState.set_flag("after.goat_done")
 do WorldState.advance_quest("side_after_goat", "done")
 => END

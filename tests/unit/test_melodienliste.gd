@@ -44,11 +44,13 @@ func test_only_heard_tunes_are_listed_in_the_order_of_the_journey() -> void:
 func test_every_tune_has_a_sound_a_row_and_a_caption() -> void:
 	for tune in MelodyMenu.TUNES:
 		var sound := str(tune["sound"])
-		assert_true(
-			ResourceLoader.exists("res://assets/generated/sfx/%s_0.wav" % sound), "sound " + sound
-		)
+		if not sound.is_empty():
+			assert_true(
+				ResourceLoader.exists("res://assets/generated/sfx/%s_0.wav" % sound),
+				"sound " + sound
+			)
+			assert_true(sound in AudioDirector.CAPTIONS, "caption for " + sound)
 		assert_ne(tr(str(tune["key"])), str(tune["key"]), "translated: " + str(tune["key"]))
-		assert_true(sound in AudioDirector.CAPTIONS, "caption for " + sound)
 		assert_true(GameState.is_flag_id(str(tune["flag"])))
 
 
@@ -79,3 +81,11 @@ func test_the_menu_has_a_row_per_heard_tune_and_back() -> void:
 	var buttons := menu.list.find_children("*", "Button", true, false)
 	assert_eq(buttons.size(), 3, "two tunes and Back")
 	menu.close()
+
+
+func test_there_are_twelve_melodies_in_the_game() -> void:
+	assert_eq(
+		MelodyMenu.TUNES.size() + 1,
+		Collection.MELODIES_TOTAL,
+		"ten sounds, the theme, and the garden's perfect loop"
+	)

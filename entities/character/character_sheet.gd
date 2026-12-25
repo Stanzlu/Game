@@ -30,11 +30,13 @@ static func animation_name(state: String, dir: Facing.Dir) -> StringName:
 	return StringName("%s_%d" % [state, dir])
 
 
-func build_frames() -> SpriteFrames:
+## `look` is the start look of the hero (HeroLook): 0 is the sheet itself, others a recolouring.
+func build_frames(look := 0) -> SpriteFrames:
 	if texture == null:
 		Log.error(Log.Category.CONTENT, "character sheet without texture", {"sheet": resource_path})
 		return SpriteFrames.new()
-	var key := texture.resource_path
+	var source := HeroLook.recolored(texture, look)
+	var key := texture.resource_path if look <= 0 else "%s#%d" % [texture.resource_path, look]
 	if _cache.has(key):
 		return _cache[key]
 	var frames := SpriteFrames.new()
@@ -51,7 +53,7 @@ func build_frames() -> SpriteFrames:
 			frames.set_animation_speed(anim, state["fps"])
 			for f in int(state["frames"]):
 				var atlas := AtlasTexture.new()
-				atlas.atlas = texture
+				atlas.atlas = source
 				atlas.region = Rect2(Vector2(f * frame_size.x, row * frame_size.y), frame_size)
 				frames.add_frame(anim, atlas)
 			row += 1
