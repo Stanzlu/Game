@@ -1,0 +1,23 @@
+# Die Wartenummer Eins (Nachspiel): ein Pappschild mit einer Eins und einem roten Stempelfleck
+name: curiosity_ticket_one
+out: assets/generated/items
+size: 16x16
+palette: o=#2a2430 c=#efe4c8 d=#cdb98c r=#b0483a
+outline: o
+---
+................
+................
+................
+..oooooooooooo..
+..occcccccccdo..
+..occccoocccdo..
+..occccoocccdo..
+..occcccocccdo..
+..occcccocccdo..
+..occcccocccdo..
+..orrcccccccdo..
+..orrddddddddo..
+..oooooooooooo..
+................
+................
+................

@@ -5758,6 +5758,16 @@
    "meaning": "Die Antwort „Ablegen.“ am Steg (Akt VII, M4, `pier_cast`) bittet die Szene der Küste, das Boot hinauszuschicken; die Szene liest `flag_changed`, löscht das Flag wieder und fährt nach dem Schließen der Box in die Szene `meer`. Eine Bitte, kein Zustand: kein Leser sonst, kein Zähler."
   },
   {
+   "flag": "after.note_taken",
+   "axis": "Weg",
+   "meaning": "Der Antreiber gibt den Zettel mit Nichts weiter (Nachspiel, `antreiber_after`, Kuriosität `curiosity_nothing_note`). Die Antwort verschwindet danach; nichts hängt daran."
+  },
+  {
+   "flag": "melody.main_theme",
+   "axis": "Musik",
+   "meaning": "Das Hauptthema der Überfahrt (Akt VII, M11, Plan 5.5: die zwölfte Melodie): es beginnt mit dem Boot und spielt mit so vielen Stimmen, wie Melodien gehört wurden. Die Spieluhr im Haus spielt es ab. Kein Leser sonst, kein Zähler."
+  },
+  {
    "flag": "after.goat_asked",
    "axis": "Weg",
    "meaning": "Die Spielerin hat die Ziege im Rathaus gefragt, was sie will (Nachspiel, `goat_hall`). Die Beamtin hat dann das Formular, das es nicht gab (`clerk_goat`). Eine Kleinigkeit, kein Zähler."

@@ -40,6 +40,8 @@ var _settings_menu: SettingsMenu
 var _prototypes: PrototypeMenu
 var _credits: CreditsMenu
 var _name_entry: NameEntry
+var _appearance: AppearanceMenu
+var _new_look := 0
 var _confirm: ConfirmMenu
 ## Hero name chosen for the next new game (applied after WorldState.new_game()).
 var _new_name := ""
@@ -120,12 +122,20 @@ func open_scene(key: String, fade := true) -> void:
 	if not _new_name.is_empty():
 		WorldState.set_player_name(_new_name)
 		_new_name = ""
+	HeroLook.choose(_new_look)
+	_new_look = 0
 	get_tree().change_scene_to_file(SceneRegistry.path(key))
 
 
 ## The vertical slice from the beginning: Elysia, with the name the player chose.
 func _start_new_game(hero_name: String) -> void:
 	_new_name = hero_name
+	_appearance.open()
+
+
+## The look is the last question of "Neues Spiel", then the story begins.
+func _start_with_look(index: int) -> void:
+	_new_look = index
 	open_scene("elysia")
 
 
@@ -238,6 +248,12 @@ func _build_menus() -> void:
 	_name_entry.sound_set = _sound_set()
 	_name_entry.chosen.connect(_start_new_game)
 	add_child(_name_entry)
+	_appearance = AppearanceMenu.new()
+	_appearance.name = "AppearanceMenu"
+	_appearance.follow_mode = false
+	_appearance.sound_set = _sound_set()
+	_appearance.chosen.connect(_start_with_look)
+	add_child(_appearance)
 	_confirm = ConfirmMenu.new()
 	_confirm.name = "ConfirmNewGame"
 	_confirm.follow_mode = false
@@ -249,7 +265,7 @@ func _build_menus() -> void:
 				_name_entry.open()
 	)
 	for menu: MenuLayer in [
-		_save_menu, _settings_menu, _prototypes, _credits, _name_entry, _confirm
+		_save_menu, _settings_menu, _prototypes, _credits, _name_entry, _appearance, _confirm
 	]:
 		menu.frame.theme = theme
 	list = OptionList.new()
@@ -258,7 +274,9 @@ func _build_menus() -> void:
 	list.custom_minimum_size = Vector2(132, 0)
 	_menu_panel.add_child(list)
 	_rebuild_list()
-	for menu: MenuLayer in [_save_menu, _settings_menu, _prototypes, _credits, _name_entry]:
+	for menu: MenuLayer in [
+		_save_menu, _settings_menu, _prototypes, _credits, _name_entry, _appearance
+	]:
 		menu.opened.connect(func() -> void: _menu_panel.hide())
 		menu.closed.connect(_on_submenu_closed)
 	if BenchmarkRunner.result_pending and not BenchmarkRunner.last_rows.is_empty():
