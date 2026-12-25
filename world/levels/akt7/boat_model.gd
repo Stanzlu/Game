@@ -27,6 +27,8 @@ const SWELL_PUSH := 9.0
 const WAVE_LENGTH := 150.0
 ## Seconds of one rock of the picture (bow up, level, stern up, level).
 const ROCK_SECONDS := 5.0
+## Radians per second the rough sea shoves the bow at most.
+const ROUGH_SHOVE := 1.4
 const WAVE_SPEED := 38.0
 
 var position := Vector2.ZERO
@@ -35,6 +37,12 @@ var velocity := Vector2.ZERO
 ## Way gained towards the goal (pixels), never less than it was (a wave pushes the boat back but
 ## the count does not go down).
 var progress := 0.0
+## M6: how high the sea runs, 0 to 1. The sea shoves the bow the more the harder it is held.
+var rough := 0.0
+## M6: the hands are off the helm: the boat rights itself and goes on with the swell.
+var hands_off := false
+## M6: the thrust is multiplied by this (the way through the breakers is faster).
+var boost := 1.0
 
 var _time := 0.0
 var _trim := 0.0
@@ -75,13 +83,18 @@ func roll() -> int:
 func step(delta: float, steer: Vector2, sail: bool) -> void:
 	_time += delta
 	var slow := stretch()
-	if steer.length() > 0.1:
+	if hands_off:
+		# the boat rights itself towards the goal; nothing the keys say turns it
+		heading = heading.slerp(GOAL, 1.0 - exp(-delta / 1.2)).normalized()
+	elif rough > 0.0:
+		heading = heading.rotated(rough * ROUGH_SHOVE * sin(_time * 1.1) * delta).normalized()
+	if steer.length() > 0.1 and not hands_off:
 		var want := steer.normalized()
 		var angle := heading.angle_to(want)
 		var turn := clampf(angle, -TURN_RATE * delta, TURN_RATE * delta)
 		heading = heading.rotated(turn).normalized()
 	_trim = move_toward(_trim, 1.0 if sail else 0.0, delta * 2.5)
-	var thrust := lerpf(LOOSE_SPEED, MAX_SPEED, _trim) * wind_factor(heading)
+	var thrust := lerpf(LOOSE_SPEED, MAX_SPEED, _trim) * wind_factor(heading) * boost
 	var push := SWELL_TO.normalized() * SWELL_PUSH * swell(position, _time, slow) / slow
 	var wanted := heading * thrust + push
 	# the sea carries: whatever the helm does, the way towards the goal is at least drift

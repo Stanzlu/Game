@@ -22,6 +22,10 @@ const SIGNS := [[100.0, "sea_a"], [480.0, "sea_b"], [860.0, "sea_c"]]
 ## is asked, then the second stretch runs this far.
 const FOG_RAMP := 360.0
 const FOG_LENGTH := 900.0
+## The high sea (M6): it rises over this many pixels, then the question, then the stretch runs on.
+const SWELL_RAMP := 300.0
+const SWELL_LENGTH := 800.0
+const SURF_BOOST := 1.6
 const SIGN_DIALOGUE := "res://content/dialogue/akt7/navigieren.dialogue"
 ## The pause after the last line before the stretch is over.
 const END_PAUSE := 2.0
@@ -44,6 +48,8 @@ var _done := false
 var _section := 1
 var _fog_start := 0.0
 var _asked := false
+var _swell_asked := false
+var _swell_start := 0.0
 var _talking := false
 var _next_sign := 0
 var _queue: Array[DialogueLine] = []
@@ -120,13 +126,24 @@ func advance(delta: float, steer: Vector2, sail: bool) -> void:
 	_read_signs(delta)
 	if _section == 2:
 		_step_fog()
-	var length := SECTION_LENGTH if _section == 1 else _fog_start + FOG_LENGTH
+	elif _section == 3:
+		_step_swell()
+	var length := _section_end()
 	if model.progress >= length and _queue.is_empty() and _line_wait <= 0.0 and not _done:
 		_end_wait = END_PAUSE if _end_wait < 0.0 else _end_wait
 		_end_wait -= delta
 		if _end_wait <= 0.0:
 			_end_wait = -1.0
 			_end_section()
+
+
+## The way (pixels of progress) at which the running stretch is over.
+func _section_end() -> float:
+	if _section == 1:
+		return SECTION_LENGTH
+	if _section == 2:
+		return _fog_start + FOG_LENGTH
+	return _swell_start + SWELL_LENGTH
 
 
 func _end_section() -> void:
@@ -139,8 +156,17 @@ func _end_section() -> void:
 		_enqueue("fog_in")
 		section_done.emit()
 		return
+	if _section == 2:
+		Beat.mark("sea_section_2")
+		_section = 3
+		_swell_start = model.progress
+		if WorldState.quest_stage(QUEST) == "fog":
+			WorldState.advance_quest(QUEST, "swell")
+		_enqueue("swell_in")
+		section_done.emit()
+		return
 	_done = true
-	Beat.mark("sea_section_2")
+	Beat.mark("sea_section_3")
 	section_done.emit()
 	_return_to_coast()
 
@@ -154,6 +180,31 @@ func _step_fog() -> void:
 		_asked = true
 		if not skip_questions:
 			_ask_fog()
+
+
+## The sea runs higher while the fog lifts; when it is high the one question of the stretch is
+## asked, and what it answers changes the boat (hands off the helm, through the breakers).
+func _step_swell() -> void:
+	var run := clampf((model.progress - _swell_start) / SWELL_RAMP, 0.0, 1.0)
+	model.rough = run
+	fog = 1.0 - run
+	sea.fog = fog
+	if run >= 1.0 and not _swell_asked and _queue.is_empty() and _line_wait <= 0.0:
+		_swell_asked = true
+		if not skip_questions:
+			_ask_swell()
+
+
+func _ask_swell() -> void:
+	_talking = true
+	await Talk.present(self, SIGN_DIALOGUE, "swell_choice", null)
+	if not is_instance_valid(self):
+		return
+	_talking = false
+	model.hands_off = WorldState.has_flag("sea.swell_hands_off")
+	if WorldState.has_flag("sea.swell_surf"):
+		model.boost = SURF_BOOST
+	Beat.mark("sea_swell")
 
 
 func _ask_fog() -> void:

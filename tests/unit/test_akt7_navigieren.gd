@@ -43,7 +43,7 @@ func test_the_file_is_a_draft_with_unique_ids_inside_the_budget() -> void:
 	assert_eq(unique.size(), ids.size(), "no ID twice")
 	assert_eq(_source().count("[#draft]"), ids.size())
 	assert_false(_source().contains("[#ph]"))
-	assert_lte(ids.size(), 48, "the segment plans about forty lines")
+	assert_lte(ids.size(), 64, "the segment plans about forty lines")
 	assert_gte(ids.size(), 20)
 
 
@@ -182,5 +182,73 @@ func test_the_fog_thickens_after_the_signs_and_the_second_stretch_ends_by_itself
 		if WorldState.has_flag("beat.sea_section_2"):
 			break
 	assert_eq(top, 1.0, "the fog grows to its full")
-	assert_eq(WorldState.quest_stage("main_sea_way"), "fog")
+	assert_true(WorldState.quest_stage("main_sea_way") in ["fog", "swell"])
 	assert_true(WorldState.has_flag("beat.sea_section_2"))
+
+
+# --- M6: the high sea -------------------------------------------------------------------------
+
+
+func test_the_swell_question_opens_one_answer_per_facet_and_never_locks_the_way() -> void:
+	var plain := await DialogueWalk.answers(FILE, "swell_choice")
+	assert_eq(plain.size(), 2, "keep steering, and the silence")
+	assert_eq(plain[plain.size() - 1], "…")
+	for facet: String in ["trust", "courage", "boundaries"]:
+		WorldState.new_game()
+		WorldState.set_facet(facet)
+		var one := await DialogueWalk.answers(FILE, "swell_choice")
+		assert_eq(one.size(), 3, facet)
+		assert_eq(one[one.size() - 1], "…")
+	assert_false(_source().contains("loslassen"), "the word is nowhere in the game")
+
+
+func test_each_swell_answer_sets_only_its_own_flag() -> void:
+	WorldState.set_facet("trust")
+	await DialogueWalk.play(FILE, "swell_choice", ["Hände"])
+	assert_true(WorldState.has_flag("sea.swell_hands_off"))
+	assert_false(WorldState.has_flag("sea.swell_surf"))
+	WorldState.new_game()
+	WorldState.set_facet("boundaries")
+	await DialogueWalk.play(FILE, "swell_choice", ["Abkürzung"])
+	assert_true(WorldState.has_flag("sea.swell_declined"))
+	assert_false(WorldState.has_flag("sea.swell_hands_off"))
+
+
+func test_hands_off_rights_the_boat_and_rough_water_shoves_the_bow() -> void:
+	var held := BoatModel.new()
+	held.rough = 1.0
+	var off := BoatModel.new()
+	off.rough = 1.0
+	off.hands_off = true
+	var delta := 1.0 / 60.0
+	var worst := 0.0
+	for i in int(20.0 / delta):
+		held.step(delta, Vector2.ZERO, false)
+		off.step(delta, Vector2.DOWN, false)
+		worst = maxf(worst, absf(held.heading.angle_to(Vector2.LEFT)))
+	assert_gt(worst, 0.2, "the rough sea shoves the bow off the course")
+	assert_lt(absf(off.heading.angle_to(Vector2.LEFT)), 0.05, "hands off: it lies right again")
+
+
+func test_the_surf_is_faster_and_the_swell_stretch_ends_by_itself() -> void:
+	var calm := BoatModel.new()
+	var fast := BoatModel.new()
+	fast.boost = MeerScene.SURF_BOOST
+	for i in 600:
+		calm.step(1.0 / 60.0, Vector2.LEFT, true)
+		fast.step(1.0 / 60.0, Vector2.LEFT, true)
+	assert_gt(fast.progress, calm.progress)
+	WorldState.start_quest("main_sea_way")
+	var scene: MeerScene = MEER.instantiate()
+	add_child_autofree(scene)
+	scene.skip_questions = true
+	await wait_physics_frames(2)
+	var delta := 1.0 / 60.0
+	for i in int(600.0 / delta):
+		scene.advance(delta, Vector2.ZERO, false)
+		if i % 30 == 0:
+			await wait_physics_frames(1)
+		if WorldState.has_flag("beat.sea_section_3"):
+			break
+	assert_true(WorldState.has_flag("beat.sea_section_3"), "the third stretch ends by itself")
+	assert_eq(WorldState.quest_stage("main_sea_way"), "swell")

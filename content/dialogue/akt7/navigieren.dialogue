@@ -83,3 +83,39 @@ Der Nebel ist jetzt überall gleich. Wohin das Boot zeigt, ist nur noch eine Beh
 	Du sagst nichts. Das Boot treibt ruhig weiter. [ID:nav_fog_11] [#draft]
 	=> END
 
+# --- Die See wird stärker (M6) ------------------------------------------------------------------------------------------------------
+# Der Nebel hebt sich, die See wird höher, als Steuern helfen kann (wie am Pult des Wächters hilft weniger Kontrolle). swell_in liest die Szene über dem Bild, swell_choice ist die eine Frage der Strecke. Vertrauen öffnet "Die Hände vom Ruder nehmen." (das Boot richtet sich selbst aus), Mut "Durch die Brandung." (kürzer, nie nötig), Grenzen das Nein zur Abkürzung (mit Mira schlägt sie sie vor, ohne sie ist es ein Zeichen am Wasser). Ohne jede dieser Antworten läuft die Fahrt durch; kein Abschnitt zählt Facetten.
+
+~ swell_in
+Der Nebel hebt sich nicht, er geht, ein Stück nach dem anderen, und lässt eine See zurück, die höher ist als vorher. [ID:nav_swell_1] [#draft]
+Das Boot steigt und fällt, und der Bug will nicht dorthin, wohin man ihn schiebt. [ID:nav_swell_2] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Da vorn ist eine Rinne, ein Drittel so weit. Ich sage nur, dass sie da ist. [ID:nav_swell_3] [#draft]
+else
+	An einem Pfahl im Wasser hängt ein Brett mit einem Pfeil nach links. Darauf steht in Teer das Wort kürzer. [ID:nav_swell_4] [#draft]
+=> END
+
+~ swell_choice
+Je fester die Hand am Ruder liegt, desto mehr gibt die See zurück. [ID:nav_swell_5] [#draft]
+- Weiter steuern. [ID:nav_swell_r1] [#draft]
+	Du hältst den Bug, so gut es geht. Es geht, nicht gut und nicht schlecht. [ID:nav_swell_6] [#draft]
+	=> END
+- Die Hände vom Ruder nehmen. [if WorldState.has_facet("trust") /] [ID:nav_swell_r2] [#draft]
+	do WorldState.set_flag("sea.swell_hands_off")
+	Du nimmst die Hände vom Ruder. Das Boot dreht sich ein Stück, zögert und liegt dann wieder richtig, als hätte es nur gewartet, gefragt zu werden. [ID:nav_swell_7] [#draft]
+	=> END
+- Durch die Brandung fahren. [if WorldState.has_facet("courage") /] [ID:nav_swell_r3] [#draft]
+	do WorldState.set_flag("sea.swell_surf")
+	Du legst den Bug auf die weiße Linie. Die Gischt kommt über das Dollbord, und das Boot fährt schneller, als es gedacht hat. [ID:nav_swell_8] [#draft]
+	=> END
+- Die Abkürzung ablehnen. [if WorldState.has_facet("boundaries") /] [ID:nav_swell_r4] [#draft]
+	do WorldState.set_flag("sea.swell_declined")
+	if WorldState.has_flag("sea.mira_aboard")
+		Mira: Gut. Ich habe sie nur gesagt. [ID:nav_swell_9] [#draft]
+	else
+		Das Brett mit dem Pfeil bleibt hinter dir zurück, ohne beleidigt zu sein. [ID:nav_swell_10] [#draft]
+	=> END
+- … [ID:nav_swell_r5] [#draft]
+	Du sagst nichts. Die See hebt das Boot an und setzt es wieder ab. [ID:nav_swell_11] [#draft]
+	=> END
+

@@ -37,6 +37,7 @@ const WRITE_ONLY_FLAGS := {
 	"sea.fog_onward": "M5 (Akt VII): the answer in the fog; M6 to M8 may read it",
 	"sea.fog_lookout": "M5 (Akt VII): Mira kept the lookout in the fog; M6 to M8 may read it",
 	"sea.fog_rest": "M5 (Akt VII): a rest on the water (care); M6 to M8 may read it",
+	"sea.swell_declined": "M6 (Akt VII): the no to the shortcut (boundaries); M7, M8 may read it",
 	"sea.cast_off": "M4 (Akt VII): a request the coast scene takes on flag_changed and clears",
 	"sea.mira_ashore": "M2 (Akt VII): Mira stays ashore (strained); M3 to M8 read it",
 	"house.mira_knocked": "marker that tests and autopilot scripts wait for; no reader in the game",

@@ -5716,6 +5716,21 @@
    "flag": "sea.fog_rest",
    "axis": "Weg",
    "meaning": "Die Spielerin rastet auf dem Wasser und trinkt etwas (Akt VII, M5, Antwort nur mit `care`). Kein Zähler, keine Folge in der Fahrt. M6 bis M8 dürfen es lesen."
+  },
+  {
+   "flag": "sea.swell_hands_off",
+   "axis": "Weg",
+   "meaning": "Die Hände vom Ruder nehmen (Akt VII, M6, Antwort nur mit `trust`): das Boot richtet sich selbst aus und fährt mit der Dünung weiter. Die Szene `meer` liest es; ein Wort „loslassen“ steht nirgends."
+  },
+  {
+   "flag": "sea.swell_surf",
+   "axis": "Weg",
+   "meaning": "Durch die Brandung fahren (Akt VII, M6, Antwort nur mit `courage`): kürzer und schneller, nie nötig. Die Szene `meer` liest es."
+  },
+  {
+   "flag": "sea.swell_declined",
+   "axis": "Weg",
+   "meaning": "Das Nein zur Abkürzung (Akt VII, M6, Antwort nur mit `boundaries`): mit Mira schlägt sie die Rinne vor und nimmt das Nein ohne Aufhebens, ohne sie ist es ein Brett am Pfahl. M7 und M8 dürfen es lesen."
   }
  ]
 }
