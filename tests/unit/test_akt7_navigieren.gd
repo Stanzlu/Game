@@ -22,7 +22,7 @@ func after_each() -> void:
 	SceneTravel.stay = false
 	WorldState.new_game()
 	ScreenFade.fade_in(0.0)
-	Settings.set_value("access.timing", 0)
+	Settings.set_value("access.timing", 0, false)
 
 
 func _source() -> String:

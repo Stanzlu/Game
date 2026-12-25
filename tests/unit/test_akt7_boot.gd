@@ -17,8 +17,8 @@ func before_each() -> void:
 func after_each() -> void:
 	SceneTravel.stay = false
 	WorldState.new_game()
-	Settings.set_value("access.timing", 0)
-	Settings.set_value("access.encounter_speed", 1)
+	Settings.set_value("access.timing", 0, false)
+	Settings.set_value("access.encounter_speed", 0, false)
 
 
 func _run(model: BoatModel, seconds: float, steer: Vector2, sail: bool) -> void:
@@ -78,7 +78,7 @@ func test_a_wave_costs_way_never_the_boat_and_the_count_never_goes_down() -> voi
 
 
 func test_more_time_and_a_calmer_pace_calm_the_swell() -> void:
-	Settings.set_value("access.timing", 0)
+	Settings.set_value("access.timing", 0, false)
 	var normal := BoatModel.stretch()
 	Settings.set_value("access.timing", 2)
 	assert_gt(BoatModel.stretch(), normal, "more time stretches the swell")
