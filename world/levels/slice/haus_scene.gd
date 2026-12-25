@@ -198,6 +198,9 @@ func _ready() -> void:
 		ReturnHomecoming.attach(self)
 	if sea_home:
 		SeaHomecoming.attach(self)
+	elif Credits.due():
+		# a game closed between the end of the act and the end of the credits plays them now
+		Credits.attach(self)
 	PlanHour.attach(self)
 	if morning_after:
 		ReturnBeat.attach_morning(self, "morning_house")

@@ -5,7 +5,7 @@ extends Node
 ## after the voyage, a few lines of things (`home_things`: every figure by its flag, as a thing or a
 ## guest, never a rating, never a list: a game in which none of it is true has a quiet room), and
 ## the act ends quietly in one block without a wait: stage "done", the mark of the chapter and the
-## beat. No black and no title here (the credits, M9, follow the beat).
+## beat. No black and no title here: the credits (`Credits`, M9) follow the beat.
 ##
 ## A phase of the physics step like the homecomings of Acts III to VI. A game closed meanwhile has
 ## saved nothing of it (the cutscene blocks saving): the stage is still "home" and it plays again.
@@ -93,3 +93,4 @@ func _finish() -> void:
 	Chapter.mark("act7")
 	Beat.mark(BEAT)
 	_cut.end()
+	Credits.attach(_scene)
