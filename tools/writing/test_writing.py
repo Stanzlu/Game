@@ -464,11 +464,13 @@ class ActCalibrationTests(unittest.TestCase):
         for act in calibrate.BASELINES:
             floor = calibrate.act_baseline(act)
             self.assertGreater(floor["way"], 60)
-            self.assertGreater(floor["data"]["clicks"], 50)
+            # Act VII has the fewest clicks: the voyage runs by itself (M3 to M7) and the questions are four
+            self.assertGreater(floor["data"]["clicks"], 40 if act == "akt7" else 50)
             minutes, lines = calibrate.act_estimate(act, 1)
             self.assertTrue(8.0 < minutes < 45.0, "%s: %.1f" % (act, minutes))
             # Act VI has the fewest lines of the acts on purpose (Bible 45: light, quiet, a joke)
-            self.assertGreater(lines, 200 if act == "akt6" else 250)
+            # Act VII is shorter still: the voyage is play, not text (plan 10.1)
+            self.assertGreater(lines, 150 if act == "akt7" else 200 if act == "akt6" else 250)
 
 
 class ReadableTests(unittest.TestCase):
