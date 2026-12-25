@@ -406,6 +406,21 @@ def sea_boat(ms, tilt):
     return c
 
 
+def seed_bed(ms):
+    """The bed in the valley after the seed was planted (M8, `ks_seed_bed`, 12 x 14, anchor (6, 12) like the sprout): a low smooth heap of
+    dark earth with a small hollow in the middle and one pale crumb in it. Nothing grows yet and nobody knows what will."""
+    rng = np.random.default_rng(3101)
+    st = pa.STYLES["tal"]
+    c = ms.Canvas(12, 14)
+    heap = c.ellipse(6.0, 11.4, 4.9, 2.0) & (c.yy >= 10)
+    c.paint(heap, st["mud"], 0.34 + 0.2 * (c.xx < 6) + 0.1 * (pa.value_noise(14, 12, 2, rng) - 0.5), contrast=2.0, dither=False)
+    c.paint(heap & (c.yy >= 12), st["mud"], 0.1, dither=False)
+    c.fill(c.rect(5, 10, 8, 11) & heap, st["mud"][1])
+    c.fill(c.rect(6, 10, 7, 11), st["sand"][3] if "sand" in st else st["mud"][3])
+    c.outline(st["outline"])
+    return c
+
+
 # --------------------------------------------------------------------------- catalog
 def build(ms):
     """Registers the sprites of Act VII in the catalog (no light anywhere). The cart ruts stand on cells of the road's older
@@ -414,6 +429,7 @@ def build(ms):
     ms.save("tal", "ks_marram", [marram(ms, 3001), marram(ms, 3002), marram(ms, 3003)], (8, 20), sway=0.9)
     ms.save("tal", "ks_driftwood", [driftwood(ms, 3011, 34), driftwood(ms, 3012, 26)], (17, 5), flat=True)
     ms.save("tal", "ks_shells", [shells(ms, 3021), shells(ms, 3022), shells(ms, 3023)], (6, 4), flat=True)
+    ms.save("tal", "ks_seed_bed", seed_bed(ms), (6, 12))
     ms.save("tal", "ks_weed", [weed(ms, 3031), weed(ms, 3032)], (20, 3), flat=True)
     ms.save("tal", "ks_crate", crate(ms), (10, 14), shape={"circle": 6, "offset": [0, -3]}, shadow=[9, 3])
     ms.save("tal", "ks_pier_post", pier_post(ms), (4, 26), shape={"circle": 3, "offset": [0, -2]}, shadow=[5, 2])

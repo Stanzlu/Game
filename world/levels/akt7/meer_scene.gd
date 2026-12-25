@@ -194,8 +194,10 @@ func _end_section() -> void:
 		return
 	_done = true
 	Beat.mark("sea_section_4")
+	if WorldState.quest_stage(QUEST) == "open":
+		WorldState.advance_quest(QUEST, "home")
 	section_done.emit()
-	_return_to_coast()
+	SceneTravel.go(self, "haus")
 
 
 ## The fog grows with the way and the one question is asked when it is thick; nothing on the
@@ -293,8 +295,3 @@ func _enqueue(cue: String) -> void:
 	while line != null:
 		_queue.append(line)
 		line = await DialogueManager.get_next_dialogue_line(resource, line.next_id)
-
-
-## Until the open sea (M6, M7) takes the voyage on, the stretches end at the coast they began at.
-func _return_to_coast() -> void:
-	SceneTravel.go(self, "kueste", "land")

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bg2dcfsq0muqw"
+path="res://.godot/imported/heimkehr.dialogue-8dda0ae98bb02dd419d136e25a10c9db.tres"
+
+[deps]
+
+source_file="res://content/dialogue/akt7/heimkehr.dialogue"
+dest_files=["res://.godot/imported/heimkehr.dialogue-8dda0ae98bb02dd419d136e25a10c9db.tres"]
+
+[params]
+
+defaults=true

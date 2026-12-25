@@ -1,0 +1,18 @@
+[
+  {"relative": true},
+  {"log": "Act VII, M8: from the frozen end of Act VI the morning after, then (the voyage is M3 to M7, akt7_meer) the way home: the house after the voyage, the lines of things, and the quiet end of the act", "t": 0.0},
+  {"wait_for": {"scene": "haus"}, "timeout": 30, "log": "the end of Act VI: the house", "t": 0.1},
+  {"wait_for": {"beat": "act7_morning"}, "timeout": 90, "log": "Weiter begins the day after", "t": 0.1},
+  {"wait_for": {"quest": "main_sea_way", "stage": "coast"}, "timeout": 10, "t": 0.1},
+  {"wait_for": {"idle": true}, "timeout": 30, "t": 0.5},
+  {"flag": "house.workbench", "log": "the drover sits at his bench (Act III): here the flag is simply set, so there is something to see", "t": 0.1},
+  {"quest": "main_sea_way", "stage": "home", "log": "the voyage is M3 to M7 (akt7_meer): here the walk simply stands at home", "t": 0.1},
+  {"enter": "tal", "t": 0.5},
+  {"wait_for": {"scene": "tal"}, "timeout": 30, "t": 0.1},
+  {"enter": "haus", "log": "home: the door of the house", "t": 0.5},
+  {"wait_for": {"scene": "haus"}, "timeout": 30, "t": 0.1},
+  {"wait_for": {"beat": "act7_home"}, "timeout": 120, "log": "the lines of things, then the act ends quietly: the mark of the chapter, no black, no title", "t": 0.1},
+  {"wait_for": {"quest": "main_sea_way", "stage": "done"}, "timeout": 10, "t": 0.1},
+  {"wait_for": {"idle": true}, "timeout": 30, "t": 1.0},
+  {"log": "segment finished", "quit": true, "t": 0.5}
+]

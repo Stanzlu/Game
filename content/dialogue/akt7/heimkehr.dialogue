@@ -1,0 +1,78 @@
+# Die Rückkehr und die letzte Szene, Akt VII, Segment M8 (docs/akt7/REGIONSBRIEFE.md, Voreinstellungen O9, O10, O11; Bible §64, §65). Das Haus, wie es nach der Fahrt ist: jede Figur nach ihrem Flag als Ding oder Gast, nie eine Wertung, nie eine Liste, nie ein Satz darüber, was es heißt. home_things liest nur Flags und Gegenstände; ein Spiel, in dem nichts davon stimmt, hat eine ruhige Szene (die erste und die letzten Zeilen stimmen immer).
+# Mira nach dem Stand: close sitzt am Tisch (die Karte), familiar ist unterwegs (Muscheln auf dem Sims), strained kommt später (die Tür ist angelehnt, eine Muschel). Der Ort hängt am Stand, nicht daran, ob sie mitfuhr. Das Summen des Hauses steht in keiner Szene. Die Werte zeigen sich als Dinge im Haus. Das Beet im Tal (garden_bed_sea): wer den Samen behalten hat, kann ihn pflanzen; niemand weiß, was daraus wird. Erzählzeilen ohne Doppelpunkt, Humor in den Dingen.
+
+~ home_in
+Der Boden schwankt noch ein wenig, obwohl er es nicht müsste. Das Haus steht still und lässt ihn. [ID:hk7_in_1] [#draft]
+Es ist, wie du es verlassen hast, nur etwas unordentlicher, und die Unordnung gehört niemandem. [ID:hk7_in_2] [#draft]
+=> END
+
+~ home_things
+if WorldState.has_flag("house.mira_close")
+	Mira sitzt am Tisch und hat die Füße auf einem Stuhl, der ihr nicht gehört. Sie sieht auf, als wäre sie nie weg gewesen. [ID:hk7_t_mira_c] [#draft]
+elif WorldState.has_flag("house.mira_familiar")
+	Auf dem Sims liegen Muscheln, ordentlich nebeneinander. Daneben ein Zettel, auf dem Salz steht und sonst nichts. Mira war da und ist wieder unterwegs. [ID:hk7_t_mira_f] [#draft]
+elif WorldState.has_flag("house.mira_strained")
+	Die Tür ist angelehnt, nicht offen und nicht zu. Auf dem Sims liegt eine einzelne Muschel. Sie kommt später. [ID:hk7_t_mira_s] [#draft]
+if WorldState.has_flag("house.workbench")
+	Auf der Werkbank liegt etwas, das repariert wurde, bevor es kaputt war. Der Antreiber sitzt daneben und sieht zufrieden aus, soweit er das kann. [ID:hk7_t_work] [#draft]
+if WorldState.has_flag("city.orin_met")
+	Vor dem Fenster sitzt eine Ente, und weiter hinten im Garten bemüht sich jemand sehr, sie nicht zu bemerken. [ID:hk7_t_orin] [#draft]
+if WorldState.has_flag("list.take_bread")
+	Auf dem Tisch stehen mehr Schalen, als jemand essen kann, und zwei davon sind noch warm. [ID:hk7_t_bowls] [#draft]
+if WorldState.has_flag("house.guest_waechter")
+	Der Wächter steht vor dem Herd und prüft ihn nicht zum vierten Mal. Man sieht, was ihn das kostet. [ID:hk7_t_guard] [#draft]
+if WorldState.has_flag("house.cat_fed")
+	Die Katze schläft dort, wo niemand schlafen sollte, und hat sich dafür den besten Platz ausgesucht. [ID:hk7_t_cat] [#draft]
+if WorldState.has_flag("value.freedom")
+	Die Tür steht offen, und niemand findet das bemerkenswert. [ID:hk7_t_free] [#draft]
+if WorldState.has_flag("value.closeness")
+	Am Tisch ist ein Stuhl mehr, als nötig wäre. [ID:hk7_t_close] [#draft]
+if WorldState.has_flag("value.calm")
+	Auf dem Fensterbrett brennt eine Kerze, obwohl es hell ist. Niemand weiß, wer sie angezündet hat. [ID:hk7_t_calm] [#draft]
+if WorldState.has_flag("sea.gave_stone")
+	Auf dem Regal ist ein Platz frei, an dem ein Stein hätte liegen können. Er sieht nicht traurig aus. [ID:hk7_t_stone_g] [#draft]
+elif WorldState.has_item("item_stone")
+	Der Stein liegt auf dem Regal, als hätte er nie woanders gelegen. [ID:hk7_t_stone_k] [#draft]
+if WorldState.has_flag("sea.gave_soup")
+	Am Herd steht kein Napf, nur der Rand eines Dufts. [ID:hk7_t_soup_g] [#draft]
+elif WorldState.has_item("item_soup")
+	Am Herd steht der Napf mit der Suppe und dampft, ohne dass jemand nachsieht. [ID:hk7_t_soup_k] [#draft]
+=> END
+
+~ home_close
+Draußen ist es still. Drinnen ist es voller, als es sein müsste, und niemand hat gefragt, ob das in Ordnung ist. [ID:hk7_close_1] [#draft]
+Der Tag macht weiter, wie Tage es tun. [ID:hk7_close_2] [#draft]
+=> END
+
+# --- Mira am Tisch (nur mit close) --------------------------------------------------------------------------------------------------
+
+~ mira_home
+Mira: Der Tisch hat Zeit gehabt, auf dich zu warten. Ich auch. Das ist alles, was ich dazu sage. [ID:hk7_mira_1] [#draft]
+Mira: Salz habe ich mitgebracht. Das Meer hat zu viel. [ID:hk7_mira_2] [#draft]
+=> END
+
+# --- Das Beet im Tal (der Samen) ----------------------------------------------------------------------------------------------------
+
+~ garden_bed_sea
+if WorldState.has_flag("house.garden_planted")
+	Im Beet ist die Erde glatt gestrichen, mit einer kleinen Mulde in der Mitte. Niemand weiß, was daraus wird. [ID:hk7_bed_1] [#draft]
+	Der Bach läuft vorbei und tut, als ginge ihn das nichts an. [ID:hk7_bed_2] [#draft]
+	=> END
+if WorldState.has_item("item_seed")
+	Das Beet ist frei, bis auf einen einzelnen Trieb am Rand, der zusieht. Die Erde ist weich. [ID:hk7_bed_3] [#draft]
+	- Pflanzen. [ID:hk7_bed_r1] [#draft]
+		do WorldState.remove_item("item_seed")
+		do WorldState.set_flag("house.garden_planted")
+		Du drückst den Samen mit dem Daumen in die Erde und streichst sie darüber glatt. Mehr gibt es dazu nicht zu tun. [ID:hk7_bed_4] [#draft]
+		=> END
+	- Noch nicht. [ID:hk7_bed_r2] [#draft]
+		Der Samen bleibt in der Tasche, und das Beet wartet, ohne zu drängen. [ID:hk7_bed_5] [#draft]
+		=> END
+	- … [ID:hk7_bed_r3] [#draft]
+		Die Hand bleibt über der Erde, eine Weile, und geht dann zurück in die Tasche. [ID:hk7_bed_6] [#draft]
+		=> END
+if WorldState.has_flag("sea.gave_seed")
+	Im Beet steht der Trieb, klein und hellgrün, und braucht von dir nichts. [ID:hk7_bed_7] [#draft]
+else
+	Im Beet steht ein einzelner Trieb, klein und hellgrün. [ID:hk7_bed_8] [#draft]
+=> END

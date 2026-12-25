@@ -2737,6 +2737,15 @@
    "res://assets/generated/props/tal/ks_sea_boat_2.png"
   ]
  },
+ "tal/ks_seed_bed": {
+  "anchor": [
+   6,
+   12
+  ],
+  "textures": [
+   "res://assets/generated/props/tal/ks_seed_bed.png"
+  ]
+ },
  "tal/ks_shells": {
   "anchor": [
    6,

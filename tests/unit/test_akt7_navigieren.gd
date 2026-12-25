@@ -297,5 +297,5 @@ func test_the_open_stretch_runs_after_the_swell_and_ends_by_itself() -> void:
 		if WorldState.has_flag("beat.sea_section_4"):
 			break
 	assert_true(WorldState.has_flag("beat.sea_section_4"))
-	assert_eq(WorldState.quest_stage("main_sea_way"), "open")
+	assert_true(WorldState.quest_stage("main_sea_way") in ["open", "home"])
 	assert_true(WorldState.has_item("item_seed"), "nothing is taken without an answer")
