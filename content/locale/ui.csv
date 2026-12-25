@@ -339,3 +339,14 @@ BIND_PAD_WALK,Gehen mit dem Controller: %s
 RETURN_GAP_ASK,"Durch das Licht gehen?"
 RETURN_GAP_YES,Hindurchgehen
 RETURN_GAP_NO,Hierbleiben
+MELODY_TITLE,Was spielt die Spieluhr?
+MELODY_CHILD_HUM,Das Summen aus dem Garten
+MELODY_HOUSE_HUM,Das Lied im Haus
+MELODY_HERMIT_FLUTE,Die Flöte in der Hütte
+MELODY_LIO_STREET,Lios Laute auf der Straße
+MELODY_LIO_CONCERT,Lios Lied vom Konzert
+MELODY_TESS_WHISTLE,Tess beim Messen
+MELODY_MACHINE_COUNT,Der Takt der Hebel
+MELODY_ELYSIA_HOME,Elysias Lied im Haus
+MELODY_MIRA_WHISTLE,Miras Pfeifen
+MELODY_SEA_SONG,Das Lied im Wasser

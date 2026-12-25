@@ -54,6 +54,7 @@ C = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 β = {"ground": "W", "prop": "res://world/props/curiosity_slot.tscn", "params": {"sprite": "haus/slot_shelf", "slot": "shelf_4", "radius": 22, "hang": 14, "if": "house.shelves"}}
 γ = {"ground": "W", "prop": "res://world/props/curiosity_slot.tscn", "params": {"sprite": "haus/slot_peg", "slot": "wall_1", "radius": 22, "hang": -12, "if": "house.shelves"}}
 δ = {"ground": "W", "prop": "res://world/props/curiosity_slot.tscn", "params": {"sprite": "haus/slot_peg", "slot": "wall_2", "radius": 22, "hang": -12, "if": "house.shelves"}}
+ν = {"ground": "W", "prop": "res://world/props/melody_box.tscn", "params": {"sprite": "haus/music_box", "radius": 22, "if": "house.shelves"}}
 L = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "haus/loaf", "lift": 27, "if": "house.bread"}}
 G = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "haus/guest_chair", "if": "house.guest_tess"}}
 ; Akt V, G9 (Heimkehr): wer den Wächter am Pult losgelassen hat (trust), dem klopft er an und prüft den Kamin nicht ganz; danach steht er vor dem Herd (Ψ, östlich vom Platz Miras, einen Schritt vor dem Kamin, sieht nach Norden; house.guest_waechter setzt die Szene mit dem Stehen)
@@ -72,7 +73,7 @@ G = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 ############SWWWWWWWWWWWWWWW############
 ############WWWWWWWWWWWWWWWW############
 ############WWWWWWWWWWWWWWWW############
-############WαβWWWWRWYcwWhγδ############
+############WαβWνWWRWYcwWhγδ############
 ############W___K_______ς__W############
 ############W__MΦΨak__p____W############
 ############W____rz______b_W############

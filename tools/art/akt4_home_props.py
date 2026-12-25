@@ -121,12 +121,36 @@ def loaf(ms):
     return c
 
 
+def music_box(ms):
+    """A little music box on a bracket board (Act VII, Nachspiel: the melodies at home, Bible section 31): a pine board
+    like slot_shelf with a small chest on it, a lid a little lighter, a brass crank on the right side. Flat on the wall.
+    20 x 14, anchor (10, 14): bottom centre."""
+    rng = np.random.default_rng(777)
+    st = pa.STYLES["tal"]
+    c = ms.Canvas(20, 14)
+    grain = pa.value_noise(14, 20, (1, 6), rng)
+    for bx in (3, 15):
+        c.paint(c.rect(bx, 11, bx + 2, 13), PINE, np.where(c.xx == bx, 0.62, 0.34), dither=False)
+    c.paint(c.rect(1, 7, 19, 8), PINE, 1.0, dither=False)
+    c.paint(c.rect(1, 8, 19, 11), PINE, np.where(c.yy < 9, 0.86, np.where(c.yy < 10, 0.7, 0.46)) + 0.1 * (grain - 0.5),
+            dither=False)
+    # the chest: front face and a lighter lid, a keyhole and a brass crank on the right
+    c.paint(c.rect(4, 2, 15, 6), LEATHER, np.where(c.yy < 4, 0.95, 0.62), dither=False)
+    c.paint(c.rect(3, 1, 16, 2), LEATHER, 1.0, dither=False)
+    c.fill(c.rect(9, 4, 10, 5), akt3_props.NAIL)
+    c.fill(c.rect(16, 3, 18, 3), akt3_props.NAIL)
+    c.fill(c.rect(18, 3, 18, 5), akt3_props.NAIL)
+    c.outline(st["outline"])
+    return c
+
+
 def build(ms):
     """Registers the three sprites. The shelf and the peg lie flat on the wall (like plan_board); the loaf sorts with the
     furniture; none of them has a shape or a shadow."""
     ms.save("haus", "slot_shelf", slot_shelf(ms), (10, 8), flat=True)
     ms.save("haus", "slot_peg", slot_peg(ms), (4, 0), flat=True)
     ms.save("haus", "loaf", loaf(ms), (14, 10))
+    ms.save("haus", "music_box", music_box(ms), (10, 14), flat=True)
 
 
 def room(ms, shelves=((14, 8), (16, 8)), pegs=((22, 7), (24, 7)), loaf_cell=LOAF_CELL, lift=LOAF_LIFT):
