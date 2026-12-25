@@ -21,11 +21,16 @@ next = PackedStringArray("fog")
 [sub_resource type="Resource" id="Resource_fog"]
 script = ExtResource("2_stage")
 id = "fog"
+next = PackedStringArray("swell")
+
+[sub_resource type="Resource" id="Resource_swell"]
+script = ExtResource("2_stage")
+id = "swell"
 outcome = "done"
 
 [resource]
 script = ExtResource("1_quest")
 id = "main_sea_way"
 kind = 0
-stages = Array[ExtResource("2_stage")]([SubResource("Resource_coast"), SubResource("Resource_mira"), SubResource("Resource_boat"), SubResource("Resource_fog")])
+stages = Array[ExtResource("2_stage")]([SubResource("Resource_coast"), SubResource("Resource_mira"), SubResource("Resource_boat"), SubResource("Resource_fog"), SubResource("Resource_swell")])
 draft = false
