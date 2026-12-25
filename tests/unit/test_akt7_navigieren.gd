@@ -43,7 +43,7 @@ func test_the_file_is_a_draft_with_unique_ids_inside_the_budget() -> void:
 	assert_eq(unique.size(), ids.size(), "no ID twice")
 	assert_eq(_source().count("[#draft]"), ids.size())
 	assert_false(_source().contains("[#ph]"))
-	assert_lte(ids.size(), 64, "the segment plans about forty lines")
+	assert_lte(ids.size(), 90, "the segment plans about forty lines")
 	assert_gte(ids.size(), 20)
 
 
@@ -251,4 +251,51 @@ func test_the_surf_is_faster_and_the_swell_stretch_ends_by_itself() -> void:
 		if WorldState.has_flag("beat.sea_section_3"):
 			break
 	assert_true(WorldState.has_flag("beat.sea_section_3"), "the third stretch ends by itself")
-	assert_eq(WorldState.quest_stage("main_sea_way"), "swell")
+	assert_true(WorldState.quest_stage("main_sea_way") in ["swell", "open"])
+
+
+# --- M7: the open sea -------------------------------------------------------------------------
+
+
+func test_each_thing_has_two_equal_answers_and_the_silence_keeps_it() -> void:
+	for pair: Array in [
+		["give_stone", "item_stone", "sea.gave_stone"],
+		["give_soup", "item_soup", "sea.gave_soup"],
+		["give_seed", "item_seed", "sea.gave_seed"]
+	]:
+		var cue: String = pair[0]
+		var item: String = pair[1]
+		var flag: String = pair[2]
+		WorldState.new_game()
+		var answers := await DialogueWalk.answers(FILE, cue)
+		assert_eq(answers.size(), 3, cue)
+		assert_eq(answers[2], "…")
+		WorldState.add_item(item, 1, false)
+		await DialogueWalk.play(FILE, cue, ["Dem Wasser"])
+		assert_false(WorldState.has_item(item), "given: gone (%s)" % cue)
+		assert_true(WorldState.has_flag(flag))
+		for keep: String in ["Behalten", "…"]:
+			WorldState.new_game()
+			WorldState.add_item(item, 1, false)
+			await DialogueWalk.play(FILE, cue, [keep])
+			assert_true(WorldState.has_item(item), "kept with %s (%s)" % [keep, cue])
+			assert_false(WorldState.has_flag(flag))
+
+
+func test_the_open_stretch_runs_after_the_swell_and_ends_by_itself() -> void:
+	WorldState.start_quest("main_sea_way")
+	WorldState.add_item("item_seed", 1, false)
+	var scene: MeerScene = MEER.instantiate()
+	add_child_autofree(scene)
+	scene.skip_questions = true
+	await wait_physics_frames(2)
+	var delta := 1.0 / 60.0
+	for i in int(900.0 / delta):
+		scene.advance(delta, Vector2.ZERO, false)
+		if i % 30 == 0:
+			await wait_physics_frames(1)
+		if WorldState.has_flag("beat.sea_section_4"):
+			break
+	assert_true(WorldState.has_flag("beat.sea_section_4"))
+	assert_eq(WorldState.quest_stage("main_sea_way"), "open")
+	assert_true(WorldState.has_item("item_seed"), "nothing is taken without an answer")

@@ -119,3 +119,55 @@ Je fester die Hand am Ruder liegt, desto mehr gibt die See zurück. [ID:nav_swel
 	Du sagst nichts. Die See hebt das Boot an und setzt es wieder ab. [ID:nav_swell_11] [#draft]
 	=> END
 
+# --- Die offene See (M7) ------------------------------------------------------------------------------------------------------------
+# Ruhiges Wasser, kein Ufer. open_in liest die Szene über dem Bild (Elysia wird einmal erwähnt, nie besucht). Danach drei ruhige Momente in fester Reihenfolge, Stein, Suppe, Samen zuletzt: wer das Ding im Rucksack hat, hört eine Zeile über das Ding (nie über seine Bedeutung) und hat zwei gleichwertige Antworten, dem Wasser geben oder behalten, das Schweigen behält. Kein Lob, keine Strafe, keine Rangfolge. Was gegeben wird, ist weg (sea.gave_*), was bleibt, kommt mit nach Hause. Gemeint sind item_stone, item_soup, item_seed.
+
+~ open_in
+Das Wasser wird ruhig, ohne dass jemand es beschlossen hätte. Kein Ufer, nirgends, und das Boot trägt trotzdem. [ID:nav_open_1] [#draft]
+Weit hinter dem Wasser liegt ein Ort, der einmal einen Ausgang gebraucht hat. Er kennt jetzt einen. [ID:nav_open_2] [#draft]
+if WorldState.has_flag("sea.mira_aboard")
+	Mira: Still hier. Ich hätte gedacht, es wäre lauter. [ID:nav_open_3] [#draft]
+=> END
+
+~ give_stone
+Der Stein liegt in deiner Tasche, grau und glatt und etwas schwerer, als er sein müsste. [ID:nav_stone_1] [#draft]
+- Dem Wasser geben. [ID:nav_stone_r1] [#draft]
+	do WorldState.remove_item("item_stone")
+	do WorldState.set_flag("sea.gave_stone")
+	Er geht ohne Geräusch unter. Das Wasser schließt sich darüber und tut, als wäre nichts gewesen. [ID:nav_stone_2] [#draft]
+	=> END
+- Behalten. [ID:nav_stone_r2] [#draft]
+	Du schließt die Hand um ihn. Er wird warm. [ID:nav_stone_3] [#draft]
+	=> END
+- … [ID:nav_stone_r3] [#draft]
+	Die Hand bleibt, wo sie ist, und der Stein auch. [ID:nav_stone_4] [#draft]
+	=> END
+
+~ give_soup
+Der Napf mit der Suppe steht neben dir und dampft, obwohl es lange her ist, dass jemand sie gekocht hat. [ID:nav_soup_1] [#draft]
+- Dem Wasser geben. [ID:nav_soup_r1] [#draft]
+	do WorldState.remove_item("item_soup")
+	do WorldState.set_flag("sea.gave_soup")
+	Sie sinkt nicht, sie löst sich auf, ein Hauch Dampf über dem Wasser, dann ist das Meer ein wenig würziger. [ID:nav_soup_2] [#draft]
+	=> END
+- Behalten. [ID:nav_soup_r2] [#draft]
+	Der Napf bleibt warm in deinem Schoß. [ID:nav_soup_3] [#draft]
+	=> END
+- … [ID:nav_soup_r3] [#draft]
+	Der Napf bleibt, wo er ist, und dampft weiter. [ID:nav_soup_4] [#draft]
+	=> END
+
+~ give_seed
+Der Samen ist klein genug, um zwischen zwei Fingern zu verschwinden. Niemand hat dir gesagt, was er wird. [ID:nav_seed_1] [#draft]
+- Dem Wasser geben. [ID:nav_seed_r1] [#draft]
+	do WorldState.remove_item("item_seed")
+	do WorldState.set_flag("sea.gave_seed")
+	Er treibt einen Moment obenauf, dann nimmt ihn eine kleine Welle mit. Wohin, sagt das Wasser nicht. [ID:nav_seed_2] [#draft]
+	=> END
+- Behalten. [ID:nav_seed_r2] [#draft]
+	Du steckst ihn zurück, tiefer in die Tasche als vorher. [ID:nav_seed_3] [#draft]
+	=> END
+- … [ID:nav_seed_r3] [#draft]
+	Er bleibt in deiner Hand, bis die Hand müde wird, und dann in der Tasche. [ID:nav_seed_4] [#draft]
+	=> END
+
