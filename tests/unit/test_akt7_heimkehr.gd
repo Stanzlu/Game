@@ -13,6 +13,7 @@ var _polls := 0
 
 
 func before_each() -> void:
+	Credits.menu_scene = ""
 	SceneTravel.stay = true
 	WorldState.new_game()
 	WorldState.set_ui_mode(GameState.UiMode.REAL)
@@ -22,6 +23,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Credits.menu_scene = Credits.MAIN_MENU
 	Settings.set_value("text.auto_advance", false, false)
 	Settings.set_value("text.speed", 1, false)
 	SceneTravel.pending_spawn = ""
@@ -147,8 +149,7 @@ func test_the_homecoming_ends_the_act_quietly_and_mira_sits_at_the_table_when_cl
 	assert_eq(seen[seen.size() - 1], "home_close")
 	assert_eq(WorldState.quest_stage(QUEST), "done")
 	assert_true(Chapter.reached("act7"), "the mark of the chapter, quietly")
-	assert_false(ScreenFade.is_covered(), "no black here, the credits follow the beat")
-	assert_false(scene.player.is_locked())
+	assert_not_null(scene.get_node_or_null("Credits"), "the credits follow the beat")
 
 
 func test_whoever_is_not_close_finds_shells_and_no_one_at_the_table() -> void:

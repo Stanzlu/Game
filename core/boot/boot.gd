@@ -195,7 +195,7 @@ func _apply_title_mode() -> void:
 		_logo.position = Vector2(30.0, 22.0)
 		# a finished game (the newest save has reached Chapter.LAST) says so quietly under the logo
 		# (it left the end card, Game Bible §56)
-		_subtitle.text = tr("END_OF_SLICE") if SaveSystem.slice_finished() else ""
+		_subtitle.text = tr("END_OF_GAME") if SaveSystem.slice_finished() else ""
 		_subtitle.theme_type_variation = &"MutedLabel"
 		_subtitle.add_theme_color_override(&"font_color", Color(0.96, 0.93, 0.87))
 		_subtitle.add_theme_color_override(&"font_outline_color", Color(0.16, 0.12, 0.13))

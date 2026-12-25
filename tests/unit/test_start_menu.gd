@@ -116,8 +116,8 @@ func test_a_finished_game_says_so_under_the_real_logo() -> void:
 	await wait_physics_frames(2)
 	_write_autosave(true)
 	boot = await _boot()
-	assert_eq(boot._subtitle.text, tr("END_OF_SLICE"))
-	assert_string_contains(boot._subtitle.text, "Prototyp")
+	assert_eq(boot._subtitle.text, tr("END_OF_GAME"))
+	assert_string_contains(boot._subtitle.text, "mitgekommen")
 
 
 func test_the_menu_stays_clear_of_the_footer_in_large_text() -> void:
