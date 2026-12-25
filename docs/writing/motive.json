@@ -5746,6 +5746,31 @@
    "flag": "sea.gave_seed",
    "axis": "Gegenstände",
    "meaning": "Der Samen (`item_seed`) wurde dem Wasser gegeben (Akt VII, M7, `give_seed`, zuletzt; nie erklärt, was er ist). M8 liest es als Beet: mit Samen kann man ihn pflanzen, ohne hat das Beet den Trieb und nichts zu tun."
+  },
+  {
+   "flag": "house.garden_planted",
+   "axis": "Gegenstände",
+   "meaning": "Der Samen wurde im Beet im Tal gepflanzt (Akt VII, M8, `garden_bed_sea`, Antwort „Pflanzen.“, nur wer ihn behalten hat). Niemand weiß, was daraus wird; die Karte zeigt `tal/ks_seed_bed` statt des Triebs. Wer ihn dem Wasser gab, hat den Trieb und nichts zu tun."
+  },
+  {
+   "flag": "house.mira_close",
+   "axis": "Beziehung",
+   "meaning": "Mira in der letzten Szene (Akt VII, M8): close: Mira sitzt am Tisch. Die Szene `SeaHomecoming` setzt es vor dem Bau der Karte aus `relationships.mira.state`, nie aus der Fahrt; die Karte und `home_things` lesen es."
+  },
+  {
+   "flag": "house.mira_familiar",
+   "axis": "Beziehung",
+   "meaning": "Mira in der letzten Szene (Akt VII, M8): familiar: Muscheln und ein Zettel mit Salz auf dem Sims, sie ist unterwegs. Die Szene `SeaHomecoming` setzt es vor dem Bau der Karte aus `relationships.mira.state`, nie aus der Fahrt; die Karte und `home_things` lesen es."
+  },
+  {
+   "flag": "house.mira_strained",
+   "axis": "Beziehung",
+   "meaning": "Mira in der letzten Szene (Akt VII, M8): strained: die Tür ist angelehnt, eine Muschel auf dem Sims, sie kommt später. Die Szene `SeaHomecoming` setzt es vor dem Bau der Karte aus `relationships.mira.state`, nie aus der Fahrt; die Karte und `home_things` lesen es."
+  },
+  {
+   "flag": "house.mira_away",
+   "axis": "Beziehung",
+   "meaning": "Mira ist in der letzten Szene nicht am Tisch (`familiar` oder `strained`, Akt VII, M8): die Karte legt die Muscheln auf den Sims. Gesetzt von `SeaHomecoming.prepare`."
   }
  ]
 }
