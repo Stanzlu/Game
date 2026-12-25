@@ -72,7 +72,7 @@ v = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sh
 L = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_lio_look.tres", "dialogue": "res://content/dialogue/akt4/stadt.dialogue", "cue": "lio_street", "face": "e", "sit": true, "unless": "city.evening"}}
 J = {"ground": "_", "prop": "res://world/props/goat.tscn", "params": {"dialogue": "res://content/dialogue/akt4/stadt.dialogue", "cue": "goat_roof", "perch": 149, "unless": "city.evening"}}
 ; vor dem Blumenladen (S3): 4 die Ente bei den Töpfen (immer da, vollkommen normal), 5 Töpfe mit Pfingstrosen, die Orin vor die Tür stellt, wenn er an der Ente vorbei war
-4 = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/st_duck", "cue": "duck", "dialogue": "res://content/dialogue/akt4/blumenladen.dialogue"}}
+4 = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/st_duck", "cue": "duck", "dialogue": "res://content/dialogue/akt4/blumenladen.dialogue", "talk_when": {"beat.act7_credits": {"dialogue": "res://content/dialogue/akt7/nachspiel.dialogue", "cue": "duck_after"}}}}
 5 = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/st_pots", "if": "city.duck_passed"}}
 ; vor der Werkstatt (S4): 6 die Bank (zwei Zellen, man setzt sich, "Nichts"), 7 die Kiste und 8 Tess darauf, sobald das Brett gesägt ist (dann steht sie nicht mehr in der Werkstatt)
 6 = {"ground": "_", "prop": "res://world/props/bench.tscn", "params": {"sprite": "tal/st_bench"}}

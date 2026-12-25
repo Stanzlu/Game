@@ -1,0 +1,68 @@
+# Das Nachspiel (docs/akt7/REGIONSBRIEFE.md, Abschnitt „Das Nachspiel“; Bible §42, Plan 5.6): der Tag nach dem Abspann, spielbar im Haus, in der Stadt und im Rathaus, bewusst endlich. Jetzt beginnt das Leben: kein zweiter Weltuntergang, kleine
+# menschliche Geschichten, Humor maximal. Vier Geschichten: die Ziege im Rathaus (Belohnung: eine Kartoffel), der Antreiber, der aus dem Plan fürs Nichtstun einen Plan fürs Nichtstun gemacht hat, die Ente, vor der Orin sich weiterhin
+# weigert hinzusehen, und die Katze, die irgendeine wichtige Tätigkeit blockiert. Nichts davon hängt an einem Wert, einer Facette oder dem Stand einer Beziehung; alles ist gleichwertig und nichts muss getan werden (die Spielerin darf
+# das Spiel an jeder Stelle beenden, Bible §42). Die Karten wählen die Cues mit talk_when auf beat.act7_credits; Zeilen ohne Sprecher sind Erzählung (ohne Doppelpunkt, Frage, Ausruf und Auslassung), Zahlen ausgeschrieben oder gar nicht.
+
+# --- Der Antreiber: der Anfang des Tages ----------------------------------------------------------------------------------------
+# An der Werkbank im Haus, der erste Satz des Nachspiels und der Weg zur Ziege: er erzählt es als Termin, den er nicht wahrnehmen kann (er hat Nichtstun eingetragen). Er beginnt die Nebenquest „Staatskrise“ (side_after_goat).
+
+~ antreiber_after
+Antreiber: Heute ist nichts geplant. Das ist der beste Plan, den ich je hatte. Ich habe ihn dreimal geprüft. [ID:nach_antr_1] [#draft]
+Er schiebt einen Zettel zur Seite, auf dem Nichts steht, mit einem Haken dahinter. [ID:nach_antr_2] [#draft]
+Antreiber: Nur eine Meldung, falls du nicht weißt, wohin. In der Stadt sitzt eine Ziege im Rathaus. Wo ein Stuhl fehlt. Es gibt dafür kein Formular. [ID:nach_antr_3] [#draft]
+do WorldState.start_quest("side_after_goat")
+- Ich sehe nach. [ID:nach_antr_r1] [#draft]
+	Antreiber: Gut. Nein. Das ist keine Aufgabe. Das ist ein Spaziergang, der eine Richtung hat. [ID:nach_antr_4] [#draft]
+- Das klingt nach einem Tag. [ID:nach_antr_r2] [#draft]
+	Er nickt, als hätte er sich selbst gerade überholt, und zieht den Haken noch einmal nach. [ID:nach_antr_5] [#draft]
+- … [ID:nach_antr_r3] [#draft]
+	Er lässt dich in Ruhe, was er sich anmerkt. [ID:nach_antr_6] [#draft]
+=> END
+
+# --- Die Katze --------------------------------------------------------------------------------------------------------------------
+
+~ cat_after
+Die Katze liegt auf dem Blatt, das der Antreiber gerade brauchte, und er sieht es an, ohne es zu bewegen. [ID:nach_cat_1] [#draft]
+Sie sieht aus, als wäre sie dem Blatt zuerst begegnet, und das Blatt hat nichts dagegen gesagt. [ID:nach_cat_2] [#draft]
+Etwas Wichtiges auf diesem Blatt wartet. Es wartet gut. [ID:nach_cat_3] [#draft]
+=> END
+
+# --- Die Ente --------------------------------------------------------------------------------------------------------------------
+
+~ duck_after
+Die Ente steht noch vor der Ladentür und trägt ein Rosenblatt auf dem Kopf, ein Geschenk oder ein Unfall. [ID:nach_duck_1] [#draft]
+Hinter dem Fenster steht Orin und sieht sehr entschlossen zu den Rosen. Zwischen ihm und der Ente ist Glas. [ID:nach_duck_2] [#draft]
+Orin: Ich weiß, dass sie da ist. Ich weigere mich nur weiter. [ID:nach_duck_3] [#draft]
+=> END
+
+# --- Die Ziege im Rathaus ----------------------------------------------------------------------------------------------------------
+# Die Staatskrise. Die Ziege steht an der Stelle des fehlenden Stuhls (rathaus.dialogue: „Der Stuhl dort fehlt. Fragen Sie nicht.“) und sieht die Wartenden an, als hätte sie einen Termin. Sie ist keine Figur, sie hat keine Absicht. Wer sie
+# fragt, setzt nur das Flag, und die Beamtin hat dann genau das Formular, das es nicht gab: sie stempelt die Ziege. Die Ziege geht, und auf dem Platz des Stuhls liegt eine Kartoffel (Bible §42: Belohnung: Kartoffel).
+
+~ goat_hall
+Auf dem Platz, an dem ein Stuhl fehlt, steht eine Ziege und sieht die Wartenden an, als hätte sie einen Termin. [ID:nach_goat_1] [#draft]
+Hinter dem Tresen stempelt die Beamtin ruhig weiter. Auf dem Stempelkissen kaut etwas. [ID:nach_goat_2] [#draft]
+- Die Ziege fragen, was sie will. [ID:nach_goat_r1] [#draft]
+	Die Ziege kaut. Sie kaut so, wie jemand antwortet, der bereits geantwortet hat. [ID:nach_goat_3] [#draft]
+	do WorldState.set_flag("after.goat_asked")
+	do WorldState.start_quest("side_after_goat")
+- Sie in Ruhe lassen. [ID:nach_goat_r2] [#draft]
+	Du lässt sie. Sie ist die Einzige im Raum, die nicht wartet. [ID:nach_goat_4] [#draft]
+=> END
+
+# Die Beamtin, nachdem die Ziege gefragt wurde: das Formular, das es nicht gab. Der Cue ersetzt „clerk“, solange after.goat_asked gilt und die Staatskrise nicht beendet ist; danach spricht sie den Schlusssatz.
+
+~ clerk_goat
+Beamtin: Ach. Sie haben mit der Ziege gesprochen. Dann brauche ich Ihre Unterschrift hier und die der Ziege hier. [ID:nach_clerk_1] [#draft]
+Du unterschreibst. Die Ziege setzt einen Huf auf die gestrichelte Linie und lässt ihn dort, bis der Stempel fällt. [ID:nach_clerk_2] [#draft]
+Beamtin: Genehmigt. Wartenummer eins. Sie dürfen jetzt gehen. [ID:nach_clerk_3] [#draft]
+Die Ziege sieht dich an, als ob das ihre Idee gewesen wäre, und geht, ohne sich umzusehen, zur Tür hinaus. [ID:nach_clerk_4] [#draft]
+Auf dem Platz, an dem der Stuhl fehlt, liegt eine Kartoffel, warm, als hätte sie bis eben jemand gehalten. [ID:nach_clerk_5] [#draft]
+do WorldState.add_item("item_potato")
+do WorldState.set_flag("after.goat_done")
+do WorldState.advance_quest("side_after_goat", "done")
+=> END
+
+~ clerk_after
+Beamtin: Die Ziege ist abgelegt unter Erledigt. Der Stuhl bleibt weiterhin ein Rätsel. Ich habe die Frage abgelegt. [ID:nach_clerk_6] [#draft]
+=> END

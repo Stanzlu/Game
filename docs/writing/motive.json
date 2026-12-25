@@ -5758,6 +5758,16 @@
    "meaning": "Die Antwort „Ablegen.“ am Steg (Akt VII, M4, `pier_cast`) bittet die Szene der Küste, das Boot hinauszuschicken; die Szene liest `flag_changed`, löscht das Flag wieder und fährt nach dem Schließen der Box in die Szene `meer`. Eine Bitte, kein Zustand: kein Leser sonst, kein Zähler."
   },
   {
+   "flag": "after.goat_asked",
+   "axis": "Weg",
+   "meaning": "Die Spielerin hat die Ziege im Rathaus gefragt, was sie will (Nachspiel, `goat_hall`). Die Beamtin hat dann das Formular, das es nicht gab (`clerk_goat`). Eine Kleinigkeit, kein Zähler."
+  },
+  {
+   "flag": "after.goat_done",
+   "axis": "Weg",
+   "meaning": "Die Beamtin hat die Ziege abgelegt, genehmigt, Wartenummer eins (Nachspiel, `clerk_goat`). Die Ziege geht, eine Kartoffel bleibt. Die Karte liest es: die Ziege steht nicht mehr da, die Beamtin spricht `clerk_after`."
+  },
+  {
    "flag": "sea.fog_onward",
    "axis": "Weg",
    "meaning": "Die unbedingte Antwort „Weiterfahren.“ im Nebel (Akt VII, M5, `fog_choice`): sie hält den Kurs und ändert nichts. Gleichwertig mit den anderen; M6 bis M8 dürfen es lesen, bis dahin in `WRITE_ONLY_FLAGS`."
