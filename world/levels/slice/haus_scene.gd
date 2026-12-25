@@ -186,6 +186,9 @@ func _ready() -> void:
 		ReturnBeat.prepare_morning()
 	# the day after the end of Act VI (Act VII, M1): "Weiter" begins here with a few lines of things
 	var sea_morning := SeaBeat.morning_due()
+	# the way home from the sea (Act VII, M8): Mira's place follows the state, set before the map
+	var sea_home := SeaHomecoming.due()
+	SeaHomecoming.prepare()
 	super()
 	if city_home:
 		CityHomecoming.attach(self)
@@ -193,6 +196,8 @@ func _ready() -> void:
 		MountainHomecoming.attach(self)
 	if return_home:
 		ReturnHomecoming.attach(self)
+	if sea_home:
+		SeaHomecoming.attach(self)
 	PlanHour.attach(self)
 	if morning_after:
 		ReturnBeat.attach_morning(self, "morning_house")

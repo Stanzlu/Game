@@ -60,6 +60,9 @@ G = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 Ψ = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_waechter_look.tres", "dialogue": "res://content/dialogue/akt5/heimkehr.dialogue", "cue": "waechter_home", "glance": true, "face": "n", "if": "house.guest_waechter"}}
 ; Akt VI, R8 (Heimkehr): wer am Tisch im Gasthaus aufgestanden ist (elysia.stood_up), dem klopft der Wirt an und setzt sich unter den Kamin, ohne etwas anzubieten (Φ, ein Schritt westlich vom Platz des Wächters, sieht nach Norden ins Feuer; house.guest_host setzt die Szene, wenn er sitzt); das Blatt an der Wand (Y) trägt nach dem Ausgang (elysia.left) den leeren Nachmittag und den Gast
 Φ = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_host_look.tres", "dialogue": "res://content/dialogue/akt6/heimkehr.dialogue", "cue": "host_home", "glance": true, "sit": true, "face": "n", "if": "house.guest_host"}}
+; Akt VII, M8 (die letzte Szene): Mira nach dem Stand der Beziehung (die Szene setzt die Flags vor dem Bau): close sitzt am Tisch (μ, östlich vom Stuhl des Gastes), sonst liegen Muscheln auf dem Sims (ς, unter dem Fenster); keine Katalogschatten
+μ = {"ground": "_", "prop": "res://entities/npc/npc_walker.tscn", "params": {"sheet": "res://entities/character/sheet_mira_look.tres", "dialogue": "res://content/dialogue/akt7/heimkehr.dialogue", "cue": "mira_home", "glance": true, "sit": true, "face": "w", "if": "house.mira_close"}}
+ς = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite": "tal/ks_shells", "if": "house.mira_away"}}
 [map]
 ########################################
 ########################################
@@ -70,10 +73,10 @@ G = {"ground": "_", "prop": "res://world/props/decor.tscn", "params": {"sprite":
 ############WWWWWWWWWWWWWWWW############
 ############WWWWWWWWWWWWWWWW############
 ############WαβWWWWRWYcwWhγδ############
-############W___K__________W############
+############W___K_______ς__W############
 ############W__MΦΨak__p____W############
 ############W____rz______b_W############
-############W___s_G_T_C____W############
+############W___s_G_T_C_μ__W############
 ############W______@L______W############
 ############W_u____1__A_B__W############
 ############W______Q__Z____W############

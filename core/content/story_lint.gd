@@ -41,6 +41,7 @@ const WRITE_ONLY_FLAGS := {
 	"sea.gave_stone": "M7 (Akt VII): the stone given to the water; M8 reads it (the shelf)",
 	"sea.gave_soup": "M7 (Akt VII): the soup given to the water; M8 reads it (the hearth)",
 	"sea.gave_seed": "M7 (Akt VII): the seed given to the water; M8 reads it (the bed)",
+	"chapter.act7": "M8 (Akt VII): the mark of the last act; the afterplay reads it",
 	"sea.cast_off": "M4 (Akt VII): a request the coast scene takes on flag_changed and clears",
 	"sea.mira_ashore": "M2 (Akt VII): Mira stays ashore (strained); M3 to M8 read it",
 	"house.mira_knocked": "marker that tests and autopilot scripts wait for; no reader in the game",
