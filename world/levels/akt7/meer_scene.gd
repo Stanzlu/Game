@@ -15,7 +15,12 @@ signal section_done
 const QUEST := "main_sea_way"
 const BOAT_FRAMES := "res://assets/generated/props/tal/ks_sea_boat_%d.png"
 ## The length of the first stretch in pixels of way (at about 22 to 50 pixels per second).
-const SECTION_LENGTH := 720.0
+const SECTION_LENGTH := 1200.0
+## The signs on the water (M4): the way at which each is read and its cue in navigieren.dialogue.
+const SIGNS := [[100.0, "sea_a"], [480.0, "sea_b"], [860.0, "sea_c"]]
+const SIGN_DIALOGUE := "res://content/dialogue/akt7/navigieren.dialogue"
+## The pause after the last line before the stretch is over.
+const END_PAUSE := 2.0
 ## Where the voyage begins on the sea; the world is open, there are no bounds.
 const START := Vector2(0, 0)
 
@@ -29,6 +34,10 @@ var _pennant: Line2D
 var _frames: Array[Texture2D] = []
 var _time := 0.0
 var _done := false
+var _next_sign := 0
+var _queue: Array[DialogueLine] = []
+var _line_wait := 0.0
+var _end_wait := -1.0
 
 
 func _build_world() -> void:
@@ -97,7 +106,44 @@ func advance(delta: float, steer: Vector2, sail: bool) -> void:
 	sea.focus = model.position
 	sea.time = _time
 	sea.slow = BoatModel.stretch()
-	if model.progress >= SECTION_LENGTH and not _done:
-		_done = true
-		Beat.mark("sea_section_1")
-		section_done.emit()
+	_read_signs(delta)
+	if model.progress >= SECTION_LENGTH and _queue.is_empty() and _line_wait <= 0.0 and not _done:
+		_end_wait = END_PAUSE if _end_wait < 0.0 else _end_wait
+		_end_wait -= delta
+		if _end_wait <= 0.0:
+			_done = true
+			Beat.mark("sea_section_1")
+			section_done.emit()
+			_return_to_coast()
+
+
+## Until the fog (M5) takes the voyage on, the first stretch ends at the coast it began from.
+func _return_to_coast() -> void:
+	SceneTravel.go(self, "kueste", "land")
+
+
+## The signs are read when the boat comes to them, line by line, over the picture and never in a
+## box (the boat does not stop for them); in play time, so "more time" gives them more room.
+func _read_signs(delta: float) -> void:
+	if _next_sign < SIGNS.size() and model.progress >= float(SIGNS[_next_sign][0]):
+		var cue := str(SIGNS[_next_sign][1])
+		_next_sign += 1
+		_enqueue(cue)
+	_line_wait = maxf(_line_wait - delta, 0.0)
+	if _line_wait > 0.0 or _queue.is_empty():
+		return
+	var line: DialogueLine = _queue.pop_front()
+	VoiceLine.speak(self, boat, line.character, line.text)
+	_line_wait = (
+		float(line.text.length()) * VoiceLine.CHAR_SECONDS / Settings.timing_factor()
+		+ VoiceLine.HOLD_SECONDS
+		+ VoiceLine.FADE_SECONDS
+	)
+
+
+func _enqueue(cue: String) -> void:
+	var resource := load(SIGN_DIALOGUE) as DialogueResource
+	var line: DialogueLine = await DialogueManager.get_next_dialogue_line(resource, cue)
+	while line != null:
+		_queue.append(line)
+		line = await DialogueManager.get_next_dialogue_line(resource, line.next_id)

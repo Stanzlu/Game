@@ -5696,6 +5696,11 @@
    "flag": "sea.mira_ashore",
    "axis": "Beziehung",
    "meaning": "Dieselbe Frage in `strained`: „Fahr du. Ich seh zu.“ (Akt VII, M2, Brief O7; Bible §13: sie braucht die Spielerin nicht, um zu existieren). Das Boot liegt am Steg der letzten Szene. Gelesen von der Fahrt und der letzten Szene (M3 bis M8); bis dahin in `WRITE_ONLY_FLAGS`."
+  },
+  {
+   "flag": "sea.cast_off",
+   "axis": "Weg",
+   "meaning": "Die Antwort „Ablegen.“ am Steg (Akt VII, M4, `pier_cast`) bittet die Szene der Küste, das Boot hinauszuschicken; die Szene liest `flag_changed`, löscht das Flag wieder und fährt nach dem Schließen der Box in die Szene `meer`. Eine Bitte, kein Zustand: kein Leser sonst, kein Zähler."
   }
  ]
 }

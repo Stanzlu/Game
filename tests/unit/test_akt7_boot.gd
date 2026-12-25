@@ -124,7 +124,7 @@ func test_a_section_ends_by_itself_without_a_single_key() -> void:
 	var ended := [false]
 	scene.section_done.connect(func() -> void: ended[0] = true)
 	var delta := 1.0 / 60.0
-	for i in int(60.0 / delta):
+	for i in int(120.0 / delta):
 		scene.advance(delta, Vector2.ZERO, false)
 		if ended[0]:
 			break
